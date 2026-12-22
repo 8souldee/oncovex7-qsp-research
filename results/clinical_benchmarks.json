@@ -101,6 +101,48 @@
         "CTLA4_monotherapy_pct_approx": 1.2
       },
       "provenance": "ANCHORED"
+    },
+    "Ivonescimab_HARMONi2_2026": {
+      "comparator": "Ivonescimab (PD-1 x VEGF bispecific) vs Pembrolizumab (n=398, China)",
+      "indication": "1L PD-L1+ advanced NSCLC",
+      "citation": "WCLC 2026 (Sept 2026, OA14.01, DCO Aug 20, 2026); Lancet/PubMed 40057343 (2025)",
+      "url": "https://www.iaslc.org/iaslc-news/press-release/late-breaking-harmoni-2-analysis-shows-ivonescimab-significantly-improves",
+      "metrics": {
+        "mPFS_mo_ivo": 11.14,
+        "mPFS_mo_pembro": 5.82,
+        "PFS_HR": 0.51,
+        "mOS_mo_ivo": 30.8,
+        "mOS_mo_pembro": 22.6,
+        "OS_HR": 0.73,
+        "OS_p_value": 0.009,
+        "Gr3plus_TRAE_pct_ivo": 29.0,
+        "Gr3plus_TRAE_pct_pembro": 16.0,
+        "discontinuation_pct_ivo": 4.1,
+        "discontinuation_pct_pembro": 5.0
+      },
+      "provenance": "ANCHORED"
+    },
+    "Nerandomilast_FIBRONEER_IPF_2025": {
+      "comparator": "Nerandomilast (JASCAYD, oral PDE4B inhibitor) vs Placebo (n=1,177; 77.7% background antifibrotic)",
+      "indication": "IPF (FDA approved Oct 7, 2025) & PPF (FDA approved Dec 19, 2025)",
+      "citation": "FDA Label NDA 218764 (2025); FIBRONEER-IPF (NCT05321069, PubMed 40387033); FIBRONEER-ILD (PubMed 40388329)",
+      "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-drug-treat-idiopathic-pulmonary-fibrosis",
+      "metrics": {
+        "FVC_52w_decline_18mg_mL": -106.0,
+        "FVC_52w_decline_9mg_mL": -122.0,
+        "FVC_52w_decline_placebo_mL": -170.0,
+        "background_antifibrotic_pct": 77.7
+      },
+      "provenance": "ANCHORED"
+    },
+    "Tocilizumab_CIP_Rescue": {
+      "comparator": "Anti-IL-6R (tocilizumab) for steroid-refractory checkpoint inhibitor pneumonitis / TKI-ILD",
+      "citation": "PMC12272156 (2025); PMC13288791 (2026); PMC13200902 (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12272156/",
+      "metrics": {
+        "dual_mechanistic_benefit": "Mitigates pulmonary pneumonitis/irILD and reverses IL-6-driven hepatic CYP3A4 downregulation"
+      },
+      "provenance": "ANCHORED"
     }
   }
 }

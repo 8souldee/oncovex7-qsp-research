@@ -2,7 +2,7 @@
 
 Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — coupled with **dynamic IL-6 CYP3A4 phenoconversion**, **time-varying ADA immunogenicity**, **S/P/R clonal resistance**, and **FIBROVEX-bridged checkpoint pneumonitis (irILD)**.
 
-> **Scientific Scope Notice:** This is a **computational translational research & hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks. It is **not** a clinical drug candidate, diagnostic, or clinical trial dataset. See [docs/BENGALURU_BIOCON_BRIEF.md](docs/BENGALURU_BIOCON_BRIEF.md) for wet-lab validation priorities and transparent limitations.
+> **Scientific Scope & AI Collaboration Disclosure:** This is an independent **in-silico translational research & hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks — it is **not** a clinical drug candidate, diagnostic, or clinical trial dataset. The modeling code, automated verification tests, benchmark synthesis, documentation, and interactive dashboard were developed **in collaboration with AI (Google Antigravity)** under human-directed research goals. See [docs/BENGALURU_BIOCON_BRIEF.md](docs/BENGALURU_BIOCON_BRIEF.md) for wet-lab validation priorities, [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md) for 2025–2026 lung-sparing oncology breakthroughs, and [docs/dashboard.html](docs/dashboard.html) for the interactive explorer.
 
 ---
 
@@ -72,6 +72,9 @@ Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologi
 - **ICI ADA Meta-Analysis (141 trials):** PMC10806538 (nivolumab `11.2%`, ipilimumab `5.4%`, atezolizumab `29.6%`)
 - **IL-6 CYP3A4 Phenoconversion:** PMC8841519 (`20%–70%` suppression)
 - **NSCLC CTLA-4 Pneumonitis Meta-Analysis:** PMC12364688 (`1.6%` Gr 3–5, 95% CI `0.5%–2.6%`)
+- **Ivonescimab (`AK112`, PD-1×VEGF) — HARMONi-2 (WCLC Sept 2026):** mOS `30.8` vs `22.6 mo` vs pembrolizumab (`HR 0.73`, `P=0.009`), mPFS `11.1` vs `5.8 mo` (`HR 0.51`)
+- **Nerandomilast (`JASCAYD`, PDE4B) — FDA Approved IPF (Oct 2025) & PPF (Dec 2025):** FIBRONEER-IPF (`NCT05321069`, `n=1,177`) FVC decline `-106 mL` (18 mg) / `-122 mL` (9 mg) vs `-170 mL` placebo
+- **Tocilizumab (anti-IL-6R) for CIP / TKI-ILD:** PMC12272156 (2025), PMC13288791 & PMC13200902 (2026)
 
 ---
 
@@ -89,6 +92,10 @@ python3 scripts/run_discovery_sweeps.py --n-per-arm 10 --n-sens 20 --days 168
 # 3. Scale up for HPC / publication cohorts
 python3 scripts/run_discovery_sweeps.py --n-per-arm 50 --n-sens 100 --days 168
 ```
+
+## AI-Assisted Research & Attribution
+
+This repository was created through **human-directed independent research in collaboration with AI (Google Antigravity)** — covering model refactoring, verification test authoring, literature benchmark compilation, reproducible SHA-256 packaging, and interactive visualization. All model parameters marked `[ASSUMED]` or `[ESTIMATED]` require experimental validation before any translational or clinical claim.
 
 ## License
 
