@@ -1,5 +1,9 @@
 # ONCOVEX-7 v2.0 — Unified Solid-Tumor & NSCLC-irILD QSP-PBPK Platform
 
+<p align="center">
+  <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 v2.1 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
+</p>
+
 Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — coupled with **dynamic IL-6 CYP3A4 phenoconversion**, **time-varying ADA immunogenicity**, **S/P/R clonal resistance**, and **FIBROVEX-bridged checkpoint pneumonitis (irILD)**.
 
 > **Scientific Scope & AI Collaboration Disclosure:** This is an independent **in-silico translational research & hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks — it is **not** a clinical drug candidate, diagnostic, or clinical trial dataset. The modeling code, automated verification tests, benchmark synthesis, documentation, and interactive dashboard were developed **in collaboration with AI (Google Antigravity)** under human-directed research goals. See [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md) for wet-lab validation priorities, [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md) for 2025–2026 lung-sparing oncology breakthroughs, and [docs/dashboard.html](docs/dashboard.html) for the interactive explorer.
