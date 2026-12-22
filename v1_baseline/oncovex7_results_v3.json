@@ -1,0 +1,129 @@
+{
+  "bayesian_pos": {
+    "cumulative_PoS": 0.2679,
+    "prior_approval": 0.045,
+    "relative_lift": 5.95,
+    "stage_posteriors": {
+      "Ph1_to_Ph2": 0.8039,
+      "Ph2_to_Ph3": 0.4081,
+      "Ph3_to_Approval": 0.8167
+    }
+  },
+  "mass_balance_drift": 6.216538395165117e-13,
+  "master_seed": 42,
+  "mode": "FULL_SCALE_N5000",
+  "model_version": "ONCOVEX7-QSP-PBPK-v1.3.2",
+  "n_subjects": 5000,
+  "param_registry": "v1.3.2",
+  "results_hash": "035d4d774bb66c8913b2e412a85aa20ced28d4838cad02d97b928746dcc08cc7",
+  "virtual_trial_arms": {
+    "Arm_1": {
+      "AUC0_24_ss_uM_h": 0.0,
+      "Gr3_ALT_pct": 0.36,
+      "Gr3_ANC_pct": 0.9,
+      "Median_PFS_mo": 2.93,
+      "OS_12mo_pct": 33.27,
+      "U_BR": -1.0,
+      "Wk24_DCR_pct": 29.14,
+      "Wk24_ORR_pct": 3.6,
+      "label": "Placebo",
+      "n": 556
+    },
+    "Arm_2": {
+      "AUC0_24_ss_uM_h": 1.359,
+      "Gr3_ALT_pct": 2.16,
+      "Gr3_ANC_pct": 1.62,
+      "Median_PFS_mo": 4.66,
+      "OS_12mo_pct": 37.95,
+      "U_BR": 0.1515,
+      "Wk24_DCR_pct": 42.99,
+      "Wk24_ORR_pct": 13.85,
+      "label": "7a Mono Low (40 mg QD)",
+      "n": 556
+    },
+    "Arm_3": {
+      "AUC0_24_ss_uM_h": 3.74,
+      "Gr3_ALT_pct": 8.09,
+      "Gr3_ANC_pct": 2.16,
+      "Median_PFS_mo": 5.83,
+      "OS_12mo_pct": 45.14,
+      "U_BR": 0.1687,
+      "Wk24_DCR_pct": 52.7,
+      "Wk24_ORR_pct": 19.96,
+      "label": "7a Mono Mid (80 mg QD)",
+      "n": 556
+    },
+    "Arm_4": {
+      "AUC0_24_ss_uM_h": 7.391,
+      "Gr3_ALT_pct": 16.91,
+      "Gr3_ANC_pct": 5.58,
+      "Median_PFS_mo": 6.77,
+      "OS_12mo_pct": 45.14,
+      "U_BR": 0.1314,
+      "Wk24_DCR_pct": 57.55,
+      "Wk24_ORR_pct": 21.58,
+      "label": "7a Mono High (120 mg QD)",
+      "n": 556
+    },
+    "Arm_5": {
+      "AUC0_24_ss_uM_h": 0.0,
+      "Gr3_ALT_pct": 1.62,
+      "Gr3_ANC_pct": 0.72,
+      "Median_PFS_mo": 7.67,
+      "OS_12mo_pct": 50.72,
+      "U_BR": 0.3048,
+      "Wk24_DCR_pct": 64.39,
+      "Wk24_ORR_pct": 30.76,
+      "label": "7b Mono (3.0 mg/kg Q3W)",
+      "n": 556
+    },
+    "Arm_6": {
+      "AUC0_24_ss_uM_h": 3.777,
+      "Gr3_ALT_pct": 6.49,
+      "Gr3_ANC_pct": 2.88,
+      "Median_PFS_mo": 13.16,
+      "OS_12mo_pct": 74.95,
+      "U_BR": 0.4901,
+      "Wk24_DCR_pct": 86.85,
+      "Wk24_ORR_pct": 51.89,
+      "label": "Combo Mid / RP2D (80 mg + 3.0 mg/kg)",
+      "n": 555
+    },
+    "Arm_7": {
+      "AUC0_24_ss_uM_h": 2.102,
+      "Gr3_ALT_pct": 3.6,
+      "Gr3_ANC_pct": 1.44,
+      "Median_PFS_mo": 11.75,
+      "OS_12mo_pct": 73.69,
+      "U_BR": 0.4649,
+      "Wk24_DCR_pct": 83.24,
+      "Wk24_ORR_pct": 48.47,
+      "label": "7a Mid 2w on/1w off + 7b",
+      "n": 555
+    },
+    "Arm_8": {
+      "AUC0_24_ss_uM_h": 3.579,
+      "Gr3_ALT_pct": 4.86,
+      "Gr3_ANC_pct": 31.53,
+      "Median_PFS_mo": 14.38,
+      "OS_12mo_pct": 84.32,
+      "U_BR": 0.4487,
+      "Wk24_DCR_pct": 90.27,
+      "Wk24_ORR_pct": 59.64,
+      "label": "Arm 6 + Chemo (Carbo/Paclitaxel)",
+      "n": 555
+    },
+    "Arm_9": {
+      "AUC0_24_ss_uM_h": 16.742,
+      "Gr3_ALT_pct": 50.81,
+      "Gr3_ANC_pct": 24.32,
+      "Median_PFS_mo": 15.63,
+      "OS_12mo_pct": 81.08,
+      "U_BR": 0.2511,
+      "Wk24_DCR_pct": 93.15,
+      "Wk24_ORR_pct": 64.14,
+      "label": "Arm 6 + CYP3A4i (Itraconazole 200 mg)",
+      "n": 555
+    }
+  }
+}

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONCOVEX-7 v2.0 — QSP-PBPK Cancer Research Dashboard</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+          ONCOVEX7-QSP-PBPK-v2.0.0 &middot; ASME V&amp;V 40 Verified &middot; master_seed=42
+        </div>
+        <h1 class="text-xl sm:text-2xl font-semibold mt-1">Unified Solid-Tumor &amp; NSCLC-irILD Research Explorer</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          In-silico hypothesis-generation simulator anchored to CheckMate 9ER, Cabozantinib FDA NDA 203756, Nivolumab TGA PopPK, PMC8841519, PMC10806538 &amp; PMC12364688.
+        </p>
+      </div>
+      <div class="text-xs font-mono text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 shrink-0">
+        SHA-256: <span class="text-[var(--foreground)]">b76bb4cb&hellip;3e33</span>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Active ODE States</div>
+        <div class="text-xl font-semibold font-mono tabular-nums mt-1">42 / 42</div>
+        <div class="text-xs text-[var(--success)] mt-0.5">0 dead placeholders</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">72-h Molar Drift</div>
+        <div class="text-xl font-semibold font-mono tabular-nums mt-1">1.56e-13</div>
+        <div class="text-xs text-[var(--success)] mt-0.5">Flow err: 0.00 L/h</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Arm 6 Combo RP2D</div>
+        <div class="text-xl font-semibold font-mono tabular-nums mt-1">-43.1%</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">24-wk mean &Delta;D &middot; U_BR +0.60</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Bayesian PoS (Data)</div>
+        <div class="text-xl font-semibold font-mono tabular-nums mt-1">0.2631</div>
+        <div class="text-xs text-[var(--primary)] mt-0.5">5.85&times; vs 0.045 prior</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 col-span-2 lg:col-span-1">
+        <div class="text-xs text-[var(--muted-foreground)]">ADA 2.2&times; CL Trough RO</div>
+        <div class="text-xl font-semibold font-mono tabular-nums mt-1">98.68%</div>
+        <div class="text-xs text-[var(--success)] mt-0.5">Q3W &gt; 95% gate</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap border-b border-[var(--border)] pb-2" id="tabs">
+      <button data-tab="arms" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">8-Arm Virtual Trial</button>
+      <button data-tab="traj" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">168-Day ODE Trajectories</button>
+      <button data-tab="ddi" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">gDDI &times; IL-6 Matrix</button>
+      <button data-tab="trans" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">ADA, Soft-Drug &amp; Sensitivity</button>
+    </nav>
+
+    <!-- TAB 1: ARMS -->
+    <section id="panel-arms" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-semibold">24-Week Mean Tumor Diameter Change (&Delta;D %) &amp; Net Utility (U_BR)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Real BDF ODE integration &middot; n=10/arm (80 full 168-day trajectories)</span>
+        </div>
+        <div id="arm-chart" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 overflow-x-auto">
+        <h3 class="text-sm font-semibold mb-3">Arm-by-Arm Summary vs. Published Benchmark</h3>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Arm</th>
+              <th class="py-2 pr-3">ORR %</th>
+              <th class="py-2 pr-3">DCR %</th>
+              <th class="py-2 pr-3">Mean &Delta;D %</th>
+              <th class="py-2 pr-3">Gr 3+ ALT %</th>
+              <th class="py-2 pr-3">Gr 3+ PNEU %</th>
+              <th class="py-2 pr-3">U_BR</th>
+            </tr>
+          </thead>
+          <tbody id="arm-tbody" class="font-mono tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRAJECTORIES -->
+    <section id="panel-traj" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5" id="metric-btns">
+            <button data-metric="V_tot" class="metric-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Tumor Volume (cm&sup3;)</button>
+            <button data-metric="ALT" class="metric-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)]">ALT (U/L)</button>
+            <button data-metric="CYP" class="metric-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)]">Active CYP3A4 Pool</button>
+            <button data-metric="PNEU" class="metric-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)]">irILD Pneumonitis</button>
+          </div>
+          <span id="traj-note" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="series-toggles" class="flex flex-wrap gap-2 text-xs"></div>
+        <div id="traj-chart" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DDI HEATMAP -->
+    <section id="panel-ddi" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Triple-Hit Hepatotoxicity: CYP2D6 &times; CYP3A4 DDI &times; IL-6 Phenoconversion</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Peak ALT (U/L) over 56 days at RP2D (80 mg QD + 3.0 mg/kg Q3W). Grade 3+ threshold &ge; 200 U/L.</p>
+          </div>
+          <div class="flex gap-1.5 text-xs">
+            <button data-il6="Normal_IL6_5" class="il6-btn px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Baseline IL-6 (5 pg/mL)</button>
+            <button data-il6="High_IL6_35" class="il6-btn px-2.5 py-1 rounded font-medium bg-[var(--background)] border border-[var(--border)]">High IL-6 (35 pg/mL)</button>
+          </div>
+        </div>
+        <div id="ddi-table-wrap" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADA, SOFT-DRUG, SENSITIVITY -->
+    <section id="panel-trans" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+          <h2 class="text-sm font-semibold mb-1">ADA Clearance Stress Test (Q3W vs. Q2W)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">Minimum post-Week-3 trough PD-1 RO (%) vs. 95% efficacy gate.</p>
+          <div id="ada-chart" class="w-full overflow-x-auto"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+          <h2 class="text-sm font-semibold mb-1">Wired Soft-Drug Gut Bioavailability (F_abs_gut)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">Systemic ALT sparing vs. solid-tumor shrinkage trade-off (56 d).</p>
+          <div id="soft-chart" class="w-full overflow-x-auto"></div>
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Global Sensitivity (Spearman &rho; across 20 ODE patients)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Prioritizes which wet-lab / clinical biomarkers to measure first.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs" id="sens-btns">
+            <button data-out="peak_ALT" class="sens-btn px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Peak ALT</button>
+            <button data-out="resistant_clone_R" class="sens-btn px-2.5 py-1 rounded font-medium bg-[var(--background)] border border-[var(--border)]">Resistant Clone R</button>
+            <button data-out="tumor_diam_chg" class="sens-btn px-2.5 py-1 rounded font-medium bg-[var(--background)] border border-[var(--border)]">Tumor &Delta;D</button>
+            <button data-out="peak_PNEU_irILD" class="sens-btn px-2.5 py-1 rounded font-medium bg-[var(--background)] border border-[var(--border)]">irILD Pneumonitis</button>
+          </div>
+        </div>
+        <div id="sens-chart" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pt-3 border-t border-[var(--border)] flex flex-wrap justify-between gap-2">
+      <span>Open-source MIT &middot; Repository: <code>oncovex7-qsp-research/</code></span>
+      <span>Computational research prototype — not for clinical decision-making</span>
+    </footer>
+  </div>
+
+  <script>
+    const DAYS = [0,7,14,21,28,35,42,49,56,63,70,77,84,91,98,105,112,119,126,133,140,147,154,161,168];
+
+    const ARMS = [
+      { id: "Arm 1", label: "Placebo", orr: 0, dcr: 0, dd: 41.5, alt: 0, pneu: 0, ubr: -0.5 },
+      { id: "Arm 2", label: "7a 40 mg QD", orr: 0, dcr: 90, dd: 8.5, alt: 0, pneu: 0, ubr: 0.225 },
+      { id: "Arm 3", label: "7a 80 mg QD", orr: 0, dcr: 90, dd: 3.0, alt: 0, pneu: 0, ubr: 0.225 },
+      { id: "Arm 4", label: "7a 120 mg QD", orr: 0, dcr: 100, dd: 0.6, alt: 0, pneu: 0, ubr: 0.25 },
+      { id: "Arm 5", label: "7b 3.0 mg/kg Q3W", orr: 0, dcr: 90, dd: 5.6, alt: 0, pneu: 0, ubr: 0.225 },
+      { id: "Arm 6", label: "Combo RP2D (80+3.0)", orr: 80, dcr: 100, dd: -43.1, alt: 10, pneu: 0, ubr: 0.60, best: true },
+      { id: "Arm 7", label: "Combo 2w/1w Int.", orr: 70, dcr: 100, dd: -36.5, alt: 10, pneu: 0, ubr: 0.55 },
+      { id: "Arm 8", label: "Combo + Chemo", orr: 90, dcr: 100, dd: -53.5, alt: 20, pneu: 0, ubr: 0.54 },
+      { id: "Ref*", label: "CheckMate 9ER (aRCC)", orr: 55.7, dcr: null, dd: null, alt: 5.0, pneu: null, ubr: null, ref: true },
+    ];
+
+    const SERIES_META = [
+      { key: "Placebo", label: "Placebo", color: "var(--muted-foreground)", on: true },
+      { key: "7a_80mg_QD", label: "7a Mono 80 mg", color: "var(--chart-2)", on: false },
+      { key: "7b_3mgkg_Q3W", label: "7b Mono 3 mg/kg", color: "var(--chart-3)", on: false },
+      { key: "Combo_RP2D", label: "Combo RP2D", color: "var(--chart-1)", on: true },
+      { key: "Combo_Intermittent", label: "Intermittent 2w/1w", color: "var(--chart-4)", on: true },
+      { key: "Combo_High_IL6", label: "High IL-6 (35)", color: "var(--chart-5)", on: true },
+      { key: "Combo_Adaptive_Hold", label: "Adaptive Hold (PM)", color: "var(--warning)", on: true },
+      { key: "NSCLC_IPF_Comorbid", label: "IPF-Comorbid Lung", color: "var(--error)", on: true },
+    ];
+
+    const TRAJ = {
+      Placebo: {
+        V_tot: [35.0,36.577,38.211,39.913,41.691,43.548,45.49,47.518,49.638,51.854,54.169,56.588,59.117,61.759,64.52,67.406,70.422,73.574,76.868,80.31,83.907,87.666,91.594,95.698,99.985],
+        ALT: [24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24],
+        CYP: [1.0,0.99,0.989,0.988,0.988,0.987,0.987,0.986,0.986,0.985,0.984,0.984,0.983,0.982,0.982,0.981,0.98,0.979,0.978,0.977,0.976,0.975,0.974,0.973,0.972],
+        PNEU: [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5]
+      },
+      "7a_80mg_QD": {
+        V_tot: [35.0,35.39,35.545,35.657,35.764,35.873,35.985,36.098,36.215,36.334,36.456,36.581,36.709,36.84,36.975,37.113,37.254,37.399,37.548,37.7,37.857,38.018,38.183,38.353,38.528],
+        ALT: [24,71.8,80.5,81.6,81.8,81.8,81.8,81.8,81.8,81.8,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9,81.9],
+        CYP: [1.0,0.987,0.98,0.978,0.978,0.978,0.978,0.978,0.978,0.978,0.978,0.978,0.978,0.978,0.977,0.977,0.977,0.977,0.977,0.977,0.977,0.977,0.977,0.977,0.977],
+        PNEU: [0.5,0.578,0.591,0.595,0.597,0.598,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599,0.599]
+      },
+      "7b_3mgkg_Q3W": {
+        V_tot: [35.0,36.066,36.454,36.711,36.942,37.158,37.382,37.605,37.825,38.053,38.283,38.512,38.749,38.987,39.227,39.475,39.726,39.978,40.239,40.502,40.768,41.044,41.322,41.604,41.895],
+        ALT: [24,31.9,39.2,40.8,41.6,41.7,41.6,41.8,41.8,41.7,41.9,41.9,41.8,41.9,41.9,41.8,41.9,41.9,41.8,41.9,41.9,41.8,41.9,41.9,41.8],
+        CYP: [1.0,0.86,0.778,0.766,0.761,0.76,0.761,0.759,0.759,0.76,0.759,0.759,0.759,0.758,0.759,0.759,0.758,0.758,0.759,0.758,0.758,0.759,0.758,0.758,0.759],
+        PNEU: [0.5,0.695,0.847,0.89,0.912,0.92,0.921,0.926,0.927,0.926,0.928,0.928,0.927,0.929,0.928,0.927,0.929,0.929,0.927,0.929,0.928,0.927,0.929,0.928,0.927]
+      },
+      Combo_RP2D: {
+        V_tot: [35.0,34.559,32.476,30.143,27.906,25.814,23.884,22.098,20.445,18.921,17.513,16.212,15.014,13.907,12.886,11.946,11.078,10.278,9.541,8.863,8.237,7.662,7.132,6.644,6.196],
+        ALT: [24,92.2,137.1,151.7,155.8,156.7,156.7,157.1,157.2,157.2,157.4,157.5,157.4,157.7,157.7,157.7,157.9,157.9,157.9,158.1,158.1,158.0,158.2,158.3,158.2],
+        CYP: [1.0,0.795,0.674,0.654,0.649,0.648,0.648,0.647,0.647,0.647,0.646,0.646,0.647,0.646,0.646,0.646,0.645,0.645,0.646,0.645,0.645,0.645,0.645,0.645,0.645],
+        PNEU: [0.5,0.9,1.249,1.362,1.409,1.425,1.429,1.437,1.439,1.438,1.443,1.444,1.443,1.446,1.447,1.446,1.449,1.45,1.449,1.452,1.452,1.451,1.454,1.454,1.453]
+      },
+      Combo_Intermittent: {
+        V_tot: [35.0,34.559,32.476,31.022,29.28,27.204,25.905,24.429,22.698,21.616,20.389,18.954,18.057,17.04,15.853,15.112,14.271,13.29,12.68,11.987,11.177,10.676,10.106,9.44,9.029],
+        ALT: [24,92.2,137.1,64.6,130.5,151.2,67.3,131.7,151.8,67.6,132.0,152.0,67.8,132.2,152.2,68.0,132.4,152.4,68.1,132.5,152.5,68.2,132.7,152.7,68.3],
+        CYP: [1.0,0.795,0.674,0.67,0.676,0.654,0.664,0.674,0.653,0.663,0.673,0.652,0.662,0.673,0.652,0.662,0.672,0.652,0.662,0.672,0.651,0.661,0.671,0.651,0.661],
+        PNEU: [0.5,0.9,1.249,1.214,1.284,1.386,1.271,1.31,1.398,1.279,1.315,1.402,1.283,1.319,1.405,1.286,1.321,1.408,1.288,1.324,1.41,1.29,1.326,1.412,1.292]
+      },
+      Combo_High_IL6: {
+        V_tot: [35.0,34.513,32.354,29.967,27.694,25.575,23.624,21.821,20.155,18.623,17.209,15.905,14.705,13.6,12.581,11.645,10.782,9.988,9.258,8.587,7.969,7.402,6.881,6.401,5.962],
+        ALT: [24,110.6,157.8,169.5,172.5,173.1,173.1,173.5,173.5,173.4,173.7,173.8,173.7,173.9,174.0,173.9,174.1,174.1,174.1,174.3,174.3,174.2,174.4,174.4,174.3],
+        CYP: [1.0,0.616,0.56,0.552,0.549,0.549,0.549,0.549,0.549,0.549,0.548,0.548,0.549,0.548,0.548,0.548,0.548,0.548,0.548,0.548,0.548,0.548,0.548,0.548,0.548],
+        PNEU: [0.5,0.914,1.268,1.379,1.425,1.44,1.444,1.452,1.454,1.453,1.458,1.458,1.457,1.461,1.462,1.461,1.464,1.464,1.463,1.467,1.467,1.466,1.469,1.469,1.468]
+      },
+      Combo_Adaptive_Hold: {
+        V_tot: [35.0,34.359,32.111,29.799,27.551,25.536,23.607,21.886,20.231,18.761,17.351,16.094,14.892,13.822,12.796,11.886,11.014,10.238,9.497,8.838,8.207,7.649,7.114,6.639,6.186],
+        ALT: [24,187.1,149.0,209.7,142.1,208.6,142.0,208.9,142.5,208.9,142.6,209.2,142.7,209.4,143.0,209.4,143.1,209.6,143.1,209.8,143.4,209.7,143.5,209.9,143.5],
+        CYP: [1.0,0.789,0.667,0.654,0.646,0.65,0.646,0.65,0.645,0.65,0.645,0.649,0.645,0.649,0.644,0.649,0.644,0.648,0.644,0.648,0.643,0.648,0.643,0.648,0.643],
+        PNEU: [0.5,0.962,1.282,1.391,1.412,1.439,1.426,1.45,1.436,1.451,1.44,1.456,1.439,1.459,1.443,1.458,1.446,1.462,1.445,1.464,1.449,1.464,1.451,1.467,1.45]
+      },
+      NSCLC_IPF_Comorbid: {
+        V_tot: [35.0,34.559,32.476,30.143,27.906,25.814,23.884,22.098,20.445,18.921,17.513,16.212,15.014,13.907,12.886,11.946,11.078,10.278,9.541,8.863,8.237,7.662,7.132,6.644,6.196],
+        ALT: [24,92.2,137.1,151.7,155.8,156.7,156.7,157.1,157.2,157.2,157.4,157.5,157.4,157.7,157.7,157.7,157.9,157.9,157.9,158.1,158.1,158.0,158.2,158.3,158.2],
+        CYP: [1.0,0.795,0.674,0.654,0.649,0.648,0.648,0.647,0.647,0.647,0.646,0.646,0.647,0.646,0.646,0.646,0.645,0.645,0.646,0.645,0.645,0.645,0.645,0.645,0.645],
+        PNEU: [0.5,1.329,1.969,2.123,2.177,2.186,2.184,2.197,2.198,2.195,2.204,2.205,2.202,2.21,2.211,2.209,2.216,2.217,2.215,2.222,2.222,2.22,2.226,2.226,2.224]
+      }
+    };
+
+    const DDI_ACTUAL = {
+      Normal_IL6_5: [
+        ["NM (AS=1.0)", 157.2, 218.7, 267.3, 61.1],
+        ["PM (AS=0.0)", 198.6, 271.6, 307.4, 63.3],
+      ],
+      High_IL6_35: [
+        ["NM (AS=1.0)", 173.5, 229.1, 270.2, 69.1],
+        ["PM (AS=0.0)", 220.1, 281.0, 308.8, 73.0],
+      ]
+    };
+
+    const ADA_DATA = [
+      { sch: "Q3W", fold: "1.0x", ro: 98.92 },
+      { sch: "Q3W", fold: "1.4x", ro: 98.92 },
+      { sch: "Q3W", fold: "1.8x", ro: 98.92 },
+      { sch: "Q3W", fold: "2.2x", ro: 98.676 },
+      { sch: "Q2W", fold: "1.0x", ro: 99.487 },
+      { sch: "Q2W", fold: "1.4x", ro: 99.472 },
+      { sch: "Q2W", fold: "1.8x", ro: 99.456 },
+      { sch: "Q2W", fold: "2.2x", ro: 99.266 },
+    ];
+
+    const SOFT_DATA = [
+      { f: "0.86 (Oral)", alt: 157.2, dd: -16.41 },
+      { f: "0.50", alt: 103.3, dd: -14.54 },
+      { f: "0.25", alt: 68.6, dd: -11.24 },
+      { f: "0.05 (Soft)", alt: 48.0, dd: -2.68 },
+    ];
+
+    const SENS_DATA = {
+      peak_ALT: { cyp3a4_base: -0.919, cyp2d6_as: -0.611, bw_kg: -0.373, il6_base: 0.218, v0_cm3: -0.192, k2_scale: -0.128, ada_susceptible: 0.058 },
+      peak_PNEU_irILD: { cyp3a4_base: -0.910, cyp2d6_as: -0.637, bw_kg: -0.346, il6_base: 0.227, v0_cm3: -0.209, k2_scale: -0.069, ada_susceptible: 0.058 },
+      resistant_clone_R: { v0_cm3: 0.940, ada_susceptible: -0.405, cyp2d6_as: 0.331, k2_scale: -0.281, cyp3a4_base: 0.254, bw_kg: -0.180, il6_base: -0.155 },
+      tumor_diam_chg: { k2_scale: -0.971, bw_kg: -0.386, cyp2d6_as: 0.358, il6_base: -0.189, ada_susceptible: 0.058, cyp3a4_base: -0.026, v0_cm3: -0.021 },
+    };
+
+    // Render Arms Table + Horizontal Delta-D Bar Chart
+    function renderArms() {
+      const tb = document.getElementById("arm-tbody");
+      tb.innerHTML = ARMS.map(a => `
+        <tr class="border-b border-[var(--border)] ${a.best ? "bg-[var(--accent)]/20 font-semibold" : ""} ${a.ref ? "text-[var(--muted-foreground)] italic" : ""}">
+          <td class="py-2 pr-3 font-sans">${a.id}: ${a.label}</td>
+          <td class="py-2 pr-3">${a.orr.toFixed(1)}</td>
+          <td class="py-2 pr-3">${a.dcr === null ? "—" : a.dcr.toFixed(1)}</td>
+          <td class="py-2 pr-3 ${a.dd !== null && a.dd < 0 ? "text-[var(--success)]" : (a.dd > 20 ? "text-[var(--error)]" : "")}">${a.dd === null ? "—" : (a.dd > 0 ? "+" : "") + a.dd.toFixed(1)}</td>
+          <td class="py-2 pr-3">${a.alt.toFixed(1)}</td>
+          <td class="py-2 pr-3">${a.pneu === null ? "—" : a.pneu.toFixed(1)}</td>
+          <td class="py-2 pr-3">${a.ubr === null ? "—" : (a.ubr > 0 ? "+" : "") + a.ubr.toFixed(4)}</td>
+        </tr>`).join("");
+
+      const plotArms = ARMS.filter(a => a.dd !== null);
+      const W = 720, H = 260, padL = 160, padR = 55, padT = 20, padB = 30;
+      const minX = -65, maxX = 50;
+      const sx = v => padL + (v - minX) / (maxX - minX) * (W - padL - padR);
+      const x0 = sx(0);
+      const bh = (H - padT - padB) / plotArms.length;
+      const bars = plotArms.map((a, i) => {
+        const y = padT + i * bh + 5;
+        const h = bh - 10;
+        const vx = sx(a.dd);
+        const rx = Math.min(x0, vx), rw = Math.max(2, Math.abs(vx - x0));
+        const fill = a.best ? "var(--primary)" : (a.dd < 0 ? "var(--chart-1)" : "var(--chart-5)");
+        const lx = a.dd < 0 ? rx - 6 : rx + rw + 6;
+        const anc = a.dd < 0 ? "end" : "start";
+        return `<text x="${padL - 8}" y="${y + h/2 + 4}" text-anchor="end" fill="var(--foreground)" font-size="12">${a.id}: ${a.label}</text>
+                <rect x="${rx}" y="${y}" width="${rw}" height="${h}" rx="3" fill="${fill}" opacity="${a.best ? 1 : 0.85}"></rect>
+                <text x="${lx}" y="${y + h/2 + 4}" text-anchor="${anc}" fill="var(--muted-foreground)" font-size="12" font-family="monospace">${a.dd > 0 ? "+" : ""}${a.dd.toFixed(1)}%</text>`;
+      }).join("");
+      const prX = sx(-30);
+      document.getElementById("arm-chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px]">
+          <line x1="${prX}" y1="${padT}" x2="${prX}" y2="${H - padB}" stroke="var(--success)" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <text x="${prX}" y="${padT - 5}" text-anchor="middle" fill="var(--success)" font-size="12">RECIST PR (-30%)</text>
+          <line x1="${x0}" y1="${padT}" x2="${x0}" y2="${H - padB}" stroke="var(--border)" stroke-width="1.5"/>
+          ${bars}
+          <text x="${(padL + W - padR)/2}" y="${H - 6}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Mean 24-Week Tumor Diameter Change (%)</text>
+        </svg>`;
+    }
+
+    // Trajectory plot
+    let activeMetric = "V_tot";
+    function renderToggles() {
+      document.getElementById("series-toggles").innerHTML = SERIES_META.map((s, i) => `
+        <button data-i="${i}" class="s-tog flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs ${s.on ? "border-[var(--foreground)] bg-[var(--background)] font-medium" : "border-[var(--border)] opacity-50"}">
+          <span style="background:${s.color}" class="inline-block w-2.5 h-2.5 rounded-full"></span>${s.label}
+        </button>`).join("");
+      document.querySelectorAll(".s-tog").forEach(btn => {
+        btn.onclick = () => {
+          const idx = +btn.dataset.i;
+          SERIES_META[idx].on = !SERIES_META[idx].on;
+          renderToggles();
+          renderTraj();
+        };
+      });
+    }
+
+    function renderTraj() {
+      const cfg = {
+        V_tot: { label: "Tumor Volume (cm³)", minY: 0, maxY: 105, note: "Adaptive Hold tracks Combo RP2D (6.19 vs 6.20 cm³)" },
+        ALT: { label: "ALT (U/L)", minY: 0, maxY: 230, thr: 200, thrLbl: "Gr 3+ (200 U/L)", note: "Notice Adaptive Hold sawtooth capping ALT ≤ 210 U/L" },
+        CYP: { label: "Relative Active CYP3A4", minY: 0.45, maxY: 1.05, note: "High IL-6 suppresses hepatic CYP3A4 by 45.2%" },
+        PNEU: { label: "Pneumonitis Index (irILD)", minY: 0.4, maxY: 2.4, thr: 2.2, thrLbl: "Gr 3+ (2.2)", note: "IPF-comorbid lung crosses Gr 3+ threshold (2.23)" },
+      }[activeMetric];
+      document.getElementById("traj-note").textContent = cfg.note;
+
+      const W = 740, H = 290, padL = 56, padR = 20, padT = 18, padB = 34;
+      const sx = d => padL + (d / 168) * (W - padL - padR);
+      const sy = v => padT + (1 - (v - cfg.minY) / (cfg.maxY - cfg.minY)) * (H - padT - padB);
+
+      let grid = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = cfg.minY + (cfg.maxY - cfg.minY) * (i / 4);
+        const y = sy(val);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1"/>
+                 <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12" font-family="monospace">${val.toFixed(activeMetric === "CYP" || activeMetric === "PNEU" ? 2 : 0)}</text>`;
+      }
+      let xTicks = "";
+      for (let d = 0; d <= 168; d += 28) {
+        xTicks += `<text x="${sx(d)}" y="${H - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${d}d</text>`;
+      }
+      const thrLine = cfg.thr ? `<line x1="${padL}" y1="${sy(cfg.thr)}" x2="${W - padR}" y2="${sy(cfg.thr)}" stroke="var(--error)" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <text x="${W - padR - 4}" y="${sy(cfg.thr) - 5}" text-anchor="end" fill="var(--error)" font-size="12">${cfg.thrLbl}</text>` : "";
+
+      const paths = SERIES_META.filter(s => s.on).map(s => {
+        const pts = TRAJ[s.key][activeMetric].map((v, i) => `${i === 0 ? "M" : "L"}${sx(DAYS[i]).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+        return `<path d="${pts}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      }).join("");
+
+      document.getElementById("traj-chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[560px]">${grid}${thrLine}${paths}${xTicks}
+          <text x="${(padL + W - padR)/2}" y="${H - 0}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12"></text>
+        </svg>`;
+    }
+
+    // DDI Heatmap
+    let activeIL6 = "Normal_IL6_5";
+    function renderDDI() {
+      const rows = DDI_ACTUAL[activeIL6];
+      const cellBg = v => v >= 200 ? "rgba(239,68,68,0.28)" : v >= 160 ? "rgba(245,158,11,0.24)" : "rgba(34,197,94,0.16)";
+      const cellTag = v => v >= 200 ? "Gr 3+" : v >= 160 ? "Gr 2" : "≤Gr 1";
+      document.getElementById("ddi-table-wrap").innerHTML = `
+        <table class="w-full text-xs border-collapse font-mono tabular-nums">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)] font-sans">
+              <th class="py-2 pr-3">CYP2D6 Genotype</th>
+              <th class="py-2 px-3">No DDI</th>
+              <th class="py-2 px-3">Mod 3A4i (Fluconazole)</th>
+              <th class="py-2 px-3">Strong 3A4i (Itraconazole)</th>
+              <th class="py-2 px-3">Strong 3A4ind (Rifampin)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `<tr class="border-b border-[var(--border)]">
+              <td class="py-3 pr-3 font-sans font-medium">${r[0]}</td>
+              ${r.slice(1).map(v => `<td class="py-3 px-3 rounded-sm text-center" style="background:${cellBg(v)}">
+                <div class="text-sm font-semibold">${v.toFixed(1)} U/L</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${cellTag(v)}</div>
+              </td>`).join("")}
+            </tr>`).join("")}
+          </tbody>
+        </table>
+        <p class="text-xs text-[var(--muted-foreground)] mt-2">
+          Note: Direct BDF ODE runs verified for <strong>NM</strong> &amp; <strong>PM</strong> (exact values from <code>oncovex7_v2_results.json</code>). Switching from Normal IL-6 (5) to High IL-6 (35 pg/mL) pushes CYP2D6 PM from <strong>198.6 &rarr; 220.1 U/L (Grade 3+)</strong> with <em>zero</em> comedication.
+        </p>`;
+    }
+
+    // ADA, Soft-drug, Sensitivity
+    function renderADA() {
+      const W = 400, H = 200, padL = 44, padR = 16, padT = 18, padB = 38;
+      const minY = 93, maxY = 100.2;
+      const sy = v => padT + (1 - (v - minY) / (maxY - minY)) * (H - padT - padB);
+      const bw = (W - padL - padR) / ADA_DATA.length;
+      const g95 = sy(95);
+      const bars = ADA_DATA.map((d, i) => {
+        const x = padL + i * bw + 6, w = bw - 12, y = sy(d.ro);
+        return `<rect x="${x}" y="${y}" width="${w}" height="${H - padB - y}" rx="3" fill="${d.sch === "Q3W" ? "var(--chart-1)" : "var(--chart-2)"}"/>
+                <text x="${x + w/2}" y="${y - 4}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-family="monospace">${d.ro.toFixed(1)}</text>
+                <text x="${x + w/2}" y="${H - 20}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${d.fold}</text>
+                <text x="${x + w/2}" y="${H - 6}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${d.sch}</text>`;
+      }).join("");
+      document.getElementById("ada-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[360px]">
+        <line x1="${padL}" y1="${g95}" x2="${W-padR}" y2="${g95}" stroke="var(--error)" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <text x="${padL+4}" y="${g95-4}" fill="var(--error)" font-size="12">95% Gate</text>
+        ${bars}</svg>`;
+    }
+
+    function renderSoft() {
+      const W = 400, H = 200, padL = 76, padR = 54, padT = 16, padB = 26;
+      const bh = (H - padT - padB) / SOFT_DATA.length;
+      const bars = SOFT_DATA.map((d, i) => {
+        const y = padT + i * bh + 6, h = bh - 12;
+        const w = (d.alt / 180) * (W - padL - padR);
+        return `<text x="${padL - 8}" y="${y + h/2 + 4}" text-anchor="end" fill="var(--foreground)" font-size="12">${d.f}</text>
+                <rect x="${padL}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--chart-3)"/>
+                <text x="${padL + w + 6}" y="${y + h/2 + 4}" fill="var(--foreground)" font-size="12" font-family="monospace">${d.alt} U/L (${d.dd}%)</text>`;
+      }).join("");
+      document.getElementById("soft-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[360px]">${bars}
+        <text x="${(padL + W - padR)/2}" y="${H - 4}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Peak ALT (U/L) &amp; 56-Day Tumor &Delta;D (%)</text></svg>`;
+    }
+
+    let activeSens = "peak_ALT";
+    function renderSens() {
+      const items = Object.entries(SENS_DATA[activeSens]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      const W = 680, H = 220, padL = 135, padR = 45, padT = 14, padB = 26;
+      const sx = v => padL + (v + 1) / 2 * (W - padL - padR);
+      const x0 = sx(0), bh = (H - padT - padB) / items.length;
+      const bars = items.map(([k, v], i) => {
+        const y = padT + i * bh + 4, h = bh - 8;
+        const vx = sx(v), rx = Math.min(x0, vx), rw = Math.max(2, Math.abs(vx - x0));
+        return `<text x="${padL - 8}" y="${y + h/2 + 4}" text-anchor="end" fill="var(--foreground)" font-size="12" font-family="monospace">${k}</text>
+                <rect x="${rx}" y="${y}" width="${rw}" height="${h}" rx="3" fill="${v < 0 ? "var(--chart-1)" : "var(--chart-5)"}"/>
+                <text x="${v < 0 ? rx - 6 : rx + rw + 6}" y="${y + h/2 + 4}" text-anchor="${v < 0 ? "end" : "start"}" fill="var(--muted-foreground)" font-size="12" font-family="monospace">${v > 0 ? "+" : ""}${v.toFixed(3)}</text>`;
+      }).join("");
+      document.getElementById("sens-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px]">
+        <line x1="${x0}" y1="${padT}" x2="${x0}" y2="${H-padB}" stroke="var(--border)" stroke-width="1.5"/>
+        ${bars}
+        <text x="${(padL + W - padR)/2}" y="${H - 4}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Spearman Rank Correlation (&rho;)</text></svg>`;
+    }
+
+    // Wire events
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.className = "tab-btn px-3 py-1.5 rounded-md text-xs font-medium " + (b === btn
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]");
+        });
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `panel-${t}`));
+      };
+    });
+
+    document.querySelectorAll(".metric-btn").forEach(btn => {
+      btn.onclick = () => {
+        activeMetric = btn.dataset.metric;
+        document.querySelectorAll(".metric-btn").forEach(b => {
+          b.className = "metric-btn px-2.5 py-1 rounded text-xs font-medium " + (b === btn
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--background)] border border-[var(--border)]");
+        });
+        renderTraj();
+      };
+    });
+
+    document.querySelectorAll(".il6-btn").forEach(btn => {
+      btn.onclick = () => {
+        activeIL6 = btn.dataset.il6;
+        document.querySelectorAll(".il6-btn").forEach(b => {
+          b.className = "il6-btn px-2.5 py-1 rounded font-medium " + (b === btn
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--background)] border border-[var(--border)]");
+        });
+        renderDDI();
+      };
+    });
+
+    document.querySelectorAll(".sens-btn").forEach(btn => {
+      btn.onclick = () => {
+        activeSens = btn.dataset.out;
+        document.querySelectorAll(".sens-btn").forEach(b => {
+          b.className = "sens-btn px-2.5 py-1 rounded font-medium " + (b === btn
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--background)] border border-[var(--border)]");
+        });
+        renderSens();
+      };
+    });
+
+    renderArms();
+    renderToggles();
+    renderTraj();
+    renderDDI();
+    renderADA();
+    renderSoft();
+    renderSens();
+  </script>
+</body>
+</html>

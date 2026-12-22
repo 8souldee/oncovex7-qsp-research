@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "compiled_date": "2026-12-22",
+  "purpose": "Real published clinical trial, regulatory label, and meta-analysis benchmarks used to anchor and stress-test ONCOVEX-7 v2.0 (VEGFR2/c-MET/AXL TKI + bispecific PD-1/CTLA-4 IgG1).",
+  "benchmarks": {
+    "CheckMate_9ER_aRCC": {
+      "comparator": "Nivolumab (240 mg Q2W) + Cabozantinib (40 mg QD) vs Sunitinib (n=651; 323 vs 328)",
+      "indication": "1L advanced/metastatic RCC",
+      "citation": "Motzer RJ et al., Lancet Oncol 2022;23(7):888-898; ASCO GU 2023 (44-mo median follow-up); PMC9590624",
+      "url": "https://www.ajmc.com/view/after-more-than-3-years-nivolumab-with-cabozantinib-shows-sustained-response-over-sunitinib-in-rcc",
+      "metrics": {
+        "ORR_pct": 55.7,
+        "CR_pct": 12.0,
+        "mPFS_mo_44m_fu": 16.6,
+        "mOS_mo_44m_fu": 49.5,
+        "mDoR_mo": 23.1,
+        "Gr3plus_TEAE_pct": 75.0,
+        "Gr3plus_ALT_pct": 5.0,
+        "Gr3plus_irAE_ALT_pct": 2.0,
+        "Gr3plus_HTN_pct": 13.0,
+        "Gr3plus_diarrhea_pct": 7.0,
+        "Gr3plus_PPE_pct": 8.0,
+        "median_time_to_first_cabo_reduction_days": 98
+      },
+      "provenance": "ANCHORED"
+    },
+    "Cabozantinib_FDA_DDI_Label": {
+      "comparator": "Cabozantinib (COMETRIQ NDA 203756 / CABOMETYX NDA 208692)",
+      "citation": "FDA Clinical Pharmacology Review, NDA 203756Orig1s000 (2012) & NDA 208692 labels",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/203756orig1s000clinpharmr.pdf",
+      "metrics": {
+        "ketoconazole_400mg_27d_AUC_change_pct": 38.0,
+        "ketoconazole_AUCR": 1.38,
+        "rifampin_600mg_31d_AUC_change_pct": -77.0,
+        "rifampin_AUCR": 0.23,
+        "QTcF_increase_ms_range": [10.0, 15.0],
+        "pH_dependent_solubility_note": "Practically insoluble at gastric pH > 4"
+      },
+      "provenance": "ANCHORED"
+    },
+    "Nivolumab_PopPK_TGA": {
+      "comparator": "Nivolumab (anti-PD-1 IgG4)",
+      "citation": "TGA AusPAR Clinical Evaluation Report (nivolumab, 2014)",
+      "url": "https://www.tga.gov.au/sites/default/files/auspar-nivolumab-160823-cer.pdf",
+      "metrics": {
+        "CL_L_per_h": 0.01,
+        "CL_L_per_day": 0.24,
+        "Vss_L": 7.92,
+        "half_life_days": 24.8,
+        "IIV_CV_pct_upper": 30.0,
+        "trough_accumulation_index": 3.0
+      },
+      "provenance": "ANCHORED"
+    },
+    "Cadonilimab_AK104_Bispecific": {
+      "comparator": "Cadonilimab (PD-1/CTLA-4 bispecific IgG1) + TKI / Chemo",
+      "citation": "COMPASSION-01 (PMC10694581); NSCLC Ph Ib/II (PubMed 37677918); uHCC 1L propensity-matched (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10694581/",
+      "metrics": {
+        "uHCC_1L_combo_mPFS_mo": 6.7,
+        "uHCC_1L_PD1_mPFS_mo": 3.3,
+        "uHCC_1L_combo_mOS_mo": 13.7,
+        "uHCC_1L_PD1_mOS_mo": 6.7,
+        "uHCC_PSM_Gr3plus_TRAE_pct": 17.1
+      },
+      "provenance": "ANCHORED"
+    },
+    "ICI_ADA_Meta_Analysis": {
+      "comparator": "Treatment-emergent anti-drug antibodies across 141 ICI trials",
+      "citation": "PMC10806538 (2024) & Clin Cancer Res 2020;26(4):787",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10806538/",
+      "metrics": {
+        "atezolizumab_ADA_pct": 29.6,
+        "nivolumab_ADA_pct": 11.2,
+        "avelumab_ADA_pct": 5.9,
+        "ipilimumab_ADA_pct": 5.4,
+        "durvalumab_ADA_pct": 2.9,
+        "pembrolizumab_ADA_pct": 2.1
+      },
+      "provenance": "ANCHORED"
+    },
+    "IL6_CYP3A4_Phenoconversion": {
+      "comparator": "Cytokine-mediated hepatic CYP3A4 suppression in inflammation/cancer",
+      "citation": "Clin Transl Sci (PMC8841519); PMC10864933 (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8841519/",
+      "metrics": {
+        "CYP3A4_downregulation_pct_low": 20.0,
+        "CYP3A4_downregulation_pct_high": 70.0
+      },
+      "provenance": "ANCHORED"
+    },
+    "NSCLC_CTLA4_Pneumonitis_Meta": {
+      "comparator": "High-grade (Grades 3-5) pneumonitis with CTLA-4-containing regimens in NSCLC",
+      "citation": "Front Med 2025 (PMC12364688)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12364688/",
+      "metrics": {
+        "Gr3_to_5_pneumonitis_pct": 1.6,
+        "CI_95_low_pct": 0.5,
+        "CI_95_high_pct": 2.6,
+        "I2_heterogeneity_pct": 75.3,
+        "CTLA4_monotherapy_pct_approx": 1.2
+      },
+      "provenance": "ANCHORED"
+    }
+  }
+}
