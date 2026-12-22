@@ -79,6 +79,24 @@ All tumor biology parameters were **frozen** (no tuning for higher ORR). Same `n
 - **Real trade-off noted:** In all-comers, restoring CYP3A4 (`0.667 → 0.912`) trimmed one borderline patient's exposure (`81.2% → 75.0%` ORR) while eliminating all Gr 3+ liver/lung toxicity. The `100%` subgroup figure reflects small-sample (`n = 8`) pre-selection and is **not** a clinical claim.
 - **v2.1 SHA-256 Digest:** `4f79921b2d03cecefbd0eb7213cf61eca15a56f9b1525034676bcee869f474c6`
 
+### 8. v2.2 Survivability, Whole-Body Safety, Indian `CYP2D6` & TB/Rifampin Study (`results/oncovex7_v22_survivability_india.json`)
+All tumor biology remained **strictly frozen**. Tested `n = 16` paired **Central Indian** virtual patients (`Frontiers Pharmacol 2025`: `46.2%` non-normal `CYP2D6`, `5.3%` UM; `7` fragile/ILD lungs; `4` on concurrent **TB rifampin**) across 5 real-world clinical protocols, adding **diarrhea (`7.0%` vs CheckMate 9ER `7%`), PPE (`6.8%` vs `8%`), thyroid (`33.6%` vs `34%`), cardiac `QTcF` (`+11.3 ms` vs FDA NDA 203756 `+10–15 ms`)**, and continuous **12/24-month PFS & OS survivability**:
+
+| Protocol | ORR % | **WB Safe Win %** | **24-mo OS %** | **mPFS (mo)** | **mOS (mo)** | Gr 3+ ALT % | Gr 3+ PNEU % | QTcF | Tox Score |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P1: Standard RP2D (80 mg) | 62.5 | **37.5** | 57.4 | 16.6 | 31.0 | 12.5 | 31.2 | +11.3 ms | 0.185 |
+| P2: Intermittent 2w/1w (80 mg) | 56.2 | 43.8 | 54.5 | 14.6 | 28.7 | 12.5 | 18.8 | +11.3 ms | 0.141 |
+| P3: IL-6R Shield (80 mg) | 62.5 | **56.2** | 58.5 | 16.5 | 32.4 | 6.2 | **0.0** | +10.1 ms | 0.053 |
+| P4: IL-6R Shield + Lower TKI (60 mg) | 56.2 | 56.2 | 57.9 | 16.0 | 32.0 | **0.0** | **0.0** | **+9.2 ms** | **0.031** |
+| **P5: Non-Inducing TB Swap + IL-6R Shield (80 mg) `★ PARETO`** | **81.2** | **75.0** | **61.3** | **18.0** | **34.4** | 6.2 | **0.0** | +11.9 ms | 0.058 |
+
+- **TB + Cancer Subgroup (`n = 4` taking rifampin — major real-world Indian oncology trap):** Unshielded rifampin (`P1`) dropped tumor shrinkage to **`25.0%` ORR / `25.0%` Safe Win** (`24-mo OS 55.8%`, `ΔD = -28.3%`). Swapping to a non-inducing TB regimen + IL-6R shield (`P5`) restored **`100.0%` ORR / `100.0%` Safe Win** (`24-mo OS 61.9%`, `ΔD = -42.2%`) — *illustrative small subgroup (`n = 4`), not a clinical guarantee.*
+- **Population `CYP2D6` Contrast (per 1,000 simulated adults):**
+  - `EUROPEAN_DEFAULT`: PM `45` · IM `355` · NM `568` · UM `32`
+  - `SOUTH_INDIAN` (`PubMed 16880622`): PM **`6`** · IM `240` · NM **`714`** · UM `40`
+  - `CENTRAL_INDIAN` (`Frontiers Pharmacol 2025`): PM `25` · IM **`384`** · NM `538` · UM **`53`**
+- **v2.2 SHA-256 Digest:** `f45dc564c806db829cf0c14e1cc28f704c290a11a60932e85fc47ece1740e580`
+
 ---
 
 ## Published Clinical & Regulatory Anchors
@@ -101,14 +119,13 @@ All tumor biology parameters were **frozen** (no tuning for higher ORR). Same `n
 ```bash
 python3 -m pip install -r requirements.txt
 
-# 1. Run 16 ASME V&V 40 verification & pharmacology tests
-python3 -m pytest tests/test_oncovex7_v2.py -v
+# 1. Run all 21 ASME V&V 40 verification & pharmacology tests (v2.0 + v2.1 + v2.2)
+python3 -m pytest tests/ -v
 
-# 2. Reproduce sealed v2.0 discovery JSON + SHA-256 hash
+# 2. Reproduce sealed v2.0, v2.1 (lung-shield), and v2.2 (survivability + India PGx/TB) runs
 python3 scripts/run_discovery_sweeps.py --n-per-arm 10 --n-sens 20 --days 168
-
-# 3. Scale up for HPC / publication cohorts
-python3 scripts/run_discovery_sweeps.py --n-per-arm 50 --n-sens 100 --days 168
+python3 scripts/run_v21_lung_shield.py
+python3 scripts/run_v22_survivability_india.py
 ```
 
 ## AI-Assisted Research & Attribution
