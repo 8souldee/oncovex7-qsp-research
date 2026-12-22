@@ -61,6 +61,20 @@ Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologi
 - **Resistant Clone (`V_R`):** `v0_cm3` baseline tumor burden (`ρ = +0.940`)
 - **Tumor Diameter Change:** `k2_scale` intrinsic sensitivity (`ρ = -0.971`)
 
+### 7. v2.1 Honest Paired Lung-Shield Experiment (`results/oncovex7_v21_lung_shield.json`)
+All tumor biology parameters were **frozen** (no tuning for higher ORR). Same `n = 16` diverse patients (half normal lung, half fragile/ILD-like lung), 168-day multi-dose BDF ODEs — **Safe Win** = RECIST PR (`ΔD ≤ -30%`) **AND** no Gr 3+ ALT **AND** no Gr 3+ pneumonitis:
+
+| Strategy | `n` | ORR % | Gr 3+ ALT % | Gr 3+ PNEU % | **Safe Win %** | Min CYP3A4 | Mean Peak PNEU |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unshielded Combo RP2D | 16 | 81.2 | 18.8 | 31.2 | **56.2** | 0.667 | 1.87 |
+| Combo + Adaptive ALT Hold | 16 | 81.2 | 18.8 | 31.2 | **56.2** | 0.667 | 1.86 |
+| **Combo + IL-6R Lung-Shield (`tocilizumab`-like)** | 16 | **75.0** | **0.0** | **0.0** | **75.0** | **0.912** | **1.21** |
+| IL-6R Shield + Biomarker Top 50% *(illustrative subgroup)* | 8 | 100.0 | 0.0 | 0.0 | 100.0 | 0.984 | 1.13 |
+
+- **Fragile / ILD Lung Subgroup (`n = 8`):** Unshielded achieved only **`25.0%` Safe Win** (`37.5%` Gr 3+ ALT, `62.5%` Gr 3+ pneumonitis). Adding the **IL-6R Lung-Shield** lifted Safe Win **3× to `75.0%`** (`0.0%` Gr 3+ ALT, `0.0%` Gr 3+ pneumonitis) with **identical `75.0%` ORR**!
+- **Real trade-off noted:** In all-comers, restoring CYP3A4 (`0.667 → 0.912`) trimmed one borderline patient's exposure (`81.2% → 75.0%` ORR) while eliminating all Gr 3+ liver/lung toxicity. The `100%` subgroup figure reflects small-sample (`n = 8`) pre-selection and is **not** a clinical claim.
+- **v2.1 SHA-256 Digest:** `4f79921b2d03cecefbd0eb7213cf61eca15a56f9b1525034676bcee869f474c6`
+
 ---
 
 ## Published Clinical & Regulatory Anchors

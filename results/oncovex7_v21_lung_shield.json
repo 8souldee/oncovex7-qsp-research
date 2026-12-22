@@ -1,0 +1,88 @@
+{
+  "biomarker_k2_median_cutoff": 0.996,
+  "days": 168,
+  "elapsed_sec": 166.58,
+  "experiment": "ONCOVEX-7 v2.1 Paired Lung-Shield & Safe-Responder Study",
+  "fragile_ILD_subgroup": [
+    {
+      "Gr3_ALT_pct": 37.5,
+      "Gr3_PNEU_pct": 62.5,
+      "ORR_pct": 75.0,
+      "SAFE_RESPONDER_pct": 25.0,
+      "mean_end_diam_chg_pct": -42.45,
+      "mean_min_CYP3A4_rel": 0.622,
+      "mean_peak_ALT_U_L": 172.7,
+      "mean_peak_PNEU_idx": 2.302,
+      "n": 8,
+      "strategy": "Fragile_ILD_Unshielded"
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 75.0,
+      "SAFE_RESPONDER_pct": 75.0,
+      "mean_end_diam_chg_pct": -40.91,
+      "mean_min_CYP3A4_rel": 0.847,
+      "mean_peak_ALT_U_L": 141.8,
+      "mean_peak_PNEU_idx": 1.422,
+      "n": 8,
+      "strategy": "Fragile_ILD_IL6R_Shield"
+    }
+  ],
+  "master_seed": 49,
+  "model_version": "ONCOVEX7-QSP-PBPK-v2.0.0",
+  "n_fragile_ILD_patients": 8,
+  "n_paired_patients": 16,
+  "results_hash": "4f79921b2d03cecefbd0eb7213cf61eca15a56f9b1525034676bcee869f474c6",
+  "strategies": [
+    {
+      "Gr3_ALT_pct": 18.8,
+      "Gr3_PNEU_pct": 31.2,
+      "ORR_pct": 81.2,
+      "SAFE_RESPONDER_pct": 56.2,
+      "mean_end_diam_chg_pct": -43.41,
+      "mean_min_CYP3A4_rel": 0.667,
+      "mean_peak_ALT_U_L": 163.8,
+      "mean_peak_PNEU_idx": 1.872,
+      "n": 16,
+      "strategy": "1_Unshielded_Combo_RP2D"
+    },
+    {
+      "Gr3_ALT_pct": 18.8,
+      "Gr3_PNEU_pct": 31.2,
+      "ORR_pct": 81.2,
+      "SAFE_RESPONDER_pct": 56.2,
+      "mean_end_diam_chg_pct": -42.95,
+      "mean_min_CYP3A4_rel": 0.667,
+      "mean_peak_ALT_U_L": 162.1,
+      "mean_peak_PNEU_idx": 1.861,
+      "n": 16,
+      "strategy": "2_Combo_Adaptive_ALT_Hold"
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 75.0,
+      "SAFE_RESPONDER_pct": 75.0,
+      "mean_end_diam_chg_pct": -41.62,
+      "mean_min_CYP3A4_rel": 0.912,
+      "mean_peak_ALT_U_L": 133.5,
+      "mean_peak_PNEU_idx": 1.207,
+      "n": 16,
+      "strategy": "3_Combo_IL6R_Lung_Shield"
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 100.0,
+      "SAFE_RESPONDER_pct": 100.0,
+      "mean_end_diam_chg_pct": -52.47,
+      "mean_min_CYP3A4_rel": 0.984,
+      "mean_peak_ALT_U_L": 122.6,
+      "mean_peak_PNEU_idx": 1.13,
+      "n": 8,
+      "strategy": "4_IL6R_Shield_Biomarker_Top50pct_Subgroup"
+    }
+  ],
+  "tumor_parameters_frozen": true
+}

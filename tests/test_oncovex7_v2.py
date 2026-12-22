@@ -153,3 +153,13 @@ def test_16_data_driven_bayesian_pos_monotonicity():
     p_high = m.compute_data_driven_bayesian_pos(orr_pct=55.0, gr3_alt_pct=5.0, gr3_pneu_pct=1.5)
     assert p_high["cumulative_PoS"] > p_low["cumulative_PoS"]
     assert 0.0 < p_high["cumulative_PoS"] < 1.0
+
+
+def test_17_il6_shield_protects_lung_and_liver():
+    cov_unsh = {**m.default_covariates(P), "pneu_sens": 2.2, "e_alv_base": 0.62, "IL6_base": 25.0, "il6_blockade": 0.0}
+    cov_shld = {**cov_unsh, "il6_blockade": 0.80}
+    r_unsh = m.simulate_patient(P, cov=cov_unsh, dose_a_mg=80.0, dose_b_mg_kg=3.0, days=56, rtol=1e-4, atol=1e-7)
+    r_shld = m.simulate_patient(P, cov=cov_shld, dose_a_mg=80.0, dose_b_mg_kg=3.0, days=56, rtol=1e-4, atol=1e-7)
+    assert r_shld["peak_PNEU"] < r_unsh["peak_PNEU"]
+    assert r_shld["min_CYP3A4_rel"] > r_unsh["min_CYP3A4_rel"]
+    assert r_shld["peak_ALT"] < r_unsh["peak_ALT"]

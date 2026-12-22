@@ -266,6 +266,7 @@ def default_covariates(p: ParamRegistryV2) -> Dict[str, float]:
         "e_alv_base": 0.85,
         "chemo_boost": 0.0,     # 0.0 normal; 1.0 carbo/paclitaxel backbone
         "il6_pheno_on": 1.0,    # 1.0 active IL-6 CYP3A4 phenoconversion; 0.0 ablation
+        "il6_blockade": 0.0,    # 0.0 none; 0.80 tocilizumab-like anti-IL-6R blockade (lung + CYP3A4 shield)
     }
 
 
@@ -444,6 +445,7 @@ def rhs_ode(
     dy[S_IMM_IFNG] = p.k_ifng_turn * (ifng_target - y[S_IMM_IFNG])
 
     # Dynamic IL-6 -> CYP3A4 Phenoconversion ODE (PMC8841519: 20%-70% downregulation)
+    il6_block = float(np.clip(cov.get("il6_blockade", 0.0), 0.0, 0.95))
     il6_prod = (
         p.k_deg_IL6 * cov["IL6_base"]
         + p.IL6_tum_gain * (v_tot / 100.0)
@@ -451,7 +453,7 @@ def rhs_ode(
     )
     dy[S_IL6] = il6_prod - p.k_deg_IL6 * y[S_IL6]
 
-    il6_eff = max(0.0, y[S_IL6] - p.IL6_base) * cov["il6_pheno_on"]
+    il6_eff = max(0.0, y[S_IL6] - p.IL6_base) * cov["il6_pheno_on"] * (1.0 - il6_block)
     supp = p.Emax_IL6_3A4 * il6_eff / (p.EC50_IL6_3A4 + il6_eff)
     dy[S_CYP3A4_REL] = p.k_deg_3A4 * (cov["CYP3A4_base"] * (1.0 - supp) - y[S_CYP3A4_REL])
 
@@ -494,7 +496,8 @@ def rhs_ode(
     dy[S_TOX_SBP] = p.k_out_SBP * (sbp_target - y[S_TOX_SBP])
 
     # FIBROVEX-bridged alveolar integrity & checkpoint pneumonitis (irILD)
-    ici_lung_drive = p.S_ici_PNEU * ro_lun_pd1 * max(0.0, y[S_IMM_IFNG] - 0.6) * cov["pneu_sens"]
+    # Anti-IL-6R (tocilizumab-like) blunts cytokine-amplified pneumonitis without touching tumor kill
+    ici_lung_drive = p.S_ici_PNEU * ro_lun_pd1 * max(0.0, y[S_IMM_IFNG] - 0.6) * cov["pneu_sens"] * (1.0 - 0.65 * il6_block)
     tki_lung_drive = p.S_alv_PNEU * (cu_lun_nM / (p.EC50_PNEU_nM + cu_lun_nM)) * cov["pneu_sens"]
     k_inj_eff = p.k_inj_E * (1.0 + 0.9 * tki_lung_drive + 0.8 * ici_lung_drive)
     dy[S_LUNG_E_ALV] = p.k_rep_E * (1.0 - y[S_LUNG_E_ALV]) - k_inj_eff * y[S_LUNG_E_ALV]
