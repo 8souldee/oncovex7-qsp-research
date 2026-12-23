@@ -291,28 +291,40 @@
 
         <div class="card">
           <h2>
-            <span>Real-Time Multi-Stress Discovery Search</span>
-            <button class="btn btn-sm" id="exportBtn" type="button">Export Top JSON</button>
+            <span>Real-Time Evolutionary Discovery Engine</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="resetHofBtn" type="button">Reset Memory</button>
+              <button class="btn btn-sm" id="exportBtn" type="button">Export Top JSON</button>
+            </div>
           </h2>
           <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
-            Generates <strong>320 random drug candidates</strong> (with frozen tumor-kill physics!) and simulates <strong>every candidate across 4 stress patients</strong>: (1) Fragile ILD + TB Rifampin, (2) Fragile ILD + Azole, (3) CKD Stage 4 Kidney Failure, and (4) 2× Accidental Overdose check — <strong>1,280 full 168-day ODE runs live in your browser!</strong>
+            Every cycle generates a <strong>brand-new seed</strong> — 50% fresh random exploration + 50% evolutionary mutations of your best winners (tumor-kill physics strictly frozen!) — testing <strong>320 candidates × 4 stress patients (1,280 ODE sims)</strong> across ILD+TB, ILD+Azole, CKD-4, and 2× Overdose.
           </p>
           <div class="discovery-controls">
-            <button class="btn btn-primary" id="discoverBtn" type="button">🚀 Discover New Possibilities</button>
-            <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;">
-              Seed <input id="seedInput" type="number" value="42" min="1" max="99999" style="width:76px;padding:5px 7px;border-radius:7px;border:1px solid var(--border);background:var(--bg-soft);color:var(--fg);font-family:monospace;" />
+            <button class="btn btn-primary" id="discoverBtn" type="button">🚀 Run New Generation</button>
+            <button class="btn" id="autoBtn" type="button" style="border-color:var(--ok);color:var(--ok);">⏸ Auto-Evolve: ON</button>
+            <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input id="lockSeed" type="checkbox" /> Lock seed
             </label>
-            <span class="status-line" id="discoverStatus">Ready — click to run 1,280 ODE sims</span>
+            <input id="seedInput" type="number" value="1" min="1" max="9999999" aria-label="Discovery seed" style="width:94px;padding:5px 7px;border-radius:7px;border:1px solid var(--border);background:var(--bg-soft);color:var(--fg);font-family:monospace;" />
           </div>
+          <div class="kpi-grid" style="margin-bottom:10px;">
+            <div class="kpi"><div class="kpi-label">Generation</div><div class="kpi-num accent-txt" id="st-gen">0</div><div class="kpi-sub">Fresh seed each cycle</div></div>
+            <div class="kpi"><div class="kpi-label">Candidates Tested</div><div class="kpi-num" id="st-cands">0</div><div class="kpi-sub" id="st-sims">0 ODE sims</div></div>
+            <div class="kpi"><div class="kpi-label">Strict Winners</div><div class="kpi-num ok-txt" id="st-pass">0</div><div class="kpi-sub">Passed ALL gates</div></div>
+            <div class="kpi"><div class="kpi-label">Best Record ΔD</div><div class="kpi-num ok-txt" id="st-best">—</div><div class="kpi-sub" id="st-best-sub">Saved in browser</div></div>
+          </div>
+          <div class="status-line" id="discoverStatus" style="margin-bottom:10px;">Starting continuous discovery engine...</div>
 
           <div class="chart-box" style="margin-bottom:12px;">
             <div class="chart-title">
               <span>Live Pareto Discovery Map (click any dot to load into lab!)</span>
-              <span>Green = Passes ALL strict v3.2 + TGF-β ≥ 0.40 + CKD-4 gates</span>
+              <span>Green = Passes ALL strict v3.2 + TGF-β ≥ 0.40 + CKD-4 + 2×OD gates</span>
             </div>
             <svg id="paretoSvg" class="plot" viewBox="0 0 760 280" role="img" aria-label="Pareto scatter plot of discovered drug candidates"></svg>
           </div>
 
+          <h3 style="margin-top:4px;">All-Time Browser Hall of Fame (Top 10 Unique Winners — Saved Locally)</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -326,11 +338,31 @@
                   <th>ILD FVC/yr</th>
                   <th>min TGF-β</th>
                   <th>2× OD PNEU</th>
-                  <th>Gate</th>
+                  <th>Score</th>
                 </tr>
               </thead>
               <tbody id="discoverTableBody">
-                <tr><td colspan="10" style="color:var(--muted);text-align:center;padding:16px;">Click <strong>Discover New Possibilities</strong> above to search live!</td></tr>
+                <tr><td colspan="10" style="color:var(--muted);text-align:center;padding:16px;">Discovering your first batch...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>☁️ Cloud 46-State Daily Discoveries (GitHub Actions)</span>
+            <span class="badge accent" id="cloudMeta">Loading...</span>
+          </h2>
+          <p style="margin:0 0 8px;font-size:12px;color:var(--muted);">
+            Runs automatically <strong>every day on GitHub's cloud servers</strong> (07:30 AM IST, even when your device is offline) using the full <strong>46-state Python <code>SciPy BDF</code></strong> solver. Click any row to load it into the sliders!
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Metab</th><th>EC50</th><th>Shields</th><th>Mean ΔD</th><th>ILD FVC/yr</th><th>min TGF-β</th><th>2× OD</th><th>Gate</th></tr>
+              </thead>
+              <tbody id="cloudTableBody">
+                <tr><td colspan="9" style="color:var(--muted);text-align:center;padding:12px;">Waiting for first scheduled cloud run...</td></tr>
               </tbody>
             </table>
           </div>
@@ -781,36 +813,85 @@ function updateAll() {
 }
 
 // =========================================================================
-// Live 320-Candidate × 4-Stress-Test Discovery Search (1,280 ODE runs!)
+// Continuous Evolutionary Discovery Engine (Fresh Seed Every Cycle!)
+// 50% random exploration + 50% mutations of Hall-of-Fame winners
 // =========================================================================
+const HOF_KEY = "oncovex7_v32_hof_v1";
 let lastDiscovered = [];
+let hallOfFame = [];
+let cloudRows = [];
+let totalGen = 0, totalCands = 0, totalPass = 0;
+let autoRunning = true, autoTimer = null;
+
+function loadHof() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HOF_KEY) || "null");
+    if (raw && Array.isArray(raw.hof)) {
+      hallOfFame = raw.hof;
+      totalGen = raw.totalGen || 0;
+      totalCands = raw.totalCands || 0;
+      totalPass = raw.totalPass || 0;
+    }
+  } catch (_) {}
+}
+function saveHof() {
+  try {
+    localStorage.setItem(HOF_KEY, JSON.stringify({ hof: hallOfFame.slice(0, 10), totalGen, totalCands, totalPass }));
+  } catch (_) {}
+}
+function freshSeed() {
+  return Math.floor(((Date.now() * 1103515245 + Math.random() * 1e9) % 9999999)) + 1;
+}
+function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+function scoreCand(c) { return (c.passAll ? 1000 : 0) + (-c.mean_dd) * 1.15 + c.safety * 0.85; }
 
 function runLiveDiscovery() {
   const t0 = performance.now();
-  const seed = parseInt($("seedInput").value, 10) || 42;
+  const locked = $("lockSeed").checked;
+  const seed = locked ? (parseInt($("seedInput").value, 10) || 42) : freshSeed();
+  $("seedInput").value = seed;
   const rng = mulberry32(seed);
   const N = 320;
+  totalGen += 1;
 
   const STRESS = [
-    { e_alv_base: 0.62, pneu_sens: 2.15, fib_base: 1.15, fvc0: 2650, il6_base: 16, renal_rel: 1.0, i_3a4: 0.0, ind_3a4: 3.5, cyp2d6_as: 1.0 }, // ILD + TB
-    { e_alv_base: 0.62, pneu_sens: 2.15, fib_base: 1.15, fvc0: 2650, il6_base: 16, renal_rel: 1.0, i_3a4: 0.65, ind_3a4: 1.0, cyp2d6_as: 0.5 }, // ILD + Azole + IM
-    { e_alv_base: 0.85, pneu_sens: 1.0, fib_base: 1.0, fvc0: 3250, il6_base: 8, renal_rel: 0.25, i_3a4: 0.0, ind_3a4: 1.0, cyp2d6_as: 1.0 }, // CKD-4
-    { e_alv_base: 0.85, pneu_sens: 1.0, fib_base: 1.0, fvc0: 3250, il6_base: 5, renal_rel: 1.0, i_3a4: 0.0, ind_3a4: 1.0, cyp2d6_as: 1.0 }  // 2x Overdose check
+    { e_alv_base: 0.62, pneu_sens: 2.15, fib_base: 1.15, fvc0: 2650, il6_base: 16, renal_rel: 1.0, i_3a4: 0.0, ind_3a4: 3.5, cyp2d6_as: 1.0 },
+    { e_alv_base: 0.62, pneu_sens: 2.15, fib_base: 1.15, fvc0: 2650, il6_base: 16, renal_rel: 1.0, i_3a4: 0.65, ind_3a4: 1.0, cyp2d6_as: 0.5 },
+    { e_alv_base: 0.85, pneu_sens: 1.0, fib_base: 1.0, fvc0: 3250, il6_base: 8, renal_rel: 0.25, i_3a4: 0.0, ind_3a4: 1.0, cyp2d6_as: 1.0 },
+    { e_alv_base: 0.85, pneu_sens: 1.0, fib_base: 1.0, fvc0: 3250, il6_base: 5, renal_rel: 1.0, i_3a4: 0.0, ind_3a4: 1.0, cyp2d6_as: 1.0 }
   ];
 
+  const prevBestScore = hallOfFame.length ? hallOfFame[0].combScore : -1e9;
+  const parents = hallOfFame.filter((h) => h.passAll).slice(0, 6);
   const results = [];
+  let batchPass = 0;
+
   for (let i = 0; i < N; i++) {
-    const fm3 = +(0.08 + rng() * 0.62).toFixed(2);
-    const fm2 = +(0.05 + rng() * Math.min(0.28, 0.85 - fm3)).toFixed(2);
-    const fmr = +(1 - fm3 - fm2).toFixed(2);
+    let fm3, fm2, dose_mult, ec50, il6, tgfb, pde4, tag = "R";
+    if (parents.length > 0 && i >= N / 2) {
+      // Evolutionary mutation around an elite Hall-of-Fame winner!
+      const p = parents[Math.floor(rng() * parents.length)];
+      fm3 = +clamp(p.fm3 + (rng() - 0.5) * 0.14, 0.06, 0.72).toFixed(2);
+      fm2 = +clamp(p.fm2 + (rng() - 0.5) * 0.10, 0.05, Math.min(0.32, 0.88 - fm3)).toFixed(2);
+      dose_mult = +clamp(p.dose_mult + (rng() - 0.5) * 0.28, 0.55, 1.80).toFixed(2);
+      ec50 = Math.round(clamp(p.ec50 + (rng() - 0.5) * 50, 150, 320));
+      il6 = +clamp(p.il6 + (rng() - 0.5) * 0.18, 0.20, 0.85).toFixed(2);
+      tgfb = +clamp(p.tgfb + (rng() - 0.5) * 0.16, 0.0, 0.58).toFixed(2);
+      pde4 = +clamp(p.pde4 + (rng() - 0.5) * 0.18, 0.05, 0.70).toFixed(2);
+      tag = "E";
+    } else {
+      fm3 = +(0.06 + rng() * 0.64).toFixed(2);
+      fm2 = +(0.05 + rng() * Math.min(0.28, 0.85 - fm3)).toFixed(2);
+      dose_mult = +(0.60 + rng() * 1.00).toFixed(2);
+      ec50 = Math.round(155 + rng() * 165);
+      il6 = +(0.25 + rng() * 0.60).toFixed(2);
+      tgfb = +(0.02 + rng() * 0.54).toFixed(2);
+      pde4 = +(0.10 + rng() * 0.60).toFixed(2);
+    }
+    const fmr = +Math.max(0.05, 1 - fm3 - fm2).toFixed(2);
     const cand = {
-      id: `DISC-${String(i + 1).padStart(3, "0")}`,
-      fm3, fm2, fmr,
-      dose_mult: +(0.65 + rng() * 0.90).toFixed(2),
-      ec50: Math.round(160 + rng() * 150),
-      il6: +(0.30 + rng() * 0.55).toFixed(2),
-      tgfb: +(0.05 + rng() * 0.52).toFixed(2),
-      pde4: +(0.15 + rng() * 0.55).toFixed(2)
+      id: `G${totalGen}-${tag}${String(i + 1).padStart(3, "0")}`,
+      fm3, fm2, fmr, dose_mult, ec50, il6, tgfb, pde4
     };
     const rTB = simulatePatientJS(cand, STRESS[0], false);
     const rAZ = simulatePatientJS(cand, STRESS[1], false);
@@ -824,8 +905,8 @@ function runLiveDiscovery() {
     const max_pneu = Math.max(rTB.peak_pneu, rAZ.peak_pneu, rCK.peak_pneu);
     const max_sbp = Math.max(rTB.peak_sbp, rAZ.peak_sbp, rCK.peak_sbp);
     const passAll = rTB.strict_win && rAZ.strict_win && rCK.strict_win && rOD.peak_pneu < 2.2;
+    if (passAll) batchPass++;
 
-    // Organ safety score (0..100, higher = safer across TB, Azole, CKD-4, and 2x overdose!)
     const safety = Math.max(0, Math.min(100,
       100
       - Math.max(0, (max_alt - 90) * 0.25)
@@ -834,25 +915,44 @@ function runLiveDiscovery() {
       - Math.max(0, (-ild_fvc - 60) * 0.14)
       - (min_tgfb < 0.40 ? 28 : 0)
       - Math.max(0, (rOD.peak_pneu - 1.2) * 18)
-      - cand.il6 * 4 - cand.pde4 * 5 // slight honest shield tolerability tax
+      - cand.il6 * 4 - cand.pde4 * 5
     ));
-    results.push({ ...cand, mean_dd, ild_fvc, min_tgfb, max_alt, max_pneu, max_sbp, od2x_pneu: rOD.peak_pneu, passAll, safety });
+    const row = { ...cand, mean_dd, ild_fvc, min_tgfb, max_alt, max_pneu, max_sbp, od2x_pneu: rOD.peak_pneu, passAll, safety };
+    row.combScore = scoreCand(row);
+    results.push(row);
   }
 
-  // Sort: passAll first, then balanced efficacy + safety score
-  results.sort((a, b) => {
-    if (a.passAll !== b.passAll) return a.passAll ? -1 : 1;
-    const sa = (-a.mean_dd) * 1.15 + a.safety * 0.85;
-    const sb = (-b.mean_dd) * 1.15 + b.safety * 0.85;
-    return sb - sa;
-  });
+  totalCands += N;
+  totalPass += batchPass;
+  results.sort((a, b) => b.combScore - a.combScore);
   lastDiscovered = results;
+
+  // Merge unique candidates into persistent All-Time Hall of Fame
+  const sig = (c) => `${c.fm3}|${c.fm2}|${c.dose_mult}|${c.ec50}|${c.il6}|${c.tgfb}|${c.pde4}`;
+  const seen = new Set();
+  const merged = [];
+  for (const c of [...hallOfFame, ...results.slice(0, 15)]) {
+    const k = sig(c);
+    if (!seen.has(k)) { seen.add(k); merged.push(c); }
+  }
+  merged.sort((a, b) => b.combScore - a.combScore);
+  hallOfFame = merged.slice(0, 10);
+  saveHof();
+
+  const newRecord = hallOfFame.length && hallOfFame[0].combScore > prevBestScore + 0.01;
   const elapsed = Math.round(performance.now() - t0);
-  const nPass = results.filter((x) => x.passAll).length;
-  $("discoverStatus").textContent = `Done in ${elapsed} ms · ${nPass}/${N} passed ALL strict v3.2 + TGF-β≥0.40 + CKD-4 + 2×OD gates!`;
+  $("st-gen").textContent = totalGen.toLocaleString();
+  $("st-cands").textContent = totalCands.toLocaleString();
+  $("st-sims").textContent = `${(totalCands * 4).toLocaleString()} ODE sims`;
+  $("st-pass").textContent = totalPass.toLocaleString();
+  if (hallOfFame.length) {
+    $("st-best").textContent = `${hallOfFame[0].mean_dd.toFixed(1)}%`;
+    $("st-best-sub").textContent = `${hallOfFame[0].id} · safety ${hallOfFame[0].safety.toFixed(0)}`;
+  }
+  $("discoverStatus").textContent = `${newRecord ? "🎉 NEW RECORD! " : ""}Gen #${totalGen} (seed ${seed}) in ${elapsed} ms · ${batchPass}/${N} strict winners this cycle${parents.length ? " (evolving top winners!)" : ""}`;
 
   drawPareto(results);
-  renderDiscoveryTable(results.slice(0, 10));
+  renderDiscoveryTable(hallOfFame);
 }
 
 function drawPareto(results) {
@@ -879,14 +979,19 @@ function drawPareto(results) {
 
   results.forEach((c, idx) => {
     const col = c.passAll ? "#10b981" : (c.min_tgfb < 0.40 ? "#f59e0b" : "#64748b");
-    const r = idx === 0 && c.passAll ? 6.5 : c.passAll ? 4.8 : 3.2;
-    const op = c.passAll ? 0.92 : 0.42;
-    out += `<circle cx="${tx(c.safety).toFixed(1)}" cy="${ty(c.mean_dd).toFixed(1)}" r="${r}" fill="${col}" fill-opacity="${op}" stroke="${idx < 3 ? '#ffffff' : 'none'}" stroke-width="1.2" style="cursor:pointer" data-idx="${idx}"><title>${c.id}: 3A4=${Math.round(c.fm3*100)}% / 2D6=${Math.round(c.fm2*100)}% / Ren=${Math.round(c.fmr*100)}%, Dose=${c.dose_mult}x, ΔD=${c.mean_dd.toFixed(1)}%, Safety=${c.safety.toFixed(1)}, minTGFβ=${c.min_tgfb.toFixed(2)}</title></circle>`;
+    const r = idx === 0 && c.passAll ? 6.5 : c.passAll ? 4.8 : 3.0;
+    out += `<circle cx="${tx(c.safety).toFixed(1)}" cy="${ty(c.mean_dd).toFixed(1)}" r="${r}" fill="${col}" fill-opacity="${c.passAll ? 0.90 : 0.35}" stroke="${idx < 3 ? '#ffffff' : 'none'}" stroke-width="1.2" style="cursor:pointer" data-src="batch" data-idx="${idx}"><title>${c.id}: 3A4=${Math.round(c.fm3*100)}% / 2D6=${Math.round(c.fm2*100)}% / Ren=${Math.round(c.fmr*100)}%, Dose=${c.dose_mult}x, ΔD=${c.mean_dd.toFixed(1)}%, Safety=${c.safety.toFixed(1)}, minTGFβ=${c.min_tgfb.toFixed(2)}</title></circle>`;
+  });
+  // Overlay gold rings for All-Time Hall of Fame #1-#3
+  hallOfFame.slice(0, 3).forEach((c, idx) => {
+    out += `<circle cx="${tx(c.safety).toFixed(1)}" cy="${ty(c.mean_dd).toFixed(1)}" r="${8 - idx}" fill="none" stroke="#facc15" stroke-width="2.1" style="cursor:pointer" data-src="hof" data-idx="${idx}"><title>ALL-TIME #${idx+1} (${c.id}): ΔD=${c.mean_dd.toFixed(1)}%, Safety=${c.safety.toFixed(1)}</title></circle>`;
   });
   svg.innerHTML = out;
   svg.querySelectorAll("circle").forEach((el) => {
     el.addEventListener("click", () => {
-      const c = lastDiscovered[parseInt(el.getAttribute("data-idx"), 10)];
+      const idx = parseInt(el.getAttribute("data-idx"), 10);
+      const src = el.getAttribute("data-src");
+      const c = src === "hof" ? hallOfFame[idx] : lastDiscovered[idx];
       if (c) setDrugUI(c);
     });
   });
@@ -905,15 +1010,65 @@ function renderDiscoveryTable(rows) {
       <td class="mono">${c.ild_fvc.toFixed(0)} mL</td>
       <td class="mono ${c.min_tgfb >= 0.40 ? 'ok-txt' : 'bad-txt'}">${c.min_tgfb.toFixed(3)}</td>
       <td class="mono ${c.od2x_pneu < 2.2 ? 'ok-txt' : 'bad-txt'}">${c.od2x_pneu.toFixed(2)}</td>
-      <td>${c.passAll ? '<span class="badge ok">PASS ALL</span>' : '<span class="badge warn">FLAG</span>'}</td>
+      <td class="mono">${c.passAll ? `<span class="badge ok">${(c.combScore - 1000).toFixed(1)}</span>` : '<span class="badge warn">FLAG</span>'}</td>
     </tr>
   `).join("");
   tb.querySelectorAll("tr.clickable").forEach((tr) => {
     tr.addEventListener("click", () => {
-      const c = lastDiscovered[parseInt(tr.getAttribute("data-idx"), 10)];
+      const c = hallOfFame[parseInt(tr.getAttribute("data-idx"), 10)];
       if (c) setDrugUI(c);
     });
   });
+}
+
+async function loadCloudDiscoveries() {
+  try {
+    const res = await fetch("./cloud_discoveries.json?t=" + Date.now());
+    if (!res.ok) throw new Error("not ready");
+    const d = await res.json();
+    cloudRows = d.top_candidates || [];
+    $("cloudMeta").textContent = `${d.total_runs || 1} runs · ${(d.total_candidates_tested || 0).toLocaleString()} tested`;
+    if (!cloudRows.length) return;
+    $("cloudTableBody").innerHTML = cloudRows.map((c, i) => `
+      <tr class="clickable" data-cidx="${i}">
+        <td class="mono"><strong>${c.id}</strong></td>
+        <td class="mono">${Math.round(c.fm_3A4*100)}/${Math.round(c.fm_2D6*100)}/${Math.round(c.fm_ren_ugt*100)}%</td>
+        <td class="mono">${Math.round(c.EC50_ALT_nM)} nM</td>
+        <td class="mono">${c.il6_blockade.toFixed(2)}/${c.tgfb_blockade.toFixed(2)}/${c.pde4b_antifib.toFixed(2)}</td>
+        <td class="mono ${c.mean_end_d_change_pct <= -30 ? 'ok-txt' : 'warn-txt'}">${c.mean_end_d_change_pct.toFixed(1)}%</td>
+        <td class="mono">${c.ild_worst_FVC_mL_yr.toFixed(0)} mL</td>
+        <td class="mono ${c.min_TGFB >= 0.40 ? 'ok-txt' : 'bad-txt'}">${c.min_TGFB.toFixed(3)}</td>
+        <td class="mono ${c.od2x_PNEU < 2.2 ? 'ok-txt' : 'bad-txt'}">${c.od2x_PNEU.toFixed(2)}</td>
+        <td>${c.pass_all_strict ? '<span class="badge ok">PASS</span>' : '<span class="badge warn">FLAG</span>'}</td>
+      </tr>
+    `).join("");
+    $("cloudTableBody").querySelectorAll("tr.clickable").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const c = cloudRows[parseInt(tr.getAttribute("data-cidx"), 10)];
+        if (c) setDrugUI({ fm3: c.fm_3A4, fm2: c.fm_2D6, dose_mult: 1.0, ec50: c.EC50_ALT_nM, il6: c.il6_blockade, tgfb: c.tgfb_blockade, pde4: c.pde4b_antifib });
+      });
+    });
+  } catch (_) {
+    $("cloudMeta").textContent = "Awaiting 1st cloud run";
+  }
+}
+
+function setAuto(on) {
+  autoRunning = on;
+  const btn = $("autoBtn");
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  if (on) {
+    btn.textContent = "⏸ Auto-Evolve: ON";
+    btn.style.borderColor = "var(--ok)";
+    btn.style.color = "var(--ok)";
+    autoTimer = setInterval(() => {
+      if (!document.hidden && !$("lockSeed").checked) runLiveDiscovery();
+    }, 2400);
+  } else {
+    btn.textContent = "▶ Auto-Evolve: OFF";
+    btn.style.borderColor = "var(--border)";
+    btn.style.color = "var(--muted)";
+  }
 }
 
 // Tabs, theme, presets, export
@@ -937,25 +1092,35 @@ document.querySelectorAll("[data-preset]").forEach((btn) => {
   $(id).addEventListener("change", updateAll);
 });
 $("discoverBtn").addEventListener("click", runLiveDiscovery);
+$("autoBtn").addEventListener("click", () => setAuto(!autoRunning));
+$("resetHofBtn").addEventListener("click", () => {
+  hallOfFame = []; totalGen = 0; totalCands = 0; totalPass = 0;
+  try { localStorage.removeItem(HOF_KEY); } catch (_) {}
+  runLiveDiscovery();
+});
 $("exportBtn").addEventListener("click", () => {
   const payload = {
-    engine: "ONCOVEX-7 v3.2 In-Browser Live Discovery Lab",
+    engine: "ONCOVEX-7 v3.2 Continuous Evolutionary Discovery Lab",
     status: "IN_SILICO_HYPOTHESIS_NOT_A_REAL_DRUG",
-    seed: parseInt($("seedInput").value, 10) || 42,
+    total_generations: totalGen,
+    total_candidates_tested: totalCands,
     tumor_kill_frozen: true,
-    top_10_candidates: lastDiscovered.slice(0, 10),
+    hall_of_fame_top_10: hallOfFame,
     active_design: getDrugFromUI()
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `oncovex_discovered_seed_${payload.seed}.json`;
+  a.download = `oncovex_hall_of_fame_gen${totalGen}.json`;
   a.click();
 });
 
-// Initial render + immediate live discovery so GitHub Pages opens ALREADY alive!
+// Boot: load memory, run fresh generation, start continuous auto-evolution, fetch daily cloud runs!
+loadHof();
 updateAll();
 runLiveDiscovery();
+setAuto(true);
+loadCloudDiscoveries();
 </script>
 </body>
 </html>
