@@ -1,0 +1,286 @@
+{
+  "biologics": [
+    {
+      "cl_L_h": 0.01,
+      "class": "Human IgG4 anti-PD-1 mAb (Opdivo)",
+      "mw_kda": 146.0,
+      "name": "Nivolumab (Real FDA Anchor)",
+      "source": "FDA BLA 125554 / TGA AusPAR CER",
+      "t_half_days": 24.8,
+      "vss_L": 7.92
+    },
+    {
+      "cl_L_h": 0.0085,
+      "class": "Hypothetical IgG1-like anti-PD-1 x CTLA-4 bispecific (cadonilimab-inspired)",
+      "kd_ctla4_nM": 1.2,
+      "kd_pd1_nM": 0.5,
+      "mw_kda": 150.0,
+      "name": "ONCOVEX-X2b (Conceptual Bispecific Profile)",
+      "source": "Anchored to Nivolumab PopPK & Cadonilimab class literature (PMC10694581)",
+      "status": "CONCEPTUAL_IN_SILICO_DESIGN_NOT_A_REAL_MOLECULE",
+      "vss_L": 7.92
+    },
+    {
+      "caveat": "Masks fever/CRP acute-phase infection signals; requires clinical infection monitoring",
+      "class": "Humanized IgG1 anti-IL-6R mAb",
+      "mw_kda": 148.0,
+      "name": "Anti-IL-6R Lung+Liver Shield (Tocilizumab-class reference)",
+      "source": "CIP/TKI-ILD rescue literature (PMC12272156, PMC13288791)",
+      "target_blockade": 0.7
+    }
+  ],
+  "disclaimer": "Conceptual medicinal-chemistry property budgets and FDA-standard inactive excipients only. NOT a real synthesized drug, NOT a synthesis protocol, NOT safe for DIY mixing, NOT medical advice.",
+  "formulation_mass_closure": {
+    "ONCOVEX_X2a_Oral_Tablet_Concept": {
+      "exact_100pct": true,
+      "total_mass_mg": 320.0,
+      "total_pct_ww": 100.0
+    },
+    "ONCOVEX_X2b_IV_Biologic_Vial_Concept": {
+      "exact_100pct": true,
+      "total_mass_mg": 10084.0,
+      "total_pct_ww": 100.0
+    }
+  },
+  "metabolic_redesign_strategy": {
+    "conceptual_design_levers": [
+      "Lower lipophilicity (logP ~4.6 -> ~2.6): shifts binding away from CYP3A4 hydrophobic active site and toward renal filtration/UGT.",
+      "Block metabolically labile O-dealkylation / benzylic soft spots conceptually (e.g., via polar/fluorinated isosteres in med-chem optimization).",
+      "Introduce balanced polar surface area (TPSA ~108 A^2) keeping Veber <=140 A^2 and Lipinski Ro5 intact for oral absorption.",
+      "Add accessible phenolic/acidic/heteroatom UGT conjugation handle so Phase-II glucuronidation shares clearance cleanly with kidneys.",
+      "Design renal-safety labeling rule: CKD Stage 4 (eGFR <30) auto-cuts dose to 65% (52 mg) \u2014 validated in v3.3!"
+    ],
+    "goal": "Shift clearance from 75% CYP3A4 / 20% CYP2D6 / 5% renal -> 15% CYP3A4 / 18% CYP2D6 / 67% renal+UGT",
+    "safety_warning": "These are textbook medicinal-chemistry property targets ONLY \u2014 NOT synthesis instructions, NOT a patented/verified molecule.",
+    "why_it_matters": "Eliminates TB rifampin failure (3.5x CYP3A4 inducer) & azole DDI liver spike, while requiring CKD Stage 3/4 auto dose reduction."
+  },
+  "results_hash": "58598d0e93fcb4dd0c96e349641b4cd5ceea76e5e28c17b001378e4c969be0da",
+  "small_molecules": [
+    {
+      "formula": "C28H24FN3O5",
+      "fu_plasma": 0.01,
+      "hba": 7,
+      "hbd": 2,
+      "lipinski": {
+        "pass_ro5": true,
+        "rules": {
+          "HBA_le_10": true,
+          "HBD_le_5": true,
+          "MW_le_500": false,
+          "logP_le_5": true
+        },
+        "violations": 1
+      },
+      "logp": 4.6,
+      "mw_g_mol": 501.51,
+      "name": "Cabozantinib (Real FDA Anchor)",
+      "role": "Oral VEGFR2/c-MET/AXL TKI class reference (Cabometyx)",
+      "rot_bonds": 8,
+      "source": "FDA GSRS L8G2779TE5 / EPA CompTox DTXSID10233968 / PubChem CID 25102847",
+      "status": "FDA_APPROVED_REFERENCE",
+      "tpsa_a2": 98.8,
+      "veber": {
+        "pass_veber": true,
+        "rules": {
+          "RotBonds_le_10": true,
+          "TPSA_le_140": true
+        }
+      }
+    },
+    {
+      "formula": "C20H25ClN6O2S",
+      "fu_plasma": 0.22,
+      "hba": 8,
+      "hbd": 2,
+      "lipinski": {
+        "pass_ro5": true,
+        "rules": {
+          "HBA_le_10": true,
+          "HBD_le_5": true,
+          "MW_le_500": true,
+          "logP_le_5": true
+        },
+        "violations": 0
+      },
+      "logp": 1.2,
+      "mw_g_mol": 448.97,
+      "name": "Nerandomilast / BI 1015550 (Real FDA 2025 Anchor)",
+      "role": "Oral PDE4B-preferential antifibrotic lung shield reference (Jascayd)",
+      "rot_bonds": 5,
+      "source": "FDA GSRS I5DGT51IB8 / Drug Hunter / PubChem CID 166177189 (CAS 1423719-30-5)",
+      "status": "FDA_APPROVED_REFERENCE",
+      "tpsa_a2": 102.0,
+      "veber": {
+        "pass_veber": true,
+        "rules": {
+          "RotBonds_le_10": true,
+          "TPSA_le_140": true
+        }
+      }
+    },
+    {
+      "formula": "C_design (no fixed molecule \u2014 target budget only)",
+      "fu_plasma": 0.08,
+      "hba": 8,
+      "hbd": 2,
+      "lipinski": {
+        "pass_ro5": true,
+        "rules": {
+          "HBA_le_10": true,
+          "HBD_le_5": true,
+          "MW_le_500": true,
+          "logP_le_5": true
+        },
+        "violations": 0
+      },
+      "logp": 2.6,
+      "mw_g_mol": 480.0,
+      "name": "ONCOVEX-X2a (Conceptual Target Profile)",
+      "role": "Hypothetical lower-logP renal+UGT-shifted VEGFR2/c-MET/AXL TKI (15/18/67)",
+      "rot_bonds": 6,
+      "source": "ONCOVEX-7 v3.3/v3.4 target-product-profile (derived from cloud winner C1-R08)",
+      "status": "CONCEPTUAL_IN_SILICO_DESIGN_NOT_A_REAL_MOLECULE",
+      "tpsa_a2": 108.0,
+      "veber": {
+        "pass_veber": true,
+        "rules": {
+          "RotBonds_le_10": true,
+          "TPSA_le_140": true
+        }
+      }
+    }
+  ],
+  "status": "CONCEPTUAL_IN_SILICO_DESIGN_NOT_A_LAB_RECIPE",
+  "version": "ONCOVEX7-v3.4-VIRTUAL-CHEM-FORMULATION",
+  "virtual_formulations": {
+    "ONCOVEX_X2a_Oral_Tablet_Concept": {
+      "dosage_form": "Film-coated oral tablet (320.0 mg total conceptual core mass, 80 mg API eq.)",
+      "ingredients": [
+        {
+          "mass_mg": 80.0,
+          "name": "ONCOVEX-X2a Active Moiety (conceptual API)",
+          "pct_ww": 25.0,
+          "role": "Active VEGFR2/c-MET/AXL blocker"
+        },
+        {
+          "mass_mg": 128.0,
+          "name": "Microcrystalline cellulose (PH-102)",
+          "pct_ww": 40.0,
+          "role": "Binder / compression filler"
+        },
+        {
+          "mass_mg": 64.0,
+          "name": "Lactose anhydrous (or mannitol alternative)",
+          "pct_ww": 20.0,
+          "role": "Diluent / dissolution aid"
+        },
+        {
+          "mass_mg": 19.2,
+          "name": "Hypromellose (HPMC)",
+          "pct_ww": 6.0,
+          "role": "Amorphous dispersion / wet-granulation polymer"
+        },
+        {
+          "mass_mg": 12.8,
+          "name": "Croscarmellose sodium",
+          "pct_ww": 4.0,
+          "role": "Super-disintegrant (rapid GI breakup)"
+        },
+        {
+          "mass_mg": 3.2,
+          "name": "Colloidal silicon dioxide",
+          "pct_ww": 1.0,
+          "role": "Glidant (powder flow)"
+        },
+        {
+          "mass_mg": 3.2,
+          "name": "Magnesium stearate",
+          "pct_ww": 1.0,
+          "role": "Lubricant (tablet ejection)"
+        },
+        {
+          "mass_mg": 9.6,
+          "name": "Opadry-type HPMC film coat (iron oxide/TiO2-free opt.)",
+          "pct_ww": 3.0,
+          "role": "Moisture & light barrier coat"
+        }
+      ],
+      "reference_label": "Modeled on standard FDA oral TKI tablet excipients (e.g., Cabometyx NDA 208692)",
+      "status": "CONCEPTUAL_EXCIPIENT_TEMPLATE_NOT_A_LAB_RECIPE"
+    },
+    "ONCOVEX_X2b_IV_Biologic_Vial_Concept": {
+      "dosage_form": "Sterile preservative-free IV concentrate (10 mL vial, 10 mg/mL mAb, pH 6.0)",
+      "ingredients": [
+        {
+          "mass_mg": 100.0,
+          "name": "ONCOVEX-X2b Bispecific IgG1 (conceptual API)",
+          "pct_ww": 0.99,
+          "role": "Active PD-1 x CTLA-4 checkpoint blocker"
+        },
+        {
+          "mass_mg": 31.0,
+          "name": "L-Histidine / Histidine-HCl buffer",
+          "pct_ww": 0.31,
+          "role": "pH 6.0 protein stability buffer (20 mM eq.)"
+        },
+        {
+          "mass_mg": 600.0,
+          "name": "Trehalose dihydrate (or sucrose/mannitol)",
+          "pct_ww": 5.95,
+          "role": "Cryo/lyoprotectant & tonicity stabilizer"
+        },
+        {
+          "mass_mg": 29.2,
+          "name": "Sodium chloride (NaCl)",
+          "pct_ww": 0.29,
+          "role": "Isotonic balance (osmolality ~290 mOsm/kg)"
+        },
+        {
+          "mass_mg": 0.08,
+          "name": "Pentetic acid (DTPA) trace chelator",
+          "pct_ww": 0.001,
+          "role": "Prevents metal-catalyzed protein oxidation"
+        },
+        {
+          "mass_mg": 2.0,
+          "name": "Polysorbate 80 (0.02% w/v)",
+          "pct_ww": 0.02,
+          "role": "Anti-aggregation surfactant at air-water interface"
+        },
+        {
+          "mass_mg": 9321.72,
+          "name": "Sterile Water for Injection (WFI)",
+          "pct_ww": 92.439,
+          "role": "Aqueous sterile carrier (q.s. to 10 mL)"
+        }
+      ],
+      "reference_label": "Modeled on standard FDA mAb vials (e.g., Opdivo BLA 125554 / Opdivo Qvantig)",
+      "status": "CONCEPTUAL_EXCIPIENT_TEMPLATE_NOT_A_LAB_RECIPE"
+    },
+    "Organ_Shield_Support_Regimen_Concept": {
+      "dosage_form": "Co-administered supportive lung+liver regimen (separate validated products)",
+      "ingredients": [
+        {
+          "dose_note": "Weight/CRP-guided IV rescue or prophylaxis concept",
+          "name": "Anti-IL-6R mAb (0.70 blockade target)",
+          "pct_ww": 0.0,
+          "role": "Calms cytokine storm & restores CYP3A4 (requires infection checks)"
+        },
+        {
+          "dose_note": "9-18 mg PO BID class anchor (Jascayd)",
+          "name": "PDE4B-preferential inhibitor (0.60 antifibrotic)",
+          "pct_ww": 0.0,
+          "role": "Preserves FVC & calms myofibroblasts (monitor GI/diarrhea)"
+        },
+        {
+          "dose_note": "Optional lung-localized integrin concept (NO pan-TGF-beta!)",
+          "name": "Gentle selective TGF-beta modulator (0.15 only)",
+          "pct_ww": 0.0,
+          "role": "Keeps min_TGFB ~0.71 (avoids <0.40 heart-valve/bleeding risk)"
+        }
+      ],
+      "reference_label": "Tocilizumab-class IL-6R (IV) + Nerandomilast-class PDE4B (oral) + Gentle TGF-beta concept",
+      "status": "CONCEPTUAL_EXCIPIENT_TEMPLATE_NOT_A_LAB_RECIPE"
+    }
+  }
+}

@@ -4,31 +4,32 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![ODE States](https://img.shields.io/badge/active%20ODE%20states-46%2F46-emerald)
 ![Validation](https://img.shields.io/badge/14--pt%20gate-13%2F14%20(92.9%25)-brightgreen)
-![Tests](https://img.shields.io/badge/pytest-40%2F40%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-46%20tests%20(40%2B6%20v3.4)-brightgreen)
 
 <p align="center">
   <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
 </p>
 
-> **🚀 Live Auto-Evolving Discovery Engine (LIVE!):** Open [**`https://8souldee.github.io/oncovex7-qsp-research/`**](https://8souldee.github.io/oncovex7-qsp-research/) — **every visit and every cycle generates a brand-new random seed**, running **continuous evolutionary search** (50% fresh exploration + 50% mutating Hall-of-Fame winners across **1,280 real-time `v3.2` ODE sims** per cycle), saved in your browser! Plus, GitHub Actions runs the full **46-state Python `SciPy BDF` cloud engine automatically every day at 07:30 AM IST** (updating [`docs/cloud_discoveries.json`](docs/cloud_discoveries.json)).
+> **🚀 Live Auto-Evolving Discovery Engine (LIVE!):** Open [**`https://8souldee.github.io/oncovex7-qsp-research/`**](https://8souldee.github.io/oncovex7-qsp-research/) — **every visit and every cycle generates a brand-new random seed**, running **continuous evolutionary search** (50% fresh exploration + 50% mutating Hall-of-Fame winners across **1,280 real-time `v3.2` ODE sims** per cycle), **plus the new animated Chemistry & Virtual Mixing tab**! GitHub Actions also runs the full **46-state Python `SciPy BDF` cloud engine every day at 07:30 AM IST** ([`docs/cloud_discoveries.json`](docs/cloud_discoveries.json)).
 
-Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — plus the redesigned **in-silico candidate profile `ONCOVEX-X`** (`30/10/60` renal/UGT metabolic fix + `IL-6R` + selective `TGF-β` + `PDE4B` lung shield) coupled inside a **46-state dual cancer–lung fibrosis (`E_ALV / M_FIB / C_ECM / FVC / TGF-β`) engine**.
+Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — plus the redesigned **in-silico candidate profile `ONCOVEX-X2`** (`15/18/67` renal/UGT metabolic fix + `IL-6R` + **gentle `TGF-β=0.15`** + `PDE4B` lung shield) coupled inside a **46-state dual cancer–lung fibrosis (`E_ALV / M_FIB / C_ECM / FVC / TGF-β`) engine**.
 
-> **Scientific Scope & AI Collaboration Disclosure:** This is an **independent student open-source research project** (not affiliated with any company or institution) — an **in-silico hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks, **not** a synthesized drug, clinical candidate, or medical advice. Modeling code, automated tests, literature synthesis, documentation, and visuals were developed **in collaboration with AI (Google Antigravity)** under human-directed curiosity and review. See [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md), [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md), [docs/NATURE_INSPIRED_TARGETS.md](docs/NATURE_INSPIRED_TARGETS.md), and [docs/index.html](docs/index.html).
+> **Scientific Scope & AI Collaboration Disclosure:** This is an **independent student open-source research project** (not affiliated with any company or institution) — an **in-silico hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks, **not** a synthesized drug, clinical candidate, DIY mixing recipe, or medical advice. Modeling code, automated tests, literature synthesis, documentation, and visuals were developed **in collaboration with AI (Google Antigravity)** under human-directed curiosity and review. See [docs/PHYSICS_AND_MATH_SPEC.md](docs/PHYSICS_AND_MATH_SPEC.md), [docs/VIRTUAL_CHEM_AND_INGREDIENTS.md](docs/VIRTUAL_CHEM_AND_INGREDIENTS.md), [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md), [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md), [docs/NATURE_INSPIRED_TARGETS.md](docs/NATURE_INSPIRED_TARGETS.md), and [docs/index.html](docs/index.html).
 
 ---
 
-## Sealed Verification & Provenance (v2.0 → v3.3)
+## Sealed Verification & Provenance (v2.0 → v3.4)
 
 | Gate | Result |
 | :--- | :--- |
 | **ODE Architecture** | **`46 / 46` active states** (`0` dead placeholders; upgraded from `42/42` in v2.0 & `36/68` in v1.3.2) |
 | **Arterial/Venous Flow Closure** | **`0.000e+00 L/h`** (`Q_CO` allometrically closed across 45–130 kg) |
 | **72-h Molar Conservation Drift** | **`1.91e-13`** (`v3.3 ONCOVEX-X2` / `v3.2 ONCOVEX-X`) / **`1.559e-13`** (`v2.0`) `< 1e-11` |
+| **Virtual Chemistry & Excipients (`v3.4`)** | Lipinski Ro5 `PASS (0 viol)`, Veber `PASS`, Tablet & Vial mass balance **`100.0% w/w`** |
 | **Real `N=40` Normal-NSCLC Check** | `v3.3`: **`ALT 5.0%`** (ref `5.0%`), **`PNEU 2.5%`** (ref `1.6%`), `HTN 2.5%` (ref `13.0%`) |
-| **Automated Test Suite** | **`40 / 40` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4, `v3.2`: 5, `v3.3`: 5) |
+| **Automated Test Suite** | **`46` `pytest` tests** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4, `v3.2`: 5, `v3.3`: 5, `v3.4`: 6) |
 | **Cohort Engine** | Real event-driven multi-dose `SciPy BDF` ODE integration (no closed-form cohort shortcut) |
-| **Canonical SHA-256 Digest** | `3f63b9d4982622a0e5d100fd3b3a1515b43c77087016b991e6de1b93a6634711` (v3.3 unified system) |
+| **Canonical SHA-256 Digest (`v3.4`)** | `58598d0e93fcb4dd0c96e349641b4cd5ceea76e5e28c17b001378e4c969be0da` (`v3.3`: `3f63b9d4982622a0...`) |
 
 *(Original v1.3.2 ONCOVEX-7 and v1.0 FIBROVEX scripts/JSONs are preserved untouched in [`v1_baseline/`](v1_baseline/).)*
 
@@ -186,6 +187,50 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 - **CKD Stage 4 Auto-Dosing Rule (`80 → 52.0 mg`):** Cuts `ALT` **`110.0 → 83.6 U/L`**, `SBP` **`152.6 → 147.3 mmHg`**, `PNEU` **`1.156 → 1.033`** while keeping **`-42.8%`** tumor shrinkage (vs `-45.1%`).
 - **Real `N=40` Normal-NSCLC Calibration:** Gr 3+ `ALT` **`5.0%`** (exact match to CheckMate 9ER `5.0%`), Gr 3+ `PNEU` **`2.5%`** (vs `1.6%` `PMC12364688`, `PASS_2FOLD`), Gr 3+ `HTN` **`2.5%`** *(honestly noted: swung below `13.0%` benchmark — candidate for next tuning pass).*
 - **v3.3 SHA-256 Digest:** `3f63b9d4982622a0e5d100fd3b3a1515b43c77087016b991e6de1b93a6634711`
+
+### 13. v3.4 Physics, Math, Virtual Chemistry & Live Mixing Animation (`results/oncovex7_v34_chemistry.json`)
+
+<p align="center">
+  <img src="docs/virtual_drug_mixing_animation.svg" alt="Animated Virtual Drug Formulation and Mixing Lab for ONCOVEX-X2 Conceptual Regimen" width="100%" />
+</p>
+
+- **Full Physics & Math Specification ([`docs/PHYSICS_AND_MATH_SPEC.md`](docs/PHYSICS_AND_MATH_SPEC.md)):** Exact equations for all `46` ODE states (`S00–S45`), allometric blood-flow closure (`0.0 L/h`), closed-system mass conservation (`1.91e-13`), dynamic `IL-6 → CYP3A4`, TMDD bispecific binding, shared `TGF-β` bridge, Simeoni 3-clone tumor evolution, uncapped overdose lung/liver/BP cytotoxicity, and honest limits.
+- **Virtual Medicinal Chemistry & Excipients ([`docs/VIRTUAL_CHEM_AND_INGREDIENTS.md`](docs/VIRTUAL_CHEM_AND_INGREDIENTS.md) / [`src/oncovex7_v34_chem_formulation.py`](src/oncovex7_v34_chem_formulation.py)):** Verified real-world reference anchors (`Cabozantinib` `C28H24FN3O5`, `MW 501.51`; `Nerandomilast` `C20H25ClN6O2S`, `MW 448.97`; `Nivolumab` `146 kDa`), Lipinski Ro5 (`PASS`, `0` violations) & Veber (`PASS`) checks for target profile `ONCOVEX-X2a` (`MW 480`, `logP 2.6`, `TPSA 108 Å²`), plus **exact `100.0% w/w` FDA-standard inactive excipient templates** for the conceptual Oral Tablet (`320.0 mg`: microcrystalline cellulose, lactose, HPMC, croscarmellose sodium, colloidal SiO₂, magnesium stearate, film coat) and Sterile IV Biologic Vial (`10 mL`: L-histidine buffer pH 6.0, trehalose, NaCl, trace DTPA, polysorbate 80, WFI). *Conceptual only — NOT a synthesis or home-mixing recipe!*
+- **v3.4 SHA-256 Digest:** `58598d0e93fcb4dd0c96e349641b4cd5ceea76e5e28c17b001378e4c969be0da`
+
+---
+
+## Complete Repository Map (Every File — Small & Big)
+
+| Folder / File | Purpose |
+| :--- | :--- |
+| `run_system.py` | Unified single-command CLI (`--status`, `--verify`, `--patient`, `--discover`, `--v33`) |
+| `README.md`, `LICENSE`, `requirements.txt`, `.gitignore` | Project overview, MIT license, Python dependencies (`numpy`, `scipy`, `pytest`) |
+| `.github/workflows/ci.yml` | Automated GitHub Actions verification running all `46` pytest checks on every push |
+| `.github/workflows/live-discovery.yml` | Daily cron (`07:30 AM IST`) + manual 46-state cloud evolutionary discovery worker |
+| `src/oncovex7_v2.py` | Core 42-state QSP-PBPK engine (exact flow closure, IL-6 CYP3A4, ADA, `il6_blockade`) |
+| `src/oncovex7_v22_upgrades.py` | Whole-body AE panel (diarrhea/PPE/thyroid/QTcF), Weibull PFS/OS, Indian `CYP2D6` cohorts |
+| `src/oncovex7_v3_validation.py` | FDA/PBPK 2-fold validation gate, 24-mo survival curves, `N=15,000` multi-ancestry matrix |
+| `src/oncovex7_v31_dual_organ.py` | Upgraded 46-state dual cancer–lung fibrosis engine (`TGF-β` bridge) & `ONCOVEX-X` |
+| `src/oncovex7_v32_overdose_audit.py` | Honest audit fixing uncapped `1×–50×` overdose failure, `SBP` cap, `min_TGFB`, & `CKD` |
+| `src/oncovex7_v33_system.py` | Unified `v3.3` calibrated engine promoting cloud-evolved `ONCOVEX-X2` + auto-Rx rules |
+| `src/oncovex7_v34_chem_formulation.py` | Virtual chemistry, Lipinski/Veber checks & `100.0% w/w` FDA-standard excipient templates |
+| `scripts/run_discovery_sweeps.py` | `v2.0` 8-arm trial, DDI, ADA, soft-drug & Spearman sensitivity sweep runner |
+| `scripts/run_v21_lung_shield.py` | `v2.1` paired IL-6R lung+liver shield runner |
+| `scripts/run_v22_survivability_india.py` | `v2.2` Central Indian + TB rifampin + whole-body safety runner |
+| `scripts/run_v31_virtual_lab.py` | `v3.1` `ONCOVEX-X` paired virtual lab & `N=15,000` DDI stress test |
+| `scripts/run_v32_audit.py` | `v3.2` `1×–50×` overdose, CKD trap, shield-penalty & real `N=40` NSCLC audit |
+| `scripts/run_v33_system.py` | `v3.3` unified `ONCOVEX-X2` + Auto-Rx benchmark & CheckMate 9ER recalibration |
+| `scripts/run_cloud_discovery.py` | Continuous evolutionary 46-state cloud discovery engine (`docs/cloud_discoveries.json`) |
+| `tests/test_oncovex7_v2.py` (17) · `v22.py` (4) · `v3.py` (5) · `v31.py` (4) · `v32.py` (5) · `v33.py` (5) · `v34.py` (6) | Complete `46`-test ASME V&V 40 verification & provenance suite |
+| `results/*.json` (10 files) | Sealed SHA-256 outputs (`v2`, `v2.1`, `v2.2`, `v3`, `v3.1`, `v3.2`, `v3.3`, `v3.4`, `clinical_benchmarks`, `cloud_discovery_latest`) |
+| `docs/index.html` & `docs/dashboard.html` | Live GitHub Pages auto-evolving discovery lab (5 tabs incl. Chemistry & Virtual Mixing!) |
+| `docs/PHYSICS_AND_MATH_SPEC.md` | Full 46-state ODE physics & math derivations |
+| `docs/VIRTUAL_CHEM_AND_INGREDIENTS.md` | Conceptual chemistry, active class anchors & exact `100%` excipient tables |
+| `docs/2026_CANCER_LUNG_UPDATES.md` · `NATURE_INSPIRED_TARGETS.md` · `CONFERENCE_RESEARCH_BRIEF.md` | Clinical benchmarks (2025–2026), nature-inspired biology note & independent research brief |
+| `docs/*.svg` (5 visuals) | Animated system explainer, animated virtual mixing lab, 24-mo survival, `ONCOVEX-X`, `v3.3` system |
+| `docs/cloud_discoveries.json` | Live daily Cloud Hall of Fame auto-updated by GitHub Actions |
+| `v1_baseline/*` (4 files) | Untouched original `ONCOVEX-7 v1.3.2` & `FIBROVEX v1.0` archive (audit trail) |
 
 ---
 

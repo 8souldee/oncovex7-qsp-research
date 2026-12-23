@@ -168,7 +168,7 @@
     </div>
     <div class="badges">
       <span class="badge ok">Python BDF Verified · 46/46 Active States</span>
-      <span class="badge ok">CI Tests · 40/40 pytest Passed</span>
+      <span class="badge ok">CI Tests · 46/46 pytest (40+6 v3.4)</span>
       <span class="badge accent">Tumor Kill Physics FROZEN (No Cheating)</span>
       <span class="badge warn">IN-SILICO HYPOTHESIS · Not a Real Drug</span>
     </div>
@@ -177,7 +177,8 @@
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="lab" type="button">Live Discovery Engine</button>
     <button class="tab" data-tab="curves" type="button">168-Day Curves &amp; Overdose</button>
-    <button class="tab" data-tab="benchmarks" type="button">Verified Python Results (v2.0 → v3.2)</button>
+    <button class="tab" data-tab="chemistry" type="button">Chemistry &amp; Virtual Mixing</button>
+    <button class="tab" data-tab="benchmarks" type="button">Verified Python Results (v2.0 → v3.3)</button>
     <button class="tab" data-tab="guide" type="button">Plain-English Science &amp; Limits</button>
   </nav>
 
@@ -443,12 +444,82 @@
     </div>
   </section>
 
+  <!-- TAB 3B: CHEMISTRY & VIRTUAL MIXING -->
+  <section id="tab-chemistry" class="panel">
+    <div class="card" style="margin-bottom:14px;">
+      <h2>Animated Virtual Drug Formulation &amp; Mixing Lab <span class="badge warn">CONCEPT ONLY · NOT A LAB RECIPE</span></h2>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+        Visualizes the 3 separate components of the conceptual <code>ONCOVEX-X2</code> regimen using real FDA-label-standard inactive excipients (mass balance <strong>100.0% w/w</strong>). These are pharmaceutical concepts only — <strong>never</strong> home-mixable ingredients or a synthesis protocol.
+      </p>
+      <div style="overflow-x:auto;">
+        <img src="./virtual_drug_mixing_animation.svg" alt="Animated virtual drug formulation and mixing diagram" style="width:100%;max-width:960px;height:auto;border-radius:12px;display:block;margin:0 auto;" />
+      </div>
+    </div>
+
+    <div class="charts-2" style="margin-bottom:14px;">
+      <div class="card">
+        <h2>Oral Tablet Concept (<code>320.0 mg</code> · <code>100.0% w/w</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ingredient</th><th>Role</th><th>mg</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ONCOVEX-X2a (API)</strong></td><td>VEGFR2/c-MET/AXL target</td><td class="mono">80.0</td><td class="mono">25.0%</td></tr>
+              <tr><td>Microcrystalline cellulose</td><td>Binder / filler</td><td class="mono">128.0</td><td class="mono">40.0%</td></tr>
+              <tr><td>Lactose anhydrous</td><td>Diluent / dissolution</td><td class="mono">64.0</td><td class="mono">20.0%</td></tr>
+              <tr><td>Hypromellose (HPMC)</td><td>Polymer matrix</td><td class="mono">19.2</td><td class="mono">6.0%</td></tr>
+              <tr><td>Croscarmellose sodium</td><td>Disintegrant</td><td class="mono">12.8</td><td class="mono">4.0%</td></tr>
+              <tr><td>Colloidal SiO₂</td><td>Glidant (flow)</td><td class="mono">3.2</td><td class="mono">1.0%</td></tr>
+              <tr><td>Magnesium stearate</td><td>Lubricant</td><td class="mono">3.2</td><td class="mono">1.0%</td></tr>
+              <tr><td>HPMC film coat</td><td>Moisture/light barrier</td><td class="mono">9.6</td><td class="mono">3.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>IV Biologic Vial Concept (<code>10 mL</code> · <code>100.0% w/w</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ingredient</th><th>Role</th><th>mg</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ONCOVEX-X2b IgG1</strong></td><td>PD-1 × CTLA-4 mAb</td><td class="mono">100.0</td><td class="mono">0.99%</td></tr>
+              <tr><td>L-Histidine buffer</td><td>pH 6.0 stability</td><td class="mono">31.0</td><td class="mono">0.31%</td></tr>
+              <tr><td>Trehalose dihydrate</td><td>Cryo-stabilizer</td><td class="mono">600.0</td><td class="mono">5.95%</td></tr>
+              <tr><td>Sodium chloride</td><td>Isotonic balance</td><td class="mono">29.2</td><td class="mono">0.29%</td></tr>
+              <tr><td>Pentetic acid (DTPA)</td><td>Oxidation chelator</td><td class="mono">0.08</td><td class="mono">0.001%</td></tr>
+              <tr><td>Polysorbate 80</td><td>Anti-aggregation</td><td class="mono">2.0</td><td class="mono">0.02%</td></tr>
+              <tr><td>Sterile WFI</td><td>Carrier (q.s. 10 mL)</td><td class="mono">9321.72</td><td class="mono">92.439%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Reference Drug Chemistry (Lipinski Ro5 &amp; Veber)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Compound</th><th>Formula</th><th>MW</th><th>logP</th><th>TPSA (Å²)</th><th>Ro5</th><th>Veber</th><th>Type</th></tr></thead>
+          <tbody>
+            <tr><td>Cabozantinib</td><td class="mono">C₂₈H₂₄FN₃O₅</td><td class="mono">501.51</td><td class="mono">4.6</td><td class="mono">98.8</td><td class="ok-txt">PASS (1)</td><td class="ok-txt">PASS</td><td>Real FDA Anchor</td></tr>
+            <tr><td>Nerandomilast</td><td class="mono">C₂₀H₂₅ClN₆O₂S</td><td class="mono">448.97</td><td class="mono">1.2</td><td class="mono">102.0</td><td class="ok-txt">PASS (0)</td><td class="ok-txt">PASS</td><td>Real FDA 2025 Anchor</td></tr>
+            <tr><td><strong>ONCOVEX-X2a</strong></td><td class="mono">Target budget</td><td class="mono">480.0</td><td class="mono">2.6</td><td class="mono">108.0</td><td class="ok-txt">PASS (0)</td><td class="ok-txt">PASS</td><td>Conceptual In-Silico</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">
+        Full derivations: <a href="https://github.com/8souldee/oncovex7-qsp-research/blob/main/docs/PHYSICS_AND_MATH_SPEC.md" target="_blank" rel="noopener">PHYSICS_AND_MATH_SPEC.md</a> ·
+        <a href="https://github.com/8souldee/oncovex7-qsp-research/blob/main/docs/VIRTUAL_CHEM_AND_INGREDIENTS.md" target="_blank" rel="noopener">VIRTUAL_CHEM_AND_INGREDIENTS.md</a>
+      </p>
+    </div>
+  </section>
+
   <!-- TAB 4: GUIDE -->
   <section id="tab-guide" class="panel">
     <div class="card">
       <h2>How This Live Engine Works (Plain English)</h2>
       <p style="font-size:13.5px;">
-        <strong>1. Is this engine actually real?</strong> Yes! Instead of showing static images, your browser runs a real <strong>multi-state RK4 differential-equation solver</strong> faithfully mirroring our audited Python <code>v3.2</code> physics (CYP3A4 / CYP2D6 / renal+UGT clearance, dynamic IL-6 → CYP3A4 downregulation, S/P/R tumor clones, TGF-β tumor-fibrosis bridge, alveolar scarring, FVC lung loss, and uncapped chemical overdose toxicity). Because every candidate is integrated for 168 days in JavaScript, <strong>1,280 virtual-patient simulations complete in under 0.3 seconds</strong> right inside GitHub Pages!
+        <strong>1. Is this engine actually real?</strong> Yes! Instead of showing static images, your browser runs a real <strong>multi-state flat-scalar RK2 differential-equation solver</strong> faithfully mirroring our audited Python <code>v3.2</code> physics (CYP3A4 / CYP2D6 / renal+UGT clearance, dynamic IL-6 → CYP3A4 downregulation, S/P/R tumor clones, TGF-β tumor-fibrosis bridge, alveolar scarring, FVC lung loss, and uncapped chemical overdose toxicity). Because every candidate is integrated for 168 days in JavaScript, <strong>1,280 virtual-patient simulations complete in ~0.78 seconds</strong> right inside GitHub Pages!
       </p>
       <p style="font-size:13.5px;">
         <strong>2. Why can’t we just block 100% of TGF-β or take 10× more drug?</strong> Two big biological lessons captured honestly here:
