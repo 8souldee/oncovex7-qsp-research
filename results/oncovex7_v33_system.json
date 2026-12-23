@@ -1,0 +1,191 @@
+{
+  "candidate_promoted": "ONCOVEX-X2 (derived from cloud winner C1-R08)",
+  "ckd_stage4_auto_dose_demo": {
+    "auto_adjusted": {
+      "ALT": 83.6,
+      "PNEU": 1.033,
+      "SBP": 147.3,
+      "alerts": [
+        "CKD Stage 4 + high renal clearance -> auto-cut Drug A to 65%",
+        "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+        "PDE4B active -> monitor GI tolerability / diarrhea"
+      ],
+      "dD_pct": -42.79,
+      "dose_mg": 52.0
+    },
+    "fixed_80mg": {
+      "ALT": 110.0,
+      "PNEU": 1.156,
+      "SBP": 152.6,
+      "dD_pct": -45.09,
+      "dose_mg": 80.0
+    }
+  },
+  "elapsed_sec": 386.73,
+  "fragile_ILD_subgroup": [
+    {
+      "Gr3_ALT_pct": 12.5,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 12.5,
+      "Gr3_PNEU_pct": 87.5,
+      "ORR_pct": 87.5,
+      "SAFE_WIN_pct": 0.0,
+      "STRICT_AUDITED_WIN_pct": 0.0,
+      "TGFB_oversupp_risk_pct": 0.0,
+      "arm": "ILD_Legacy",
+      "mean_FVC_change_mL_yr": -473.7,
+      "mean_end_diam_chg_pct": -45.91,
+      "mean_min_TGFB": 1.0,
+      "mean_peak_ALT_U_L": 147.3,
+      "mean_peak_PNEU": 2.872,
+      "mean_peak_SBP_mmHg": 148.0,
+      "n": 8
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 87.5,
+      "SAFE_WIN_pct": 87.5,
+      "STRICT_AUDITED_WIN_pct": 87.5,
+      "TGFB_oversupp_risk_pct": 0.0,
+      "arm": "ILD_ONCOVEX_X2",
+      "mean_FVC_change_mL_yr": -137.3,
+      "mean_end_diam_chg_pct": -51.29,
+      "mean_min_TGFB": 0.707,
+      "mean_peak_ALT_U_L": 88.9,
+      "mean_peak_PNEU": 1.529,
+      "mean_peak_SBP_mmHg": 148.1,
+      "n": 8
+    }
+  ],
+  "gates": {
+    "active_states": 46,
+    "flow_closure_error_L_h": 0.0,
+    "inactive_states": [],
+    "molar_drift_72h": 1.9065282685915009e-13,
+    "n_states": 46
+  },
+  "head_to_head_arms": [
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 0.0,
+      "SAFE_WIN_pct": 0.0,
+      "STRICT_AUDITED_WIN_pct": 0.0,
+      "TGFB_oversupp_risk_pct": 0.0,
+      "arm": "Placebo",
+      "mean_FVC_change_mL_yr": -163.2,
+      "mean_end_diam_chg_pct": 41.84,
+      "mean_min_TGFB": 0.99,
+      "mean_peak_ALT_U_L": 24.0,
+      "mean_peak_PNEU": 0.541,
+      "mean_peak_SBP_mmHg": 122.0,
+      "n": 16
+    },
+    {
+      "Gr3_ALT_pct": 12.5,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 12.5,
+      "Gr3_PNEU_pct": 50.0,
+      "ORR_pct": 75.0,
+      "SAFE_WIN_pct": 25.0,
+      "STRICT_AUDITED_WIN_pct": 25.0,
+      "TGFB_oversupp_risk_pct": 0.0,
+      "arm": "ONCOVEX-7 (Legacy v2)",
+      "mean_FVC_change_mL_yr": -261.0,
+      "mean_end_diam_chg_pct": -38.9,
+      "mean_min_TGFB": 0.957,
+      "mean_peak_ALT_U_L": 151.5,
+      "mean_peak_PNEU": 2.285,
+      "mean_peak_SBP_mmHg": 148.5,
+      "n": 16
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 81.2,
+      "SAFE_WIN_pct": 81.2,
+      "STRICT_AUDITED_WIN_pct": 0.0,
+      "TGFB_oversupp_risk_pct": 100.0,
+      "arm": "ONCOVEX-X (v3.1 TGFb=0.55)",
+      "mean_FVC_change_mL_yr": -76.2,
+      "mean_end_diam_chg_pct": -42.23,
+      "mean_min_TGFB": 0.378,
+      "mean_peak_ALT_U_L": 88.8,
+      "mean_peak_PNEU": 1.221,
+      "mean_peak_SBP_mmHg": 147.3,
+      "n": 16
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 81.2,
+      "SAFE_WIN_pct": 81.2,
+      "STRICT_AUDITED_WIN_pct": 81.2,
+      "TGFB_oversupp_risk_pct": 0.0,
+      "arm": "ONCOVEX-X2 (v3.3 + Auto-Rx)",
+      "mean_FVC_change_mL_yr": -75.5,
+      "mean_end_diam_chg_pct": -42.73,
+      "mean_min_TGFB": 0.713,
+      "mean_peak_ALT_U_L": 85.7,
+      "mean_peak_PNEU": 1.279,
+      "mean_peak_SBP_mmHg": 147.5,
+      "n": 16
+    }
+  ],
+  "overdose_sweep_oncovex_x2": [
+    {
+      "ALT": 85.3,
+      "FVC_yr": -14.8,
+      "PNEU": 1.032,
+      "SBP": 147.6,
+      "dose_mult": 1,
+      "min_TGFB": 0.729
+    },
+    {
+      "ALT": 564.2,
+      "FVC_yr": -119.8,
+      "PNEU": 2.89,
+      "SBP": 178.7,
+      "dose_mult": 5,
+      "min_TGFB": 0.72
+    },
+    {
+      "ALT": 1799.9,
+      "FVC_yr": -287.6,
+      "PNEU": 5.597,
+      "SBP": 209.9,
+      "dose_mult": 10,
+      "min_TGFB": 0.746
+    },
+    {
+      "ALT": 2880.0,
+      "FVC_yr": -616.9,
+      "PNEU": 10.0,
+      "SBP": 230.0,
+      "dose_mult": 50,
+      "min_TGFB": 0.806
+    }
+  ],
+  "recalibrated_N40_normal_nsclc": {
+    "benchmark_9ER_ALT_pct": 5.0,
+    "benchmark_9ER_HTN_pct": 13.0,
+    "benchmark_PMC12364688_PNEU_pct": 1.6,
+    "modeled_Gr3_ALT_pct": 5.0,
+    "modeled_Gr3_HTN_pct": 2.5,
+    "modeled_Gr3_PNEU_pct": 2.5,
+    "n": 40
+  },
+  "results_hash": "3f63b9d4982622a0e5d100fd3b3a1515b43c77087016b991e6de1b93a6634711",
+  "status": "IN_SILICO_HYPOTHESIS_NOT_A_REAL_DRUG",
+  "tumor_kill_parameters_frozen": true,
+  "version": "ONCOVEX7-v3.3-UNIFIED-SYSTEM"
+}

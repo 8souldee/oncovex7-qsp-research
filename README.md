@@ -4,7 +4,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![ODE States](https://img.shields.io/badge/active%20ODE%20states-46%2F46-emerald)
 ![Validation](https://img.shields.io/badge/14--pt%20gate-13%2F14%20(92.9%25)-brightgreen)
-![Tests](https://img.shields.io/badge/pytest-35%2F35%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-40%2F40%20passed-brightgreen)
 
 <p align="center">
   <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
@@ -18,17 +18,17 @@ Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologi
 
 ---
 
-## Sealed Verification & Provenance (v2.0 → v3.2)
+## Sealed Verification & Provenance (v2.0 → v3.3)
 
 | Gate | Result |
 | :--- | :--- |
 | **ODE Architecture** | **`46 / 46` active states** (`0` dead placeholders; upgraded from `42/42` in v2.0 & `36/68` in v1.3.2) |
 | **Arterial/Venous Flow Closure** | **`0.000e+00 L/h`** (`Q_CO` allometrically closed across 45–130 kg) |
-| **72-h Molar Conservation Drift** | **`1.91e-13`** (v3.2 `ONCOVEX-X`) / **`1.884e-13`** (v3.1) / **`1.559e-13`** (v2.0) `< 1e-11` |
-| **14-Point Math & Validation Gate** | **`13 / 14` (`92.9%`) `PASS`** in v3.1 *(see **Section 11 Errata** for real `N=40` ODE check replacing the v3.1 coin-flip!)* |
-| **Automated Test Suite** | **`35 / 35` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4, `v3.2`: 5) |
+| **72-h Molar Conservation Drift** | **`1.91e-13`** (`v3.3 ONCOVEX-X2` / `v3.2 ONCOVEX-X`) / **`1.559e-13`** (`v2.0`) `< 1e-11` |
+| **Real `N=40` Normal-NSCLC Check** | `v3.3`: **`ALT 5.0%`** (ref `5.0%`), **`PNEU 2.5%`** (ref `1.6%`), `HTN 2.5%` (ref `13.0%`) |
+| **Automated Test Suite** | **`40 / 40` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4, `v3.2`: 5, `v3.3`: 5) |
 | **Cohort Engine** | Real event-driven multi-dose `SciPy BDF` ODE integration (no closed-form cohort shortcut) |
-| **Canonical SHA-256 Digest** | `d6a188134bdc378d927faed3761efc59dca60d0fc1ced1e5aa0b61b002a8384a` (v3.2 audit) |
+| **Canonical SHA-256 Digest** | `3f63b9d4982622a0e5d100fd3b3a1515b43c77087016b991e6de1b93a6634711` (v3.3 unified system) |
 
 *(Original v1.3.2 ONCOVEX-7 and v1.0 FIBROVEX scripts/JSONs are preserved untouched in [`v1_baseline/`](v1_baseline/).)*
 
@@ -167,6 +167,26 @@ Upgraded the ODE engine from `42` → **`46 / 46` active states**, adding a **fu
 6. **Additional audit notes:** Removed dead `ild_flag * 0.0` code; explicitly flagged `IL-6R` infection-masking and `PDE4B` GI burden (`FIBRONEER-IPF`: diarrhea); clarified that `v3.0`'s `12/13` gate mixes `3` input anchors (`mAb CL`, `Vss`, `ADA%`), `4` calibrated fits (`diarrhea`, `PPE`, `thyroid`, `QTcF`), and true forward predictions.
 - **v3.2 SHA-256 Digest:** `d6a188134bdc378d927faed3761efc59dca60d0fc1ced1e5aa0b61b002a8384a`
 
+### 12. v3.3 Unified System & Cloud-Evolved `ONCOVEX-X2` (`results/oncovex7_v33_system.json`)
+
+<p align="center">
+  <img src="docs/system_v33_overview.svg" alt="ONCOVEX-7 v3.3 Unified System Scorecard with Cloud-Evolved ONCOVEX-X2" width="100%" />
+</p>
+
+Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud discovery winner [`C1-R08`](docs/cloud_discoveries.json)** (`15%` CYP3A4 / `18%` CYP2D6 / `67%` renal+UGT, `EC50_ALT=245 nM`, `IL-6R=0.70`, **gentle `TGF-β=0.15`**, `PDE4B=0.60`), added **automatic CKD/ALT/DDI clinical dosing rules** ([`src/oncovex7_v33_system.py`](src/oncovex7_v33_system.py)), recalibrated baseline `ALT`/`SBP` to CheckMate 9ER, and added the unified CLI ([`run_system.py`](run_system.py)):
+
+| Arm (`n=16` Central Indian Paired, Tumor Kill Frozen) | ORR % | SAFE Win % | **STRICT Win %** *(TGF-β ≥ 0.40)* | Gr 3+ ALT | Gr 3+ PNEU | Gr 3+ HTN | `min_TGFB` | FVC (mL/yr) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Placebo | 0.0 | 0.0 | 0.0 | 0.0% | 0.0% | 0.0% | 0.990 | -163.2 |
+| `ONCOVEX-7` (Legacy v2) | 75.0 | 25.0 | 25.0 | 12.5% | 50.0% | 12.5% | 0.957 | -261.0 |
+| `ONCOVEX-X` (`v3.1`, `TGF-β=0.55`) | 81.2 | 81.2 | **0.0** *(blocked!)* | 0.0% | 0.0% | 0.0% | **0.378** | -76.2 |
+| **`ONCOVEX-X2` (`v3.3` + Auto-Rx)** | **81.2** | **81.2** | **81.2** | **0.0%** | **0.0%** | **0.0%** | **0.713** | **-75.5** |
+
+- **Fragile / ILD Lung Subgroup (`n=8`):** `STRICT_AUDITED_WIN` jumped **`0.0% → 87.5%`**, saving **`+336.4 mL/yr` FVC** (`-473.7 → -137.3 mL/yr`) with **`min_TGFB = 0.707`**!
+- **CKD Stage 4 Auto-Dosing Rule (`80 → 52.0 mg`):** Cuts `ALT` **`110.0 → 83.6 U/L`**, `SBP` **`152.6 → 147.3 mmHg`**, `PNEU` **`1.156 → 1.033`** while keeping **`-42.8%`** tumor shrinkage (vs `-45.1%`).
+- **Real `N=40` Normal-NSCLC Calibration:** Gr 3+ `ALT` **`5.0%`** (exact match to CheckMate 9ER `5.0%`), Gr 3+ `PNEU` **`2.5%`** (vs `1.6%` `PMC12364688`, `PASS_2FOLD`), Gr 3+ `HTN` **`2.5%`** *(honestly noted: swung below `13.0%` benchmark — candidate for next tuning pass).*
+- **v3.3 SHA-256 Digest:** `3f63b9d4982622a0e5d100fd3b3a1515b43c77087016b991e6de1b93a6634711`
+
 ---
 
 ## Published Clinical & Regulatory Anchors
@@ -189,16 +209,20 @@ Upgraded the ODE engine from `42` → **`46 / 46` active states**, adding a **fu
 ```bash
 python3 -m pip install -r requirements.txt
 
-# 1. Run all 35 ASME V&V 40 verification & validation tests (v2.0 → v3.2)
-python3 -m pytest tests/ -v
+# 1. Unified CLI (status, 40/40 verification, single-patient lab, evolution!)
+python3 run_system.py --status
+python3 run_system.py --verify
+python3 run_system.py --patient --drug oncovex_x2 --lung ild --renal 0.25 --comed tb --auto-rx
+python3 run_system.py --discover --n 20
 
-# 2. Reproduce sealed v2.0, v2.1, v2.2, v3.0, v3.1, and v3.2 (overdose/CKD audit) runs
+# 2. Reproduce sealed v2.0 → v3.3 benchmarks individually
 python3 scripts/run_discovery_sweeps.py --n-per-arm 10 --n-sens 20 --days 168
 python3 scripts/run_v21_lung_shield.py
 python3 scripts/run_v22_survivability_india.py
 python3 src/oncovex7_v3_validation.py
 python3 scripts/run_v31_virtual_lab.py
 python3 scripts/run_v32_audit.py
+python3 scripts/run_v33_system.py
 ```
 
 ## AI-Assisted Research & Attribution

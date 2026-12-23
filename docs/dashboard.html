@@ -168,7 +168,7 @@
     </div>
     <div class="badges">
       <span class="badge ok">Python BDF Verified · 46/46 Active States</span>
-      <span class="badge ok">CI Tests · 35/35 pytest Passed</span>
+      <span class="badge ok">CI Tests · 40/40 pytest Passed</span>
       <span class="badge accent">Tumor Kill Physics FROZEN (No Cheating)</span>
       <span class="badge warn">IN-SILICO HYPOTHESIS · Not a Real Drug</span>
     </div>
@@ -190,7 +190,7 @@
         <div class="preset-row">
           <button class="btn btn-sm" data-preset="legacy" type="button">Legacy v2</button>
           <button class="btn btn-sm" data-preset="oncovexX" type="button">ONCOVEX-X</button>
-          <button class="btn btn-sm" data-preset="balanced" type="button">Balanced Safe</button>
+          <button class="btn btn-sm" data-preset="oncovexX2" type="button" style="border-color:var(--ok);color:var(--ok);">ONCOVEX-X2 ★</button>
           <button class="btn btn-sm" data-preset="overdose5x" type="button">5× Overdose</button>
         </div>
 
@@ -421,6 +421,7 @@
             <tr><td class="mono">v3.0</td><td>FDA/PBPK 2-Fold Gate &amp; N=15k DDI</td><td><strong>12/13 (92.3%)</strong> · Opt AUC 83.5%→91.8%</td><td>Mixes 3 anchors + 4 calibrated fits</td><td class="mono">a7560b3029f9…</td></tr>
             <tr><td class="mono">v3.1</td><td>46-State <code>ONCOVEX-X</code> Virtual Lab</td><td>ILD Safe Win 0.0% → <strong>87.5%</strong> (+245.5 mL/yr)</td><td>Check #13 was coin-flip (fixed in v3.2!)</td><td class="mono">ba6c52d3781f…</td></tr>
             <tr><td class="mono"><strong>v3.2</strong></td><td><strong>Honest Overdose, CKD &amp; Real N=40 ODE</strong></td><td>Safe Win <strong>75.0%</strong> vs 18.8% · Real PNEU <strong>2.5%</strong> vs 1.6%</td><td class="bad-txt"><strong>ONCOVEX-X min TGF-β = 0.378 (0% strict win!) · CKD-4 ALT +30.1%</strong></td><td class="mono">d6a188134bdc…</td></tr>
+            <tr><td class="mono"><strong>v3.3</strong></td><td><strong>Cloud-Evolved <code>ONCOVEX-X2</code> + Auto-Rx</strong></td><td><strong>STRICT WIN 81.2%</strong> · ILD <strong>87.5%</strong> (+336 mL/yr) · ALT <strong>5.0%</strong></td><td class="ok-txt"><strong>min TGF-β = 0.713 · CKD-4 auto 52 mg · N=40 HTN 2.5% (ref 13%)</strong></td><td class="mono">3f63b9d49826…</td></tr>
           </tbody>
         </table>
       </div>
@@ -663,7 +664,7 @@ function setDrugUI(d) {
 const PRESETS = {
   legacy: { fm3: 0.75, fm2: 0.20, dose_mult: 1.0, ec50: 165, il6: 0.0, tgfb: 0.0, pde4: 0.0 },
   oncovexX: { fm3: 0.30, fm2: 0.10, dose_mult: 1.0, ec50: 230, il6: 0.80, tgfb: 0.55, pde4: 0.60 },
-  balanced: { fm3: 0.40, fm2: 0.10, dose_mult: 1.0, ec50: 260, il6: 0.75, tgfb: 0.40, pde4: 0.55 },
+  oncovexX2: { fm3: 0.15, fm2: 0.18, dose_mult: 1.0, ec50: 245, il6: 0.70, tgfb: 0.15, pde4: 0.60 },
   overdose5x: { fm3: 0.30, fm2: 0.10, dose_mult: 5.0, ec50: 230, il6: 0.80, tgfb: 0.55, pde4: 0.60 }
 };
 
