@@ -1,185 +1,208 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="ONCOVEX-7 v2.1 live animated diagram showing oral TKI, PD-1/CTLA-4 bispecific, IL-6 inflammation wave, and IL-6R shield protecting liver and fragile lungs while shrinking tumor">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 404" width="920" height="404" role="img" aria-label="ONCOVEX-7 v2.1 monochrome scientific animated diagram showing oral TKI, PD-1/CTLA-4 bispecific, IL-6 inflammation wave, and IL-6R shield protecting liver and fragile lungs while shrinking tumor">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="55%" stop-color="#111a2e"/>
-      <stop offset="100%" stop-color="#0d1726"/>
+    <linearGradient id="bwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030303"/>
+      <stop offset="50%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#050505"/>
     </linearGradient>
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+    <filter id="glowW" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="glowGreen" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <path id="pPillLiver" d="M 185 110 C 330 60, 520 65, 650 112"/>
-    <path id="pPillTumor" d="M 185 122 C 250 155, 290 175, 345 182"/>
-    <path id="pMabImm" d="M 185 215 L 340 268"/>
-    <path id="pImmTumor" d="M 412 240 L 412 214"/>
-    <path id="pIl6Liver" d="M 476 258 C 545 225, 585 165, 652 135"/>
+    <pattern id="microGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#181818" stroke-width="0.7"/>
+      <circle cx="0" cy="0" r="0.9" fill="#333333"/>
+    </pattern>
+    <clipPath id="cardClip"><rect x="0" y="0" width="920" height="404" rx="14"/></clipPath>
+    <path id="pPillLiver" d="M 186 112 C 330 58, 520 62, 650 112"/>
+    <path id="pPillTumor" d="M 186 126 C 250 156, 290 176, 348 180"/>
+    <path id="pMabImm" d="M 186 214 L 342 266"/>
+    <path id="pImmTumor" d="M 412 240 L 412 212"/>
+    <path id="pIl6Liver" d="M 476 258 C 545 224, 585 166, 652 135"/>
     <path id="pIl6Lung" d="M 476 276 C 555 276, 595 268, 652 256"/>
-    <path id="pShieldLiver" d="M 218 292 C 410 315, 535 190, 646 146"/>
-    <path id="pShieldLung" d="M 218 302 C 390 340, 530 305, 648 268"/>
+    <path id="pShieldLiver" d="M 218 292 C 410 318, 535 190, 648 146"/>
+    <path id="pShieldLung" d="M 218 302 C 390 342, 530 306, 648 268"/>
   </defs>
 
-  <!-- Card Background -->
-  <rect x="0" y="0" width="920" height="400" rx="16" fill="url(#bgGrad)" stroke="#24324d" stroke-width="1.5"/>
+  <g clip-path="url(#cardClip)">
+    <!-- Obsidian background + microscopy hairline grid -->
+    <rect x="0" y="0" width="920" height="404" rx="14" fill="url(#bwBg)"/>
+    <rect x="0" y="0" width="920" height="404" fill="url(#microGrid)"/>
+    <!-- Subtle sweeping telemetry scanbeam -->
+    <rect x="-220" y="0" width="220" height="404" fill="url(#scanGrad)">
+      <animate attributeName="x" values="-220;960" dur="8.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="402.5" rx="14" fill="none" stroke="#3f3f3f" stroke-width="1.2"/>
 
-  <!-- Subtle Grid Dots -->
-  <g fill="#23324f" opacity="0.55">
-    <circle cx="40" cy="70" r="1.2"/><circle cx="140" cy="70" r="1.2"/><circle cx="240" cy="70" r="1.2"/><circle cx="340" cy="70" r="1.2"/><circle cx="440" cy="70" r="1.2"/><circle cx="540" cy="70" r="1.2"/><circle cx="640" cy="70" r="1.2"/><circle cx="740" cy="70" r="1.2"/><circle cx="840" cy="70" r="1.2"/>
-    <circle cx="40" cy="170" r="1.2"/><circle cx="140" cy="170" r="1.2"/><circle cx="240" cy="170" r="1.2"/><circle cx="340" cy="170" r="1.2"/><circle cx="440" cy="170" r="1.2"/><circle cx="540" cy="170" r="1.2"/><circle cx="640" cy="170" r="1.2"/><circle cx="740" cy="170" r="1.2"/><circle cx="840" cy="170" r="1.2"/>
-    <circle cx="40" cy="270" r="1.2"/><circle cx="140" cy="270" r="1.2"/><circle cx="240" cy="270" r="1.2"/><circle cx="340" cy="270" r="1.2"/><circle cx="440" cy="270" r="1.2"/><circle cx="540" cy="270" r="1.2"/><circle cx="640" cy="270" r="1.2"/><circle cx="740" cy="270" r="1.2"/><circle cx="840" cy="270" r="1.2"/>
+  <!-- Precision corner registration marks -->
+  <g stroke="#e5e5e5" stroke-width="1.4" fill="none" opacity="0.75">
+    <path d="M 14 26 L 14 14 L 26 14"/><path d="M 894 14 L 906 14 L 906 26"/>
+    <path d="M 14 378 L 14 390 L 26 390"/><path d="M 894 390 L 906 390 L 906 378"/>
   </g>
 
   <!-- Header -->
-  <text x="32" y="36" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">ONCOVEX-7 v2.1 — Connected Digital Patient Simulator</text>
-  <text x="32" y="54" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5">42 Active ODE States · Real BDF Integration · Oral TKI + PD-1/CTLA-4 Bispecific + IL-6R Lung &amp; Liver Shield</text>
-  <g transform="translate(778,24)">
-    <rect x="0" y="0" width="110" height="24" rx="12" fill="#0f2922" stroke="#10b981" stroke-width="1"/>
-    <circle cx="16" cy="12" r="4" fill="#10b981">
-      <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+  <text x="32" y="37" fill="#ffffff" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="0.02em">FIG. 01 — ONCOVEX-7 v2.1 · CONNECTED DIGITAL PATIENT</text>
+  <text x="32" y="55" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.5">42 ACTIVE ODE STATES · BDF SOLVER · ORAL TKI + PD-1/CTLA-4 BISPECIFIC + IL-6R SHIELD</text>
+  <g transform="translate(768,22)">
+    <rect x="0" y="0" width="120" height="24" rx="2" fill="#ffffff"/>
+    <circle cx="14" cy="12" r="3.6" fill="#050505">
+      <animate attributeName="opacity" values="1;0.15;1" dur="1.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="27" y="16" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">LIVE MODEL</text>
+    <text x="24" y="16" fill="#050505" font-family="ui-monospace, monospace" font-size="10" font-weight="800" letter-spacing="0.06em">LIVE MODEL</text>
   </g>
 
-  <!-- Connector Paths -->
+  <!-- Signal Pathways -->
   <g fill="none" stroke-linecap="round">
-    <use href="#pPillLiver" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.45"/>
-    <use href="#pPillTumor" stroke="#38bdf8" stroke-width="2" opacity="0.5"/>
-    <use href="#pMabImm" stroke="#a78bfa" stroke-width="2" opacity="0.55"/>
-    <use href="#pImmTumor" stroke="#60a5fa" stroke-width="2.5" opacity="0.7"/>
-    <use href="#pIl6Liver" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.65"/>
-    <use href="#pIl6Lung" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.65"/>
-    <use href="#pShieldLiver" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.55"/>
-    <use href="#pShieldLung" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.55"/>
+    <use href="#pPillLiver" stroke="#525252" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <use href="#pPillTumor" stroke="#a3a3a3" stroke-width="1.6"/>
+    <use href="#pMabImm" stroke="#a3a3a3" stroke-width="1.6"/>
+    <use href="#pImmTumor" stroke="#ffffff" stroke-width="2.2"/>
+    <use href="#pIl6Liver" stroke="#737373" stroke-width="1.4" stroke-dasharray="6 4">
+      <animate attributeName="stroke-dashoffset" values="20;0" dur="1.6s" repeatCount="indefinite"/>
+    </use>
+    <use href="#pIl6Lung" stroke="#737373" stroke-width="1.4" stroke-dasharray="6 4">
+      <animate attributeName="stroke-dashoffset" values="20;0" dur="1.6s" repeatCount="indefinite"/>
+    </use>
+    <use href="#pShieldLiver" stroke="#e5e5e5" stroke-width="1.4" stroke-dasharray="2 6">
+      <animate attributeName="stroke-dashoffset" values="0;-16" dur="1.4s" repeatCount="indefinite"/>
+    </use>
+    <use href="#pShieldLung" stroke="#e5e5e5" stroke-width="1.4" stroke-dasharray="2 6">
+      <animate attributeName="stroke-dashoffset" values="0;-16" dur="1.4s" repeatCount="indefinite"/>
+    </use>
   </g>
 
-  <!-- Moving Flow Particles -->
-  <circle r="4.2" fill="#38bdf8" filter="url(#glowCyan)">
-    <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#pPillLiver"/></animateMotion>
+  <!-- Monochrome Phosphor Pulses -->
+  <circle r="3.8" fill="#ffffff" filter="url(#glowW)">
+    <animateMotion dur="3.3s" repeatCount="indefinite"><mpath href="#pPillLiver"/></animateMotion>
   </circle>
-  <circle r="4" fill="#38bdf8">
+  <circle r="3.6" fill="#ffffff" filter="url(#glowW)">
     <animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#pPillTumor"/></animateMotion>
   </circle>
-  <circle r="4" fill="#38bdf8" opacity="0.7">
+  <circle r="2.6" fill="#d4d4d4" opacity="0.8">
     <animateMotion dur="2.1s" begin="1.05s" repeatCount="indefinite"><mpath href="#pPillTumor"/></animateMotion>
   </circle>
-  <circle r="4.2" fill="#a78bfa">
+  <circle r="3.8" fill="#e5e5e5" filter="url(#glowW)">
     <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pMabImm"/></animateMotion>
   </circle>
-  <circle r="4.2" fill="#a78bfa" opacity="0.7">
-    <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#pMabImm"/></animateMotion>
+  <circle r="3.5" fill="#ffffff" filter="url(#glowW)">
+    <animateMotion dur="1.15s" repeatCount="indefinite"><mpath href="#pImmTumor"/></animateMotion>
   </circle>
-  <!-- Immune attack pulses -->
-  <circle r="3.6" fill="#60a5fa">
-    <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#pImmTumor"/></animateMotion>
-  </circle>
-  <!-- IL-6 inflammation waves (amber) -->
-  <circle r="4" fill="#f59e0b">
+  <!-- IL-6 wave (hollow ring = warning/inflammatory signal) -->
+  <circle r="4.2" fill="#050505" stroke="#d4d4d4" stroke-width="1.6">
     <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pIl6Liver"/></animateMotion>
   </circle>
-  <circle r="4" fill="#f59e0b">
+  <circle r="4.2" fill="#050505" stroke="#d4d4d4" stroke-width="1.6">
     <animateMotion dur="2.6s" begin="0.7s" repeatCount="indefinite"><mpath href="#pIl6Lung"/></animateMotion>
   </circle>
-  <!-- IL-6R shield calming pulses (emerald) -->
-  <circle r="4.2" fill="#10b981" filter="url(#glowGreen)">
-    <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#pShieldLiver"/></animateMotion>
+  <!-- IL-6R shield pulses (diamond-bright white) -->
+  <circle r="4.2" fill="#ffffff" filter="url(#glowW)">
+    <animateMotion dur="3.0s" repeatCount="indefinite"><mpath href="#pShieldLiver"/></animateMotion>
   </circle>
-  <circle r="4.2" fill="#10b981" filter="url(#glowGreen)">
-    <animateMotion dur="3.0s" begin="0.9s" repeatCount="indefinite"><mpath href="#pShieldLung"/></animateMotion>
+  <circle r="4.2" fill="#ffffff" filter="url(#glowW)">
+    <animateMotion dur="2.9s" begin="0.9s" repeatCount="indefinite"><mpath href="#pShieldLung"/></animateMotion>
   </circle>
 
-  <!-- Path Labels -->
-  <text x="415" y="72" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10">CYP3A4 / CYP2D6 clearance</text>
-  <text x="562" y="182" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">IL-6 wave</text>
-  <text x="560" y="294" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">irILD risk</text>
-  <text x="412" y="318" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="10">IL-6R Shield calms inflammation</text>
+  <!-- Path Annotations -->
+  <text x="415" y="72" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="0.06em">CYP3A4 / CYP2D6 CLEARANCE</text>
+  <text x="562" y="182" text-anchor="middle" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="9.5">○ IL-6 WAVE</text>
+  <text x="560" y="294" text-anchor="middle" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="9.5">○ irILD RISK</text>
+  <text x="412" y="320" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">● IL-6R SHIELD CALMS INFLAMMATION</text>
 
   <!-- LEFT COLUMN: Inputs -->
   <g transform="translate(32,92)">
-    <rect width="154" height="58" rx="10" fill="#132238" stroke="#38bdf8" stroke-width="1.4"/>
-    <text x="14" y="23" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Oral Pill (7a)</text>
-    <text x="14" y="41" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10">VEGFR2 / c-MET / AXL</text>
+    <rect width="154" height="58" rx="4" fill="#0e0e0e" stroke="#e5e5e5" stroke-width="1.2"/>
+    <rect x="0" y="0" width="4" height="58" fill="#ffffff"/>
+    <text x="14" y="24" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Oral Pill (7a)</text>
+    <text x="14" y="42" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">VEGFR2 / c-MET / AXL</text>
   </g>
   <g transform="translate(32,182)">
-    <rect width="154" height="58" rx="10" fill="#1c1938" stroke="#a78bfa" stroke-width="1.4"/>
-    <text x="14" y="23" fill="#ede9fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">IV Antibody (7b)</text>
-    <text x="14" y="41" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10">PD-1 × CTLA-4 · 98.7% RO</text>
+    <rect width="154" height="58" rx="4" fill="#0e0e0e" stroke="#a3a3a3" stroke-width="1.2"/>
+    <rect x="0" y="0" width="4" height="58" fill="#d4d4d4"/>
+    <text x="14" y="24" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">IV Antibody (7b)</text>
+    <text x="14" y="42" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">PD-1 × CTLA-4 · 98.7% RO</text>
   </g>
   <g transform="translate(32,268)">
-    <rect width="186" height="56" rx="10" fill="#0d2922" stroke="#10b981" stroke-width="1.6"/>
-    <text x="14" y="22" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">IL-6R Shield (v2.1)</text>
-    <text x="14" y="40" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10">Tocilizumab-like · both organs</text>
+    <rect width="186" height="56" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1.4"/>
+    <text x="14" y="23" fill="#050505" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800">IL-6R Shield (v2.1)</text>
+    <text x="14" y="41" fill="#262626" font-family="ui-monospace, monospace" font-size="9.8" font-weight="600">Tocilizumab-like · both organs</text>
   </g>
 
-  <!-- CENTER: Tumor (shrinking animation) & Immune -->
+  <!-- CENTER: Tumor Specimen Reticle (shrinking animation) & Immune -->
   <g transform="translate(412,162)">
-    <circle r="54" fill="none" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>
-    <circle r="44" fill="#3b1623" stroke="#f43f5e" stroke-width="2">
+    <!-- Rotating outer microscope reticle -->
+    <circle r="56" fill="none" stroke="#525252" stroke-width="1" stroke-dasharray="3 6">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="-64" y1="0" x2="-52" y2="0" stroke="#a3a3a3" stroke-width="1"/>
+    <line x1="52" y1="0" x2="64" y2="0" stroke="#a3a3a3" stroke-width="1"/>
+    <line x1="0" y1="-64" x2="0" y2="-52" stroke="#a3a3a3" stroke-width="1"/>
+    <circle r="44" fill="#171717" stroke="#ffffff" stroke-width="2">
       <animate attributeName="r" values="46;28;28;46" keyTimes="0;0.55;0.82;1" dur="6s" repeatCount="indefinite"/>
     </circle>
-    <text x="0" y="-4" text-anchor="middle" fill="#ffe4e6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">TUMOR</text>
-    <text x="0" y="13" text-anchor="middle" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10.5">-43% diam.</text>
-    <text x="0" y="-60" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">S / P / R Clones</text>
+    <circle r="36" fill="none" stroke="#737373" stroke-width="0.9" stroke-dasharray="2 3">
+      <animate attributeName="r" values="38;20;20;38" keyTimes="0;0.55;0.82;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="0" y="-3" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="0.08em">TUMOR</text>
+    <text x="0" y="13" text-anchor="middle" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10">-43% diam.</text>
+    <text x="0" y="-68" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9">S / P / R CLONES</text>
   </g>
   <g transform="translate(342,240)">
-    <rect width="136" height="52" rx="10" fill="#132642" stroke="#60a5fa" stroke-width="1.5"/>
-    <text x="68" y="22" text-anchor="middle" fill="#dbeafe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">Immune T-Cells</text>
-    <text x="68" y="38" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10">CD8+ · IFN-γ · IL-6</text>
+    <rect width="136" height="52" rx="4" fill="#0e0e0e" stroke="#e5e5e5" stroke-width="1.2"/>
+    <text x="68" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">Immune T-Cells</text>
+    <text x="68" y="38" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">CD8+ · IFN-γ · IL-6</text>
   </g>
 
   <!-- RIGHT COLUMN: Liver & Fragile Lung -->
   <g transform="translate(652,86)">
-    <rect width="236" height="92" rx="12" fill="#162133" stroke="#38bdf8" stroke-width="1.3"/>
-    <rect x="0" y="0" width="236" height="92" rx="12" fill="none" stroke="#10b981" stroke-width="2" opacity="0">
-      <animate attributeName="opacity" values="0;0;0.9;0.9;0" keyTimes="0;0.42;0.55;0.9;1" dur="6s" repeatCount="indefinite"/>
+    <rect width="236" height="92" rx="4" fill="#0d0d0d" stroke="#525252" stroke-width="1.2"/>
+    <rect x="0" y="0" width="236" height="92" rx="4" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.95;0.95;0" keyTimes="0;0.42;0.55;0.9;1" dur="6s" repeatCount="indefinite"/>
     </rect>
-    <text x="16" y="24" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Liver (CYP3A4 Pool)</text>
-    <text x="16" y="42" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">Unshielded: 37.5% Gr3+ ALT</text>
-    <text x="16" y="57" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Shielded:   0.0% Gr3+ ALT</text>
-    <!-- Animated CYP3A4 bar -->
-    <rect x="16" y="68" width="204" height="10" rx="5" fill="#0b1220"/>
-    <rect x="16" y="68" width="126" height="10" rx="5" fill="#f59e0b">
+    <text x="16" y="24" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Liver (CYP3A4 Pool)</text>
+    <text x="16" y="42" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">Unshielded: 37.5% Gr3+ ALT</text>
+    <text x="16" y="57" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Shielded:   0.0% Gr3+ ALT</text>
+    <rect x="16" y="68" width="204" height="10" rx="1" fill="#1a1a1a" stroke="#333333" stroke-width="0.8"/>
+    <rect x="16" y="68" width="126" height="10" rx="1" fill="#737373">
       <animate attributeName="width" values="126;126;174;174;126" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="fill" values="#f59e0b;#f59e0b;#10b981;#10b981;#f59e0b" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#737373;#737373;#ffffff;#ffffff;#737373" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
     </rect>
   </g>
 
   <g transform="translate(652,204)">
-    <rect width="236" height="94" rx="12" fill="#162133" stroke="#f43f5e" stroke-width="1.3"/>
-    <rect x="0" y="0" width="236" height="94" rx="12" fill="none" stroke="#10b981" stroke-width="2" opacity="0">
-      <animate attributeName="opacity" values="0;0;0.9;0.9;0" keyTimes="0;0.42;0.55;0.9;1" dur="6s" repeatCount="indefinite"/>
+    <rect width="236" height="94" rx="4" fill="#0d0d0d" stroke="#525252" stroke-width="1.2"/>
+    <rect x="0" y="0" width="236" height="94" rx="4" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.95;0.95;0" keyTimes="0;0.42;0.55;0.9;1" dur="6s" repeatCount="indefinite"/>
     </rect>
-    <circle cx="206" cy="24" r="10" fill="none" stroke="#10b981" stroke-width="2">
-      <animate attributeName="r" values="7;12;7" dur="2.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2.8s" repeatCount="indefinite"/>
+    <circle cx="210" cy="23" r="9" fill="none" stroke="#ffffff" stroke-width="1.5">
+      <animate attributeName="r" values="6;12;6" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.2;1" dur="2.6s" repeatCount="indefinite"/>
     </circle>
-    <text x="16" y="24" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Fragile Lung (irILD)</text>
-    <text x="16" y="43" fill="#fda4af" font-family="ui-monospace, monospace" font-size="10">Unshielded: 62.5% Gr3+ PNEU</text>
-    <text x="16" y="58" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Shielded:   0.0% Gr3+ PNEU</text>
-    <rect x="16" y="70" width="204" height="10" rx="5" fill="#0b1220"/>
-    <rect x="16" y="70" width="160" height="10" rx="5" fill="#f43f5e">
+    <circle cx="210" cy="23" r="2.5" fill="#ffffff"/>
+    <text x="16" y="24" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Fragile Lung (irILD)</text>
+    <text x="16" y="43" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">Unshielded: 62.5% Gr3+ PNEU</text>
+    <text x="16" y="58" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Shielded:   0.0% Gr3+ PNEU</text>
+    <rect x="16" y="70" width="204" height="10" rx="1" fill="#1a1a1a" stroke="#333333" stroke-width="0.8"/>
+    <rect x="16" y="70" width="160" height="10" rx="1" fill="#737373">
       <animate attributeName="width" values="160;160;84;84;160" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="fill" values="#f43f5e;#f43f5e;#10b981;#10b981;#f43f5e" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#737373;#737373;#ffffff;#ffffff;#737373" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
     </rect>
   </g>
 
   <!-- Bottom Result Banner -->
   <g transform="translate(32,338)">
-    <rect width="856" height="44" rx="10" fill="#0f172a" stroke="#24324d" stroke-width="1"/>
-    <text x="16" y="26" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Fragile-Lung Safe Win (n=8, frozen tumor biology):</text>
-    <!-- Progress track -->
-    <rect x="330" y="15" width="250" height="14" rx="7" fill="#1e293b"/>
-    <rect x="330" y="15" width="63" height="14" rx="7" fill="url(#barGrad)">
+    <rect width="856" height="44" rx="4" fill="#0b0b0b" stroke="#404040" stroke-width="1"/>
+    <text x="16" y="26" fill="#e5e5e5" font-family="ui-monospace, monospace" font-size="10.8" font-weight="600">FRAGILE-LUNG SAFE WIN (n=8, FROZEN TUMOR):</text>
+    <rect x="330" y="15" width="250" height="14" rx="1" fill="#1a1a1a" stroke="#404040" stroke-width="0.8"/>
+    <rect x="330" y="15" width="63" height="14" rx="1" fill="#ffffff">
       <animate attributeName="width" values="63;63;188;188;63" keyTimes="0;0.38;0.58;0.88;1" dur="6s" repeatCount="indefinite"/>
     </rect>
-    <text x="594" y="26" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">25% → 75% (3×)</text>
-    <text x="840" y="26" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">17/17 tests · drift 1.56e-13</text>
+    <text x="594" y="26" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">25% → 75% (3×)</text>
+    <text x="840" y="26" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.5">17/17 TESTS · DRIFT 1.56e-13</text>
   </g>
 </svg>

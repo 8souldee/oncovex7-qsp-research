@@ -1,93 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-label="ONCOVEX-7 v3.0 24-month OS and PFS survival curves comparing P1 Standard RP2D, P3 IL-6R Shield, and P5 Non-Inducing TB Swap + IL-6R Shield">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 364" width="920" height="364" role="img" aria-label="ONCOVEX-7 v3.0 monochrome 24-month OS and PFS survival curves comparing P1 Standard RP2D, P3 IL-6R Shield, and P5 Non-Inducing TB Swap + IL-6R Shield">
   <defs>
-    <linearGradient id="sbg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#111c33"/>
+    <linearGradient id="svBwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030303"/>
+      <stop offset="100%" stop-color="#0b0b0b"/>
     </linearGradient>
-    <style>
-      .draw { stroke-linecap: round; stroke-linejoin: round; }
-    </style>
+    <linearGradient id="svScan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="svClip"><rect x="0" y="0" width="920" height="364" rx="14"/></clipPath>
+    <path id="osP5" d="M64.0,102.0 L79.0,104.5 L94.0,107.5 L109.0,110.4 L124.0,113.5 L139.0,116.6 L154.0,119.5 L169.0,122.6 L184.0,125.7 L199.0,128.8 L214.0,131.7 L229.0,134.6 L244.0,137.5 L259.0,140.4 L274.0,143.3 L289.0,146.2 L304.0,149.0 L319.0,151.7 L334.0,154.4 L349.0,157.1 L364.0,159.7 L379.0,162.2 L394.0,164.8 L409.0,167.3 L424.0,169.9"/>
+    <path id="pfsP5" d="M510.0,102.0 L525.0,106.6 L540.0,111.8 L555.0,117.5 L570.0,123.1 L585.0,128.8 L600.0,134.4 L615.0,140.0 L630.0,145.5 L645.0,150.8 L660.0,156.1 L675.0,161.1 L690.0,166.2 L705.0,171.0 L720.0,175.7 L735.0,180.3 L750.0,184.6 L765.0,188.8 L780.0,193.0 L795.0,197.0 L810.0,200.8 L825.0,204.5 L840.0,207.9 L855.0,211.4 L870.0,214.7"/>
+    <style>.draw { stroke-linecap: round; stroke-linejoin: round; }</style>
   </defs>
-  <rect x="0" y="0" width="920" height="360" rx="16" fill="url(#sbg)" stroke="#24324d" stroke-width="1.5"/>
-  <text x="32" y="34" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">ONCOVEX-7 v3.0 — 24-Month Modeled Survival (Central Indian Cohort, Tumor Biology Frozen)</text>
-  <text x="32" y="53" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Weibull curves derived directly from ODE-computed outcomes · Validation gate: 12/13 (92.3%) within FDA/PBPK 2-fold criterion</text>
 
-  <!-- Subplots -->
-  <text x="244.0" y="86" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Overall Survival (OS) — 0 to 24 Months</text>
-  <line x1="64" y1="284.0" x2="424" y2="284.0" stroke="#23324f" stroke-width="1"/>
-  <text x="56" y="288.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">0%</text>
-  <line x1="64" y1="238.5" x2="424" y2="238.5" stroke="#23324f" stroke-width="1"/>
-  <text x="56" y="242.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">25%</text>
-  <line x1="64" y1="193.0" x2="424" y2="193.0" stroke="#23324f" stroke-width="1"/>
-  <text x="56" y="197.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">50%</text>
-  <line x1="64" y1="147.5" x2="424" y2="147.5" stroke="#23324f" stroke-width="1"/>
-  <text x="56" y="151.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">75%</text>
-  <line x1="64" y1="102.0" x2="424" y2="102.0" stroke="#23324f" stroke-width="1"/>
-  <text x="56" y="106.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">100%</text>
-  <line x1="64.0" y1="102" x2="64.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="64.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">0m</text>
-  <line x1="154.0" y1="102" x2="154.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="154.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">6m</text>
-  <line x1="244.0" y1="102" x2="244.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="244.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">12m</text>
-  <line x1="334.0" y1="102" x2="334.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="334.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">18m</text>
-  <line x1="424.0" y1="102" x2="424.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="424.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">24m</text>
-  <line x1="64" y1="193.0" x2="424" y2="193.0" stroke="#64748b" stroke-dasharray="4 4" stroke-width="1"/>
-  <text x="690.0" y="86" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Progression-Free Survival (PFS) — 0 to 24 Months</text>
-  <line x1="510" y1="284.0" x2="870" y2="284.0" stroke="#23324f" stroke-width="1"/>
-  <text x="502" y="288.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">0%</text>
-  <line x1="510" y1="238.5" x2="870" y2="238.5" stroke="#23324f" stroke-width="1"/>
-  <text x="502" y="242.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">25%</text>
-  <line x1="510" y1="193.0" x2="870" y2="193.0" stroke="#23324f" stroke-width="1"/>
-  <text x="502" y="197.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">50%</text>
-  <line x1="510" y1="147.5" x2="870" y2="147.5" stroke="#23324f" stroke-width="1"/>
-  <text x="502" y="151.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">75%</text>
-  <line x1="510" y1="102.0" x2="870" y2="102.0" stroke="#23324f" stroke-width="1"/>
-  <text x="502" y="106.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">100%</text>
-  <line x1="510.0" y1="102" x2="510.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="510.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">0m</text>
-  <line x1="600.0" y1="102" x2="600.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="600.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">6m</text>
-  <line x1="690.0" y1="102" x2="690.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="690.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">12m</text>
-  <line x1="780.0" y1="102" x2="780.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="780.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">18m</text>
-  <line x1="870.0" y1="102" x2="870.0" y2="284" stroke="#1b263d" stroke-width="1"/>
-  <text x="870.0" y="300" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">24m</text>
-  <line x1="510" y1="193.0" x2="870" y2="193.0" stroke="#64748b" stroke-dasharray="4 4" stroke-width="1"/>
+  <g clip-path="url(#svClip)">
+    <rect x="0" y="0" width="920" height="364" fill="url(#svBwBg)"/>
+    <rect x="-180" y="0" width="180" height="364" fill="url(#svScan)">
+      <animate attributeName="x" values="-180;940" dur="9.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="362.5" rx="14" fill="none" stroke="#3f3f3f" stroke-width="1.2"/>
+  <g stroke="#ffffff" stroke-width="1.3" fill="none" opacity="0.75">
+    <path d="M 14 26 L 14 14 L 26 14"/><path d="M 894 14 L 906 14 L 906 26"/>
+    <path d="M 14 338 L 14 350 L 26 350"/><path d="M 894 350 L 906 350 L 906 338"/>
+  </g>
 
-  <!-- OS Paths -->
-  <path class="draw" d="M64.0,102.0 L79.0,104.9 L94.0,108.0 L109.0,111.5 L124.0,114.7 L139.0,118.2 L154.0,121.7 L169.0,124.9 L184.0,128.4 L199.0,131.7 L214.0,134.9 L229.0,138.2 L244.0,141.3 L259.0,144.6 L274.0,147.7 L289.0,150.8 L304.0,153.7 L319.0,156.8 L334.0,159.7 L349.0,162.6 L364.0,165.3 L379.0,168.1 L394.0,170.8 L409.0,173.5 L424.0,176.1" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
-  <path class="draw" d="M64.0,102.0 L79.0,104.7 L94.0,107.8 L109.0,110.9 L124.0,114.2 L139.0,117.5 L154.0,120.7 L169.0,124.0 L184.0,127.1 L199.0,130.4 L214.0,133.5 L229.0,136.8 L244.0,139.9 L259.0,142.8 L274.0,145.9 L289.0,148.8 L304.0,151.7 L319.0,154.6 L334.0,157.5 L349.0,160.2 L364.0,163.0 L379.0,165.7 L394.0,168.4 L409.0,171.0 L424.0,173.5" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-  <path class="draw" d="M64.0,102.0 L79.0,104.5 L94.0,107.5 L109.0,110.4 L124.0,113.5 L139.0,116.6 L154.0,119.5 L169.0,122.6 L184.0,125.7 L199.0,128.8 L214.0,131.7 L229.0,134.6 L244.0,137.5 L259.0,140.4 L274.0,143.3 L289.0,146.2 L304.0,149.0 L319.0,151.7 L334.0,154.4 L349.0,157.1 L364.0,159.7 L379.0,162.2 L394.0,164.8 L409.0,167.3 L424.0,169.9" fill="none" stroke="#10b981" stroke-width="3.0"/>
+  <text x="32" y="34" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.02em">FIG. 02 — 24-MONTH MODELED SURVIVAL · v3.0 (FROZEN TUMOR)</text>
+  <text x="32" y="53" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">CENTRAL INDIAN COHORT · WEIBULL CURVES FROM ODE OUTPUTS · 2-FOLD GATE: 12/13 (92.3%)</text>
 
-  <!-- End dots & labels OS -->
-  <circle cx="424" cy="169.9" r="4.2" fill="#10b981"/>
-  <text x="431" y="172.9" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">62.7%</text>
-  <circle cx="424" cy="176.1" r="3.8" fill="#f59e0b"/>
-  <text x="431" y="184.1" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">59.3%</text>
+  <!-- OS Plot -->
+  <text x="244.0" y="86" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.04em">OVERALL SURVIVAL (OS) · 0–24 MO</text>
+  <line x1="64" y1="284.0" x2="424" y2="284.0" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="288.0" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">0%</text>
+  <line x1="64" y1="238.5" x2="424" y2="238.5" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="242.5" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">25%</text>
+  <line x1="64" y1="193.0" x2="424" y2="193.0" stroke="#737373" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="56" y="197.0" text-anchor="end" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10">50%</text>
+  <line x1="64" y1="147.5" x2="424" y2="147.5" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="151.5" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">75%</text>
+  <line x1="64" y1="102.0" x2="424" y2="102.0" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="106.0" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">100%</text>
+  <line x1="64.0" y1="102" x2="64.0" y2="284" stroke="#404040" stroke-width="1"/>
+  <text x="64.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">0m</text>
+  <line x1="154.0" y1="102" x2="154.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="154.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">6m</text>
+  <line x1="244.0" y1="102" x2="244.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="244.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">12m</text>
+  <line x1="334.0" y1="102" x2="334.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="334.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">18m</text>
+  <line x1="424.0" y1="102" x2="424.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="424.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">24m</text>
 
-  <!-- PFS Paths -->
-  <path class="draw" d="M510.0,102.0 L525.0,106.9 L540.0,112.7 L555.0,118.7 L570.0,124.9 L585.0,131.1 L600.0,137.1 L615.0,143.1 L630.0,149.1 L645.0,154.8 L660.0,160.4 L675.0,165.7 L690.0,171.0 L705.0,176.1 L720.0,181.0 L735.0,185.7 L750.0,190.3 L765.0,194.6 L780.0,198.8 L795.0,203.0 L810.0,206.8 L825.0,210.7 L840.0,214.1 L855.0,217.6 L870.0,220.8" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
-  <path class="draw" d="M510.0,102.0 L525.0,106.9 L540.0,112.7 L555.0,118.9 L570.0,125.1 L585.0,131.3 L600.0,137.5 L615.0,143.5 L630.0,149.3 L645.0,155.1 L660.0,160.8 L675.0,166.1 L690.0,171.3 L705.0,176.4 L720.0,181.4 L735.0,186.1 L750.0,190.8 L765.0,195.2 L780.0,199.4 L795.0,203.4 L810.0,207.4 L825.0,211.0 L840.0,214.7 L855.0,218.1 L870.0,221.4" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-  <path class="draw" d="M510.0,102.0 L525.0,106.6 L540.0,111.8 L555.0,117.5 L570.0,123.1 L585.0,128.8 L600.0,134.4 L615.0,140.0 L630.0,145.5 L645.0,150.8 L660.0,156.1 L675.0,161.1 L690.0,166.2 L705.0,171.0 L720.0,175.7 L735.0,180.3 L750.0,184.6 L765.0,188.8 L780.0,193.0 L795.0,197.0 L810.0,200.8 L825.0,204.5 L840.0,207.9 L855.0,211.4 L870.0,214.7" fill="none" stroke="#10b981" stroke-width="3.0"/>
+  <!-- PFS Plot -->
+  <text x="690.0" y="86" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.04em">PROGRESSION-FREE (PFS) · 0–24 MO</text>
+  <line x1="510" y1="284.0" x2="870" y2="284.0" stroke="#262626" stroke-width="1"/>
+  <text x="502" y="288.0" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">0%</text>
+  <line x1="510" y1="238.5" x2="870" y2="238.5" stroke="#262626" stroke-width="1"/>
+  <text x="502" y="242.5" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">25%</text>
+  <line x1="510" y1="193.0" x2="870" y2="193.0" stroke="#737373" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="502" y="197.0" text-anchor="end" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10">50%</text>
+  <line x1="510" y1="147.5" x2="870" y2="147.5" stroke="#262626" stroke-width="1"/>
+  <text x="502" y="151.5" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">75%</text>
+  <line x1="510" y1="102.0" x2="870" y2="102.0" stroke="#262626" stroke-width="1"/>
+  <text x="502" y="106.0" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">100%</text>
+  <line x1="510.0" y1="102" x2="510.0" y2="284" stroke="#404040" stroke-width="1"/>
+  <text x="510.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">0m</text>
+  <line x1="600.0" y1="102" x2="600.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="600.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">6m</text>
+  <line x1="690.0" y1="102" x2="690.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="690.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">12m</text>
+  <line x1="780.0" y1="102" x2="780.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="780.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">18m</text>
+  <line x1="870.0" y1="102" x2="870.0" y2="284" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="870.0" y="300" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10">24m</text>
 
-  <!-- End dots & labels PFS -->
-  <circle cx="870" cy="214.7" r="4.2" fill="#10b981"/>
-  <text x="877" y="218.7" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">38.1%</text>
-  <circle cx="870" cy="220.8" r="3.8" fill="#f59e0b"/>
-  <text x="877" y="228.8" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">34.7%</text>
+  <!-- Exact OS Paths (Monochrome hierarchy: dashed gray -> solid silver -> bold white) -->
+  <path class="draw" d="M64.0,102.0 L79.0,104.9 L94.0,108.0 L109.0,111.5 L124.0,114.7 L139.0,118.2 L154.0,121.7 L169.0,124.9 L184.0,128.4 L199.0,131.7 L214.0,134.9 L229.0,138.2 L244.0,141.3 L259.0,144.6 L274.0,147.7 L289.0,150.8 L304.0,153.7 L319.0,156.8 L334.0,159.7 L349.0,162.6 L364.0,165.3 L379.0,168.1 L394.0,170.8 L409.0,173.5 L424.0,176.1" fill="none" stroke="#737373" stroke-width="2.0" stroke-dasharray="5 5"/>
+  <path class="draw" d="M64.0,102.0 L79.0,104.7 L94.0,107.8 L109.0,110.9 L124.0,114.2 L139.0,117.5 L154.0,120.7 L169.0,124.0 L184.0,127.1 L199.0,130.4 L214.0,133.5 L229.0,136.8 L244.0,139.9 L259.0,142.8 L274.0,145.9 L289.0,148.8 L304.0,151.7 L319.0,154.6 L334.0,157.5 L349.0,160.2 L364.0,163.0 L379.0,165.7 L394.0,168.4 L409.0,171.0 L424.0,173.5" fill="none" stroke="#a3a3a3" stroke-width="2.2"/>
+  <use href="#osP5" class="draw" fill="none" stroke="#ffffff" stroke-width="3.0"/>
+  <!-- Animated telemetry bead tracing P5 OS curve -->
+  <circle r="4.5" fill="#ffffff">
+    <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#osP5"/></animateMotion>
+  </circle>
+  <circle cx="424" cy="169.9" r="4.2" fill="#ffffff"/>
+  <text x="431" y="172.9" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10" font-weight="800">62.7%</text>
+  <circle cx="424" cy="176.1" r="3.4" fill="#050505" stroke="#a3a3a3" stroke-width="1.4"/>
+  <text x="431" y="185.1" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">59.3%</text>
+
+  <!-- Exact PFS Paths -->
+  <path class="draw" d="M510.0,102.0 L525.0,106.9 L540.0,112.7 L555.0,118.7 L570.0,124.9 L585.0,131.1 L600.0,137.1 L615.0,143.1 L630.0,149.1 L645.0,154.8 L660.0,160.4 L675.0,165.7 L690.0,171.0 L705.0,176.1 L720.0,181.0 L735.0,185.7 L750.0,190.3 L765.0,194.6 L780.0,198.8 L795.0,203.0 L810.0,206.8 L825.0,210.7 L840.0,214.1 L855.0,217.6 L870.0,220.8" fill="none" stroke="#737373" stroke-width="2.0" stroke-dasharray="5 5"/>
+  <path class="draw" d="M510.0,102.0 L525.0,106.9 L540.0,112.7 L555.0,118.9 L570.0,125.1 L585.0,131.3 L600.0,137.5 L615.0,143.5 L630.0,149.3 L645.0,155.1 L660.0,160.8 L675.0,166.1 L690.0,171.3 L705.0,176.4 L720.0,181.4 L735.0,186.1 L750.0,190.8 L765.0,195.2 L780.0,199.4 L795.0,203.4 L810.0,207.4 L825.0,211.0 L840.0,214.7 L855.0,218.1 L870.0,221.4" fill="none" stroke="#a3a3a3" stroke-width="2.2"/>
+  <use href="#pfsP5" class="draw" fill="none" stroke="#ffffff" stroke-width="3.0"/>
+  <circle r="4.5" fill="#ffffff">
+    <animateMotion dur="4.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#pfsP5"/></animateMotion>
+  </circle>
+  <circle cx="870" cy="214.7" r="4.2" fill="#ffffff"/>
+  <text x="877" y="218.7" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10" font-weight="800">38.1%</text>
+  <circle cx="870" cy="220.8" r="3.4" fill="#050505" stroke="#a3a3a3" stroke-width="1.4"/>
+  <text x="877" y="229.8" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="9.8">34.7%</text>
 
   <!-- Legend Strip -->
-  <g transform="translate(32,316)">
-    <rect width="856" height="30" rx="8" fill="#0f172a" stroke="#24324d" stroke-width="1"/>
-    <line x1="20" y1="15" x2="46" y2="15" stroke="#10b981" stroke-width="3"/>
-    <text x="54" y="19" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">P5: TB Non-Inducer + IL-6R Shield (mOS 34.4m · mPFS 18.0m · WB Win 75%)</text>
-    <line x1="468" y1="15" x2="492" y2="15" stroke="#38bdf8" stroke-width="2.4"/>
-    <text x="499" y="19" fill="#bae6fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">P3: IL-6R Shield (32.4m)</text>
-    <line x1="654" y1="15" x2="678" y2="15" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 3"/>
-    <text x="685" y="19" fill="#fde68a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">P1: Standard (31.0m)</text>
+  <g transform="translate(32,318)">
+    <rect width="856" height="30" rx="2" fill="#0d0d0d" stroke="#3f3f3f" stroke-width="1"/>
+    <line x1="18" y1="15" x2="44" y2="15" stroke="#ffffff" stroke-width="3"/>
+    <text x="52" y="19" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">P5: TB SWAP + IL-6R SHIELD (mOS 34.4m · mPFS 18.0m · WB WIN 75%)</text>
+    <line x1="482" y1="15" x2="506" y2="15" stroke="#a3a3a3" stroke-width="2.2"/>
+    <text x="514" y="19" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10.2">P3: IL-6R (32.4m)</text>
+    <line x1="654" y1="15" x2="678" y2="15" stroke="#737373" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="686" y="19" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">P1: STANDARD (31.0m)</text>
   </g>
 </svg>

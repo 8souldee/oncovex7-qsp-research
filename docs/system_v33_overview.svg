@@ -1,67 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="ONCOVEX-7 v3.3 Unified System Scorecard showing ONCOVEX-X2 cloud-evolved candidate passing strict TGF-beta and CKD-4 auto-dosing gates">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 344" width="920" height="344" role="img" aria-label="ONCOVEX-7 v3.3 monochrome unified system scorecard showing ONCOVEX-X2 cloud-evolved candidate passing strict TGF-beta and CKD-4 auto-dosing gates">
   <defs>
-    <linearGradient id="v33bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070e1c"/>
-      <stop offset="100%" stop-color="#0f1d34"/>
+    <linearGradient id="v33BwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030303"/>
+      <stop offset="100%" stop-color="#0c0c0c"/>
     </linearGradient>
-    <linearGradient id="x2Grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+    <linearGradient id="v33Scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <clipPath id="v33Clip"><rect x="0" y="0" width="920" height="344" rx="14"/></clipPath>
   </defs>
-  <rect x="0" y="0" width="920" height="340" rx="16" fill="url(#v33bg)" stroke="#243554" stroke-width="1.5"/>
-  <text x="30" y="34" fill="#f1f5f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16.5" font-weight="700">ONCOVEX-7 v3.3 Unified System · Cloud-Evolved ONCOVEX-X2 (Tumor Kill Frozen)</text>
-  <text x="30" y="54" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">46/46 Active States · Strict Audited Win = ORR ≥30% + Safe ALT/PNEU/HTN/ANC + TGF-β ≥ 0.40 · NOT a real drug</text>
+  <g clip-path="url(#v33Clip)">
+    <rect x="0" y="0" width="920" height="344" fill="url(#v33BwBg)"/>
+    <rect x="-180" y="0" width="180" height="344" fill="url(#v33Scan)">
+      <animate attributeName="x" values="-180;940" dur="8.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="342.5" rx="14" fill="none" stroke="#3f3f3f" stroke-width="1.2"/>
+  <g stroke="#ffffff" stroke-width="1.3" fill="none" opacity="0.75">
+    <path d="M 14 26 L 14 14 L 26 14"/><path d="M 894 14 L 906 14 L 906 26"/>
+    <path d="M 14 318 L 14 330 L 26 330"/><path d="M 894 330 L 906 330 L 906 318"/>
+  </g>
+
+  <text x="30" y="34" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.02em">FIG. 04 — ONCOVEX-7 v3.3 UNIFIED SYSTEM · ONCOVEX-X2</text>
+  <text x="30" y="54" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">46/46 ACTIVE STATES · STRICT WIN = ORR ≥30% + SAFE ORGANS + TGF-β ≥ 0.40 · TUMOR KILL FROZEN</text>
+
+  <!-- Inverted status badge -->
+  <rect x="752" y="18" width="138" height="24" rx="2" fill="#ffffff"/>
+  <text x="821" y="34" text-anchor="middle" fill="#050505" font-family="ui-monospace, monospace" font-size="9.8" font-weight="800" letter-spacing="0.05em">46/46 TESTS</text>
 
   <!-- Left panel: Strict Audited Win % -->
   <g transform="translate(30,78)">
-    <rect width="420" height="196" rx="12" fill="#111d32" stroke="#243554" stroke-width="1"/>
-    <text x="18" y="26" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Strict Audited Win % (n=16 Central Indian Paired)</text>
+    <rect width="420" height="196" rx="4" fill="#0d0d0d" stroke="#333333" stroke-width="1"/>
+    <text x="18" y="26" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Strict Audited Win % (n=16 Central Indian)</text>
 
-    <text x="18" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Placebo</text>
-    <rect x="195" y="52" width="165" height="14" rx="7" fill="#091222"/>
-    <text x="368" y="64" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">0.0%</text>
+    <text x="18" y="64" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.8">Placebo</text>
+    <rect x="195" y="52" width="165" height="14" rx="1" fill="#1a1a1a"/>
+    <text x="368" y="64" fill="#737373" font-family="ui-monospace, monospace" font-size="11">0.0%</text>
 
-    <text x="18" y="98" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Legacy v2 (75/20/5)</text>
-    <rect x="195" y="86" width="165" height="14" rx="7" fill="#091222"/>
-    <rect x="195" y="86" width="41.2" height="14" rx="7" fill="#f59e0b"/>
-    <text x="368" y="98" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11">25.0%</text>
+    <text x="18" y="98" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10.8">Legacy v2 (75/20/5)</text>
+    <rect x="195" y="86" width="165" height="14" rx="1" fill="#1a1a1a"/>
+    <rect x="195" y="86" width="41.2" height="14" rx="1" fill="#737373"/>
+    <text x="368" y="98" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="11">25.0%</text>
 
-    <text x="18" y="132" fill="#fca5a5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">ONCOVEX-X (TGF-β=0.38)</text>
-    <rect x="195" y="120" width="165" height="14" rx="7" fill="#091222"/>
-    <rect x="195" y="120" width="3" height="14" rx="1.5" fill="#ef4444"/>
-    <text x="368" y="132" fill="#f87171" font-family="ui-monospace, monospace" font-size="11">0.0%*</text>
+    <text x="18" y="132" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.8">ONCOVEX-X (0.378)</text>
+    <rect x="195" y="120" width="165" height="14" rx="1" fill="#1a1a1a" stroke="#525252" stroke-dasharray="3 2" stroke-width="0.8"/>
+    <text x="368" y="132" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="11">0.0%*</text>
 
-    <text x="18" y="166" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">ONCOVEX-X2 + Auto-Rx</text>
-    <rect x="195" y="154" width="165" height="14" rx="7" fill="#091222"/>
-    <rect x="195" y="154" width="134.0" height="14" rx="7" fill="url(#x2Grad)"/>
-    <text x="368" y="166" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">81.2%</text>
+    <text x="18" y="166" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.8" font-weight="800">ONCOVEX-X2 + Auto</text>
+    <rect x="195" y="154" width="165" height="14" rx="1" fill="#1a1a1a"/>
+    <rect x="195" y="154" width="134.0" height="14" rx="1" fill="#ffffff">
+      <animate attributeName="opacity" values="0.82;1;0.82" dur="2.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="368" y="166" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="800">81.2%</text>
   </g>
 
-  <!-- Right panel: Verified Real-World Calibration & Organ Metrics -->
+  <!-- Right panel: Verified Real-World Calibration -->
   <g transform="translate(470,78)">
-    <rect width="420" height="196" rx="12" fill="#111d32" stroke="#243554" stroke-width="1"/>
-    <text x="18" y="26" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Honest v3.3 Upgrades &amp; CheckMate 9ER Fit</text>
+    <rect width="420" height="196" rx="4" fill="#0d0d0d" stroke="#333333" stroke-width="1"/>
+    <text x="18" y="26" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Honest v3.3 Upgrades &amp; CheckMate 9ER Fit</text>
 
-    <text x="18" y="58" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">TGF-β Trough (X → X2)</text>
-    <text x="402" y="58" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">0.378 → 0.713 (SAFE)</text>
+    <text x="18" y="58" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">TGF-β Trough (X → X2)</text>
+    <text x="402" y="58" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="800">0.378 → 0.713 ✓</text>
+    <line x1="18" y1="68" x2="402" y2="68" stroke="#1f1f1f"/>
 
-    <text x="18" y="86" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Fragile ILD Strict Win (n=8)</text>
-    <text x="402" y="86" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">0.0% → 87.5%</text>
+    <text x="18" y="86" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">Fragile ILD Win (n=8)</text>
+    <text x="402" y="86" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="800">0.0% → 87.5%</text>
+    <line x1="18" y1="96" x2="402" y2="96" stroke="#1f1f1f"/>
 
-    <text x="18" y="114" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">ILD FVC Saved vs Legacy</text>
-    <text x="402" y="114" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">+336.4 mL/yr (-474→-137)</text>
+    <text x="18" y="114" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">ILD FVC Saved vs Legacy</text>
+    <text x="402" y="114" text-anchor="end" fill="#e5e5e5" font-family="ui-monospace, monospace" font-size="10.6">+336.4 mL/yr (-474→-137)</text>
+    <line x1="18" y1="124" x2="402" y2="124" stroke="#1f1f1f"/>
 
-    <text x="18" y="142" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">CKD-4 Auto-Rx (80→52 mg)</text>
-    <text x="402" y="142" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">ALT 110→84 · ΔD -42.8%</text>
+    <text x="18" y="142" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">CKD-4 Auto-Rx (80→52 mg)</text>
+    <text x="402" y="142" text-anchor="end" fill="#e5e5e5" font-family="ui-monospace, monospace" font-size="10.6">ALT 110→84 · ΔD -42.8%</text>
+    <line x1="18" y1="152" x2="402" y2="152" stroke="#1f1f1f"/>
 
-    <text x="18" y="170" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Real N=40 NSCLC ODE</text>
-    <text x="402" y="170" text-anchor="end" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10.5">ALT 5.0% · PNEU 2.5% · HTN 2.5%</text>
+    <text x="18" y="170" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">Real N=40 NSCLC ODE</text>
+    <text x="402" y="170" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="10.2">ALT 5.0% · PNEU 2.5% · HTN 2.5%</text>
   </g>
 
-  <!-- Bottom strip -->
-  <g transform="translate(30,290)">
-    <rect width="860" height="34" rx="8" fill="#0d1628" stroke="#243554" stroke-width="1"/>
-    <text x="16" y="21" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">*ONCOVEX-X passed 81.2% SAFE but failed TGF-β ≥ 0.40 floor (0% STRICT) · Flow Error: 0.0 L/h · Molar Drift: 1.91e-13 · 5×–50× Overdose breaks lungs &amp; liver</text>
+  <g transform="translate(30,292)">
+    <rect width="860" height="34" rx="2" fill="#0d0d0d" stroke="#3f3f3f" stroke-width="1"/>
+    <text x="16" y="21" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10">*ONCOVEX-X: 81.2% SAFE but failed TGF-β ≥ 0.40 (0% STRICT) · FLOW ERR: 0.0 L/h · DRIFT: 1.91e-13 · 5×–50× OD BREAKS LUNGS</text>
   </g>
 </svg>

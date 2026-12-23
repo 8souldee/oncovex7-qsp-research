@@ -1,67 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-label="ONCOVEX-X virtual lab head-to-head comparison vs Legacy ONCOVEX-7 and OX-TKI Only across 46 active ODE states">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 352" width="920" height="352" role="img" aria-label="ONCOVEX-X monochrome virtual lab head-to-head comparison vs Legacy ONCOVEX-7 and OX-TKI Only across 46 active ODE states">
   <defs>
-    <linearGradient id="xbg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#0f1c30"/>
+    <linearGradient id="oxBwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030303"/>
+      <stop offset="100%" stop-color="#0c0c0c"/>
     </linearGradient>
-    <linearGradient id="oxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+    <linearGradient id="oxScan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <clipPath id="oxClip"><rect x="0" y="0" width="920" height="352" rx="14"/></clipPath>
   </defs>
-  <rect x="0" y="0" width="920" height="350" rx="16" fill="url(#xbg)" stroke="#24324d" stroke-width="1.5"/>
-  <text x="32" y="34" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">ONCOVEX-X Virtual Lab Scorecard (46/46 Active States · Tumor Kill Frozen)</text>
-  <text x="32" y="53" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">In-silico candidate profile · Paired Central Indian cohort (n=16, fragile ILD + TB rifampin + azole) · NOT a clinical drug</text>
+  <g clip-path="url(#oxClip)">
+    <rect x="0" y="0" width="920" height="352" fill="url(#oxBwBg)"/>
+    <rect x="-180" y="0" width="180" height="352" fill="url(#oxScan)">
+      <animate attributeName="x" values="-180;940" dur="8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="918.5" height="350.5" rx="14" fill="none" stroke="#3f3f3f" stroke-width="1.2"/>
+  <g stroke="#ffffff" stroke-width="1.3" fill="none" opacity="0.75">
+    <path d="M 14 26 L 14 14 L 26 14"/><path d="M 894 14 L 906 14 L 906 26"/>
+    <path d="M 14 326 L 14 338 L 26 338"/><path d="M 894 338 L 906 338 L 906 326"/>
+  </g>
+
+  <text x="32" y="34" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.02em">FIG. 03 — ONCOVEX-X VIRTUAL LAB · v3.1 (46/46 STATES)</text>
+  <text x="32" y="53" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">TUMOR KILL FROZEN · CENTRAL INDIAN COHORT (n=16, ILD+TB+AZOLE) · SEE v3.2/v3.3 FOR TGF-β AUDIT</text>
 
   <!-- Left panel: Safe Win % -->
   <g transform="translate(32,78)">
-    <rect width="415" height="202" rx="12" fill="#131f35" stroke="#24324d" stroke-width="1"/>
-    <text x="18" y="26" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Whole-Body Safe Win (ORR + Safe Liver &amp; Lung)</text>
+    <rect width="415" height="202" rx="4" fill="#0d0d0d" stroke="#333333" stroke-width="1"/>
+    <text x="18" y="26" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Whole-Body Safe Win (ORR + Safe Liver &amp; Lung)</text>
 
-    <text x="18" y="64" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Placebo</text>
-    <rect x="165" y="52" width="185" height="14" rx="7" fill="#0b1220"/>
-    <text x="358" y="64" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">0.0%</text>
+    <text x="18" y="64" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="11">Placebo</text>
+    <rect x="172" y="52" width="180" height="14" rx="1" fill="#1a1a1a"/>
+    <text x="358" y="64" fill="#737373" font-family="ui-monospace, monospace" font-size="11">0.0%</text>
 
-    <text x="18" y="100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">ONCOVEX-7 (Legacy)</text>
-    <rect x="165" y="88" width="185" height="14" rx="7" fill="#0b1220"/>
-    <rect x="165" y="88" width="46.2" height="14" rx="7" fill="#f59e0b"/>
-    <text x="358" y="100" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11">25.0%</text>
+    <text x="18" y="100" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="11">ONCOVEX-7 (v2)</text>
+    <rect x="172" y="88" width="180" height="14" rx="1" fill="#1a1a1a"/>
+    <rect x="172" y="88" width="45.0" height="14" rx="1" fill="#737373"/>
+    <text x="358" y="100" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="11">25.0%</text>
 
-    <text x="18" y="136" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">OX-TKI Only (30/10/60)</text>
-    <rect x="165" y="124" width="185" height="14" rx="7" fill="#0b1220"/>
-    <rect x="165" y="124" width="69.4" height="14" rx="7" fill="#38bdf8"/>
-    <text x="358" y="136" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">37.5%</text>
+    <text x="18" y="136" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="11">OX-TKI Only</text>
+    <rect x="172" y="124" width="180" height="14" rx="1" fill="#1a1a1a"/>
+    <rect x="172" y="124" width="67.5" height="14" rx="1" fill="#a3a3a3"/>
+    <text x="358" y="136" fill="#e5e5e5" font-family="ui-monospace, monospace" font-size="11">37.5%</text>
 
-    <text x="18" y="172" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">ONCOVEX-X (Full)</text>
-    <rect x="165" y="160" width="185" height="14" rx="7" fill="#0b1220"/>
-    <rect x="165" y="160" width="150.2" height="14" rx="7" fill="url(#oxGrad)"/>
-    <text x="358" y="172" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">81.2%</text>
+    <text x="18" y="172" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="800">ONCOVEX-X*</text>
+    <rect x="172" y="160" width="180" height="14" rx="1" fill="#1a1a1a"/>
+    <rect x="172" y="160" width="146.2" height="14" rx="1" fill="#ffffff">
+      <animate attributeName="opacity" values="0.82;1;0.82" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="358" y="172" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="800">81.2%</text>
   </g>
 
-  <!-- Right panel: FVC Lung Preserved & N=15,000 DDI -->
+  <!-- Right panel: Organ Injury & N=15,000 DDI -->
   <g transform="translate(468,78)">
-    <rect width="420" height="202" rx="12" fill="#131f35" stroke="#24324d" stroke-width="1"/>
-    <text x="18" y="26" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Organ Injury &amp; N=15,000 DDI Stress Test</text>
+    <rect width="420" height="202" rx="4" fill="#0d0d0d" stroke="#333333" stroke-width="1"/>
+    <text x="18" y="26" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Organ Injury &amp; N=15,000 DDI Stress Test</text>
 
-    <text x="18" y="60" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Fragile ILD Safe Win</text>
-    <text x="402" y="60" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">0.0% → 87.5%</text>
+    <text x="18" y="60" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">Fragile ILD Safe Win</text>
+    <text x="402" y="60" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11.2" font-weight="800">0.0% → 87.5%</text>
+    <line x1="18" y1="71" x2="402" y2="71" stroke="#1f1f1f"/>
 
-    <text x="18" y="88" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Gr 3+ Liver Injury (ALT)</text>
-    <text x="402" y="88" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">12.5% → 0.0%</text>
+    <text x="18" y="89" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">Gr 3+ Liver Injury (ALT)</text>
+    <text x="402" y="89" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11.2" font-weight="800">12.5% → 0.0%</text>
+    <line x1="18" y1="100" x2="402" y2="100" stroke="#1f1f1f"/>
 
-    <text x="18" y="116" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Gr 3+ Lung Injury (irILD)</text>
-    <text x="402" y="116" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">43.8% → 0.0%</text>
+    <text x="18" y="118" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">Gr 3+ Lung Injury (irILD)</text>
+    <text x="402" y="118" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11.2" font-weight="800">43.8% → 0.0%</text>
+    <line x1="18" y1="129" x2="402" y2="129" stroke="#1f1f1f"/>
 
-    <text x="18" y="144" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">FVC Lung Decline (All / ILD)</text>
-    <text x="402" y="144" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">-205.7→-71.5 / -374.9→-129.4 mL/yr</text>
+    <text x="18" y="147" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">FVC Decline (All / ILD)</text>
+    <text x="402" y="147" text-anchor="end" fill="#e5e5e5" font-family="ui-monospace, monospace" font-size="10.6">-205.7→-71.5 / -374.9→-129.4</text>
+    <line x1="18" y1="158" x2="402" y2="158" stroke="#1f1f1f"/>
 
-    <text x="18" y="172" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Optimal AUC Window (N=15k, no swap)</text>
-    <text x="402" y="172" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">83.5% → 98.0%</text>
+    <text x="18" y="176" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="10.2">Optimal AUC (N=15k, no swap)</text>
+    <text x="402" y="176" text-anchor="end" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11.2" font-weight="800">83.5% → 98.0%</text>
   </g>
 
-  <!-- Bottom strip -->
   <g transform="translate(32,296)">
-    <rect width="856" height="36" rx="8" fill="#0f172a" stroke="#24324d" stroke-width="1"/>
-    <text x="18" y="22" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">DILI Zone (AUC ≥1.8×): 7.78–9.18% → 0.00%  |  Flow Error: 0.0 L/h  |  Molar Drift: 1.88e-13  |  14-Pt Gate: 13/14 (92.9%)</text>
+    <rect width="856" height="36" rx="2" fill="#0d0d0d" stroke="#3f3f3f" stroke-width="1"/>
+    <text x="18" y="22" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="10.2">*v3.2 audit flagged ONCOVEX-X min TGF-β = 0.378 (&lt;0.40 floor) — fixed in v3.3 ONCOVEX-X2 (0.713) · DRIFT 1.88e-13</text>
   </g>
 </svg>
