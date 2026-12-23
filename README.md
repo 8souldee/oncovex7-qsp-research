@@ -4,7 +4,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![ODE States](https://img.shields.io/badge/active%20ODE%20states-46%2F46-emerald)
 ![Validation](https://img.shields.io/badge/14--pt%20gate-13%2F14%20(92.9%25)-brightgreen)
-![Tests](https://img.shields.io/badge/pytest-30%2F30%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-35%2F35%20passed-brightgreen)
 
 <p align="center">
   <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
@@ -16,17 +16,17 @@ Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologi
 
 ---
 
-## Sealed Verification & Provenance (v2.0 → v3.1)
+## Sealed Verification & Provenance (v2.0 → v3.2)
 
 | Gate | Result |
 | :--- | :--- |
 | **ODE Architecture** | **`46 / 46` active states** (`0` dead placeholders; upgraded from `42/42` in v2.0 & `36/68` in v1.3.2) |
 | **Arterial/Venous Flow Closure** | **`0.000e+00 L/h`** (`Q_CO` allometrically closed across 45–130 kg) |
-| **72-h Molar Conservation Drift** | **`1.884e-13`** (v3.1 `ONCOVEX-X`) / **`1.559e-13`** (v2.0) `< 1e-11` |
-| **14-Point Math & Validation Gate** | **`13 / 14` (`92.9%`) `PASS`** (see Section 10) |
-| **Automated Test Suite** | **`30 / 30` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4) |
+| **72-h Molar Conservation Drift** | **`1.91e-13`** (v3.2 `ONCOVEX-X`) / **`1.884e-13`** (v3.1) / **`1.559e-13`** (v2.0) `< 1e-11` |
+| **14-Point Math & Validation Gate** | **`13 / 14` (`92.9%`) `PASS`** in v3.1 *(see **Section 11 Errata** for real `N=40` ODE check replacing the v3.1 coin-flip!)* |
+| **Automated Test Suite** | **`35 / 35` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4, `v3.2`: 5) |
 | **Cohort Engine** | Real event-driven multi-dose `SciPy BDF` ODE integration (no closed-form cohort shortcut) |
-| **Canonical SHA-256 Digest** | `b76bb4cbb6a214202590a16cdcd081333b3f314dedc5509bfed77a95d7083e33` |
+| **Canonical SHA-256 Digest** | `d6a188134bdc378d927faed3761efc59dca60d0fc1ced1e5aa0b61b002a8384a` (v3.2 audit) |
 
 *(Original v1.3.2 ONCOVEX-7 and v1.0 FIBROVEX scripts/JSONs are preserved untouched in [`v1_baseline/`](v1_baseline/).)*
 
@@ -143,6 +143,28 @@ Upgraded the ODE engine from `42` → **`46 / 46` active states**, adding a **fu
 - **14-Point Math & Validation Gate:** **`13 / 14` (`92.9%`) `PASS`** (the 1 flagged item is powered `N=200` rare pneumonitis drawing `0.5%` — inside the published `95% CI 0.5%–2.6%`, `PMC12364688`, purely sampling variance).
 - **v3.1 SHA-256 Digest:** `ba6c52d3781f3861ceb22c71cfd1f80303be6b51020b6cddd71aa27a4a35bf29`
 
+### 11. v3.2 Honest Self-Audit, Errata & Overdose / CKD Reality Check (`results/oncovex7_v32_audit.json`)
+
+> **Why this section matters:** Independent scientific review caught **6 real mistakes** in `v3.0`/`v3.1` (preserved above untouched as an audit trail). `src/oncovex7_v32_overdose_audit.py` fixes every one of them — and exposes **real risks** that `v3.1` hid:
+
+1. **Circular coin-flip removed (`v3.1` Check #13 erratum):** `scripts/run_v31_virtual_lab.py` previously drew `rng.random(200) < 0.016` instead of running ODEs. Replaced with a **real `N = 40` normal-NSCLC ODE simulation**: Gr 3+ pneumonitis = **`2.5%` (1/40)** vs `1.6%` published (`PMC12364688`, **`PASS_2FOLD`**, `FE = 1.56`). *Honest caveat:* that same `N=40` run also exposed over-prediction in unshielded Legacy `ALT` (`25.0%` vs `5.0%` CheckMate 9ER) and `v3.2` `HTN` (`30.0%` vs `13.0%`).
+2. **Impossible `160 mmHg` hypertension cap fixed (`v2.0`–`v3.1` erratum):** Blood pressure previously maxed out at `122 + 34 = 156.0 mmHg`, making `gr3_HTN >= 160` mathematically impossible (and capping `v2.2`'s `QTcF` proxy at `16.2 ms`, below its `20 ms` warning). Fixed in `v3.2` (now triggers `6.2%` Gr 3+ HTN on `ONCOVEX-X`, `18.8%` on Legacy).
+3. **Uncapped Overdose Lung/Liver/BP Failure (`1× → 50×` `ONCOVEX-X`, healthy 70 kg adult):** Previously, `v3.1` capped lung injury at `PNEU = 1.145` (`Gr 3+: False`!) and liver `ALT` at `316 U/L` even at **`50×` overdose (`4,000 mg/day`)**. Adding **unshieldable oxidative alveolar cytotoxicity (`DIILD`/`ARDS`)** and acute hepatocyte necrosis makes overdose genuinely catastrophic:
+
+| Dose (`ONCOVEX-X`) | Peak ALT (U/L) | Peak SBP (mmHg) | Lung `PNEU` | Alveolar `E_ALV` | FVC (mL/yr) | `ANC` | `min_TGFB` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1×` (`80 mg`) | 109.4 | 153.4 | 0.978 | 0.796 | -14.7 | 2.27 | **0.386** |
+| `2×` (`160 mg`) | 184.8 | **163.4** (`HTN`) | 1.313 | 0.749 | -15.3 | 1.56 | **0.383** |
+| `5×` (`400 mg`) | **696.5** | **182.3** | **2.802** (`Gr3`) | 0.589 | **-113.0** | **0.81** | **0.381** |
+| `10×` (`800 mg`) | **1,983.6** | **208.3** | **5.471** | 0.420 | **-281.6** | **0.45** | **0.395** |
+| `20×` (`1,600 mg`) | **2,880.0** | **230.0** | **9.622** | 0.257 | **-454.1** | **0.24** | 0.411 |
+| `50×` (`4,000 mg`) | **2,880.0** | **230.0** | **10.000** | **0.113** | **-614.5** | **0.10** | 0.432 |
+
+4. **`TGF-β` trough bug fixed — revealing a real safety blocker (`min_TGFB = 0.378`):** `v3.1` reported `peak_TGFB = 1.000` (its `t=0` starting value!). Tracking `min_TGFB` shows `ONCOVEX-X`'s systemic `tgfb_blockade = 0.55` drives `TGF-β` below `0.40` in **`100%` of patients** — matching real-world clinical trial toxicity of pan-`TGF-β` blockers (cardiac valve lesions, bleeding, autoimmunity; `PMC12061708`, `PMC4575352`). Under **`STRICT_AUDITED_WIN`** (requiring `min_TGFB ≥ 0.40`), `ONCOVEX-X` scores **`0.0%`**, whereas `SAFE_WIN` (without the `TGF-β` flag) is **`75.0%`** vs Legacy **`18.8%`** (`FVC -74.9` vs `-260.7 mL/yr`).
+5. **Kidney Failure (`CKD`) Trade-off:** Because `ONCOVEX-X` moves `60%` of clearance to kidney+UGT, dropping kidney function to **CKD Stage 4 (`25%`)** raises `ONCOVEX-X` ALT by **`+30.1%`** (`109.4 → 142.3 U/L`) vs only **`+2.6%`** for liver-cleared Legacy (`154.8 → 158.9 U/L`).
+6. **Additional audit notes:** Removed dead `ild_flag * 0.0` code; explicitly flagged `IL-6R` infection-masking and `PDE4B` GI burden (`FIBRONEER-IPF`: diarrhea); clarified that `v3.0`'s `12/13` gate mixes `3` input anchors (`mAb CL`, `Vss`, `ADA%`), `4` calibrated fits (`diarrhea`, `PPE`, `thyroid`, `QTcF`), and true forward predictions.
+- **v3.2 SHA-256 Digest:** `d6a188134bdc378d927faed3761efc59dca60d0fc1ced1e5aa0b61b002a8384a`
+
 ---
 
 ## Published Clinical & Regulatory Anchors
@@ -165,15 +187,16 @@ Upgraded the ODE engine from `42` → **`46 / 46` active states**, adding a **fu
 ```bash
 python3 -m pip install -r requirements.txt
 
-# 1. Run all 30 ASME V&V 40 verification & validation tests (v2.0 → v3.1)
+# 1. Run all 35 ASME V&V 40 verification & validation tests (v2.0 → v3.2)
 python3 -m pytest tests/ -v
 
-# 2. Reproduce sealed v2.0, v2.1, v2.2, v3.0, and v3.1 (ONCOVEX-X virtual lab) runs
+# 2. Reproduce sealed v2.0, v2.1, v2.2, v3.0, v3.1, and v3.2 (overdose/CKD audit) runs
 python3 scripts/run_discovery_sweeps.py --n-per-arm 10 --n-sens 20 --days 168
 python3 scripts/run_v21_lung_shield.py
 python3 scripts/run_v22_survivability_india.py
 python3 src/oncovex7_v3_validation.py
 python3 scripts/run_v31_virtual_lab.py
+python3 scripts/run_v32_audit.py
 ```
 
 ## AI-Assisted Research & Attribution
