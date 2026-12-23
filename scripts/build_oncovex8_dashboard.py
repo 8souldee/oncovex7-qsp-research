@@ -249,6 +249,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="validation" type="button">10. Validation</button>
     <button class="tab" data-tab="assistant" type="button">11. AI Assistant</button>
     <button class="tab" data-tab="audit81" type="button">12. v8.1 Audit &amp; Spatial</button>
+    <button class="tab" data-tab="v82" type="button">13. v8.2 Conserved &amp; SBML</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -275,9 +276,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-assistant" class="panel"></section>
   <!-- 12. V8.1 SCIENTIFIC AUDIT & MULTISCALE SPATIAL -->
   <section id="tab-audit81" class="panel"></section>
+  <!-- 13. V8.2 CONSERVED PBPK, SBML, LOSO-CV & SOBOL -->
+  <section id="tab-v82" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.1 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.2 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -291,6 +294,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <script id="oncovex8-data" type="application/json">__SNAPSHOT_JSON__</script>
 <script id="oncovex8-audit-data" type="application/json">__AUDIT81_JSON__</script>
+<script id="oncovex8-v82-data" type="application/json">__V82_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -1141,6 +1145,81 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
         </ul>
       </div>
     </div>`;
+
+  // ---------------- 13. V8.2 CONSERVED DRUG B, R_BP, SBML, LOSO-CV & SOBOL ----------------
+  const V82 = JSON.parse(document.getElementById("oncovex8-v82-data").textContent);
+  const cb = V82.conserved_biologic_closure;
+  const rbp = V82.rbp_pk_sensitivity;
+  const rdi = V82.dose_reduction_rdi_trial;
+  const cv = V82.loso_cv_ddi;
+  const sob = V82.sobol_saltelli_variance_indices;
+  const sobRows = sob.indices.map(r => `
+    <tr>
+      <td class="mono">${esc(r.parameter)}</td>
+      <td class="num">[${r.range[0]}, ${r.range[1]}]</td>
+      <td class="num">${r.S1_first_order.toFixed(4)}</td>
+      <td class="num">${r.ST_total_order.toFixed(4)}</td>
+      <td class="num">${r.interaction_ST_minus_S1.toFixed(4)}</td>
+      <td><div class="bar-track"><div class="bar-fill" style="width:${(r.ST_total_order*100).toFixed(1)}%"></div></div></td>
+    </tr>`).join("");
+  const cvRows = cv.per_study.map(s => `
+    <tr>
+      <td class="mono">${esc(s.held_out_study)}</td>
+      <td class="num">${s.obs_aucr}</td>
+      <td class="num">${s.pred_null}</td>
+      <td class="num">${s.pred_1param_fm3A4} (fm=${s.fit_fm3A4})</td>
+      <td class="num">${s.pred_2param_fm_egut}</td>
+    </tr>`).join("");
+  const rbpRows = rbp.rows.map(r => `
+    <tr><td class="num">${r.R_bp}</td><td class="num">${r.fu_blood}</td><td class="num">${r.E_hepatic}</td><td class="num">${r.F_hepatic}</td><td class="num">${r.CL_plasma_L_h}</td><td class="num">${r.AUC_plasma_ng_mL_h}</td><td class="num">${r.Cu_avg_nM}</td></tr>`).join("");
+  const wilRows = Object.entries(V82.wilson_95ci_rates).map(([k, w]) => `
+    <tr><td class="mono">${esc(k)}</td><td class="num">${w.k} / ${w.n}</td><td class="num">${w.rate_pct}%</td><td class="num">[${w.ci95_low_pct}%, ${w.ci95_high_pct}%]</td></tr>`).join("");
+  document.getElementById("tab-v82").innerHTML = `
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">Conserved Drug B Mass Drift</div><div class="kpi-val ok-t">${cb.rel_mass_drift.toExponential(2)}</div><div class="kpi-sub">vs v3.3 -1.76e-4 (${(cb.improvement_factor/1e9).toFixed(0)}B&times; tighter!)</div></div>
+      <div class="kpi"><div class="kpi-label">LOSO-CV DDI Error (k=2)</div><div class="kpi-val ok-t">${cv.complex_k2_fm_egut_err}</div><div class="kpi-sub">k0=${cv.null_model_k0_err} · k1=${cv.parsimonious_k1_fm3A4_err}</div></div>
+      <div class="kpi"><div class="kpi-label">CheckMate-9ER RDI Sim</div><div class="kpi-val">${rdi.mean_relative_dose_intensity_pct}%</div><div class="kpi-sub">Median 1st reduction: ${rdi.simulated_median_first_reduction_day} d</div></div>
+      <div class="kpi"><div class="kpi-label">SBML L3V2 Export</div><div class="kpi-val ok-t">VALID XML</div><div class="kpi-sub">${V82.sbml_export.n_species} species · ${V82.sbml_export.n_reactions} rxns · PEtab TSVs</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>Saltelli / Jansen Variance-Based Sobol Indices (${sob.total_evaluations.toLocaleString()} evals)</h2>
+        <div class="table-wrap"><table><tr><th>Parameter</th><th class="num">Range</th><th class="num">S1</th><th class="num">ST</th><th class="num">ST&minus;S1</th><th>Share</th></tr>${sobRows}</table></div>
+        <p class="muted" style="font-size:11px;margin:6px 0 0;">${esc(sob.note)} Output mean AUCR=${sob.output_mean}&times; (95% CI: ${sob.output_95ci[0]}&ndash;${sob.output_95ci[1]}&times;).</p>
+      </div>
+      <div class="card">
+        <h2>Real-Molecule LOSO-CV (FDA NDA 203756 Cabozantinib DDI)</h2>
+        <div class="table-wrap"><table><tr><th>Held-Out Study</th><th class="num">Obs</th><th class="num">Null (k=0)</th><th class="num">1-Param (k=1)</th><th class="num">2-Param (k=2)</th></tr>${cvRows}</table></div>
+        <p class="muted" style="font-size:11px;margin:6px 0 0;">Adding gut CYP3A4 first-pass (k=2) cut held-out log-AUCR error from ${cv.parsimonious_k1_fm3A4_err} &rarr; ${cv.complex_k2_fm_egut_err}.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>Explicit Blood-to-Plasma Ratio (R<sub>bp</sub>) Sensitivity (Cabozantinib fu=0.01)</h2>
+        <div class="table-wrap"><table><tr><th class="num">R_bp</th><th class="num">fu_b</th><th class="num">E_H</th><th class="num">F_H</th><th class="num">CL_p</th><th class="num">AUC</th><th class="num">Cu_avg</th></tr>${rbpRows}</table></div>
+      </div>
+      <div class="card">
+        <h2>Exact Wilson 95% Binomial CIs (No Naked Percentages)</h2>
+        <div class="table-wrap"><table><tr><th>Metric</th><th class="num">k / n</th><th class="num">Rate</th><th class="num">Wilson 95% CI</th></tr>${wilRows}</table></div>
+        <h3>Interactive Wilson 95% CI Calculator</h3>
+        <div class="ctrl-row" style="margin-bottom:0;">
+          <label class="field">Events (k)<input type="number" id="wil-k" value="1" min="0" style="width:70px;"/></label>
+          <label class="field">Total (n)<input type="number" id="wil-n" value="40" min="1" style="width:70px;"/></label>
+          <div id="wil-out" class="kpi" style="min-width:220px;padding:6px 10px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout ok"><strong>Open Researcher Interoperability:</strong> Exported standard <code>exports/oncovex8_conserved.xml</code> (SBML Level 3 Version 2) and <code>exports/petab/{parameters,observables,conditions}.tsv</code> for COPASI, Tellurium, MATLAB SimBiology &amp; PySB. Install cleanly via <code>pip install -e .</code> (<code>pyproject.toml</code>).</div>`;
+  function updateWilson() {
+    const n = Math.max(1, parseInt(document.getElementById("wil-n").value, 10) || 1);
+    const k = Math.max(0, Math.min(n, parseInt(document.getElementById("wil-k").value, 10) || 0));
+    const z = 1.959963984540054, p = k / n, denom = 1 + z*z/n;
+    const ctr = (p + z*z/(2*n)) / denom;
+    const half = (z/denom) * Math.sqrt((p*(1-p) + z*z/(4*n)) / n);
+    document.getElementById("wil-out").innerHTML = `<div class="kpi-label">Wilson 95% CI (${k}/${n})</div><div class="mono" style="font-weight:700;">${(p*100).toFixed(1)}% [${Math.max(0,(ctr-half)*100).toFixed(1)}%, ${Math.min(100,(ctr+half)*100).toFixed(1)}%]</div>`;
+  }
+  ["wil-k","wil-n"].forEach(id => document.getElementById(id).addEventListener("input", updateWilson));
+  updateWilson();
 })();
 </script>
 </body>
@@ -1152,13 +1231,20 @@ def main() -> None:
     if not SNAP_PATH.exists():
         raise FileNotFoundError(f"Snapshot missing: {SNAP_PATH}. Run: python3 run_oncovex8.py --snapshot")
     audit_path = ROOT / "results" / "oncovex8_v81_audit.json"
+    v82_path = ROOT / "results" / "oncovex8_v82_upgrades.json"
     if not audit_path.exists():
-        raise FileNotFoundError(f"Audit JSON missing: {audit_path}. Run: python3 scripts/run_scientific_audit_v81.py")
+        raise FileNotFoundError(f"Audit JSON missing: {audit_path}")
+    if not v82_path.exists():
+        raise FileNotFoundError(f"v8.2 JSON missing: {v82_path}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
     audit_raw = json.dumps(json.loads(audit_path.read_text(encoding="utf-8")), separators=(",", ":"))
-    snap_safe = snap_raw.replace("</script>", "<\\/script>")
-    audit_safe = audit_raw.replace("</script>", "<\\/script>")
-    html = HTML_TEMPLATE.replace("__SNAPSHOT_JSON__", snap_safe).replace("__AUDIT81_JSON__", audit_safe)
+    v82_raw = json.dumps(json.loads(v82_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    html = (
+        HTML_TEMPLATE
+        .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
+        .replace("__AUDIT81_JSON__", audit_raw.replace("</script>", "<\\/script>"))
+        .replace("__V82_JSON__", v82_raw.replace("</script>", "<\\/script>"))
+    )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")
     print(f"Built {OUT_INDEX} and {OUT_DASH} ({len(html):,} bytes, byte-identical).")

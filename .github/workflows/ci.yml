@@ -25,6 +25,9 @@ jobs:
       - name: Run repository integrity checker (hashes, SVGs, links, dashboard sync)
         run: python scripts/verify_all_hashes.py
 
+      - name: Run epistemic claim linter (no unhedged hype claims)
+        run: python scripts/claim_lint.py
+
       - name: Check ONCOVEX-8 platform & Evidence Registry status
         run: python run_oncovex8.py --status
 

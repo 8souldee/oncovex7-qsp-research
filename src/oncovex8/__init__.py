@@ -8,6 +8,6 @@ NOT a clinical decision tool or treatment recommendation system.
 All hypothetical drug compounds are IN_SILICO_HYPOTHESIS profiles only.
 """
 
-__version__ = "8.0.0"
+__version__ = "8.2.0"
 __platform__ = "ONCOVEX-8"
 __status__ = "IN_SILICO_RESEARCH_AND_HYPOTHESIS_GENERATION"

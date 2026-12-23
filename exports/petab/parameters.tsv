@@ -1,0 +1,9 @@
+parameterId	parameterScale	lowerBound	upperBound	nominalValue	estimate	notes
+CL_lin_L_h	log10	0.003	0.03	0.01	1	TGA AusPAR nivolumab (0.010 L/h)
+V_c_L	lin	1.5	6.0	3.2	1	Human central plasma volume proxy
+V_p_L	lin	2.0	9.0	4.72	1	Human peripheral compartment (Vss=7.92 L)
+Q_dist_L_h	log10	0.005	0.1	0.022	1	Intercompartmental clearance
+Kd_PD1_nM	log10	0.05	5.0	0.5	1	ASSUMED class-representative affinity
+Kd_CTLA4_nM	log10	0.15	10.0	1.2	1	ASSUMED class-representative affinity
+k_int_PD1_h	log10	0.005	0.2	0.035	1	ASSUMED internalization rate
+k_int_CTLA4_h	log10	0.005	0.2	0.055	1	ASSUMED internalization rate

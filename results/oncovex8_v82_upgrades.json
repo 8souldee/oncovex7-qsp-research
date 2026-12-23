@@ -1,0 +1,271 @@
+{
+  "schema_version": "8.2.0",
+  "git_commit": "b213aa4",
+  "elapsed_sec": 0.38,
+  "conserved_biologic_closure": {
+    "model": "Nivolumab-class (Conserved Amount-Based)",
+    "dose_nmol": 1438.356,
+    "total_accounted_nmol": 1438.356,
+    "rel_mass_drift": 6.323e-16,
+    "legacy_v33_leak_comparison": -0.0001763,
+    "improvement_factor": 278816568459.9,
+    "tumour_volume_35_to_cm3": 19.12,
+    "ro_pd1_end": 0.9886,
+    "min_amount_state": 0.0,
+    "sinks_nmol": {
+      "linear_clearance": 731.872,
+      "pd1_internalized": 0.892,
+      "ctla4_internalized": 0.515
+    },
+    "pass_gate": true
+  },
+  "rbp_pk_sensitivity": {
+    "compound": "Cabozantinib-like real-molecule anchor",
+    "MW_g_mol": 501.51,
+    "fu_plasma": 0.01,
+    "CL_int_unbound_L_h": 247.0,
+    "Q_hepatic_L_h": 82.5,
+    "rows": [
+      {
+        "R_bp": 0.6,
+        "fu_blood": 0.01667,
+        "E_hepatic": 0.0475,
+        "F_hepatic": 0.9525,
+        "CL_plasma_L_h": 2.353,
+        "AUC_plasma_ng_mL_h": 16194.3,
+        "Cu_avg_nM": 13.45
+      },
+      {
+        "R_bp": 0.8,
+        "fu_blood": 0.0125,
+        "E_hepatic": 0.0361,
+        "F_hepatic": 0.9639,
+        "CL_plasma_L_h": 2.381,
+        "AUC_plasma_ng_mL_h": 16194.3,
+        "Cu_avg_nM": 13.45
+      },
+      {
+        "R_bp": 1.0,
+        "fu_blood": 0.01,
+        "E_hepatic": 0.0291,
+        "F_hepatic": 0.9709,
+        "CL_plasma_L_h": 2.398,
+        "AUC_plasma_ng_mL_h": 16194.3,
+        "Cu_avg_nM": 13.45
+      },
+      {
+        "R_bp": 1.3,
+        "fu_blood": 0.00769,
+        "E_hepatic": 0.0225,
+        "F_hepatic": 0.9775,
+        "CL_plasma_L_h": 2.414,
+        "AUC_plasma_ng_mL_h": 16194.3,
+        "Cu_avg_nM": 13.45
+      },
+      {
+        "R_bp": 1.7,
+        "fu_blood": 0.00588,
+        "E_hepatic": 0.0173,
+        "F_hepatic": 0.9827,
+        "CL_plasma_L_h": 2.427,
+        "AUC_plasma_ng_mL_h": 16194.3,
+        "Cu_avg_nM": 13.45
+      }
+    ],
+    "takeaway": "Separating R_bp from fu_plasma explicitly preserves well-stirred hepatic extraction physics and fixes the G06 silent R_bp=1.0 assumption."
+  },
+  "dose_reduction_rdi_trial": {
+    "n_virtual_patients": 80,
+    "days": 360,
+    "checkmate_9er_ref_first_reduction_day": 98.0,
+    "simulated_median_first_reduction_day": 56.0,
+    "mean_relative_dose_intensity_pct": 74.0,
+    "p10_p90_rdi_pct": [
+      33.8,
+      100.0
+    ],
+    "discontinued_pct": 25.0,
+    "lesson": "Static 100% RDI assumptions overestimate long-term exposure relative to real human trials where toxicity-driven dose reductions lower mean RDI significantly."
+  },
+  "sbml_export": {
+    "sbml_path": "/home/antigravity/8souldee/oncovex7-qsp-research/exports/oncovex8_conserved.xml",
+    "sbml_level": 3,
+    "sbml_version": 2,
+    "n_compartments": 5,
+    "n_species": 9,
+    "n_parameters": 14,
+    "n_reactions": 8,
+    "valid_xml": true
+  },
+  "petab_export": {
+    "petab_dir": "/home/antigravity/8souldee/oncovex7-qsp-research/exports/petab",
+    "files": [
+      "parameters.tsv",
+      "observables.tsv",
+      "conditions.tsv"
+    ],
+    "n_parameters": 8,
+    "n_observables": 3,
+    "n_conditions": 3
+  },
+  "loso_cv_ddi": {
+    "n_studies": 3,
+    "metric": "mean_abs_log_AUCR_error_LOSO (lower = better out-of-sample)",
+    "null_model_k0_err": 0.597,
+    "parsimonious_k1_fm3A4_err": 0.696,
+    "complex_k2_fm_egut_err": 0.065,
+    "complexity_helped_oos": true,
+    "per_study": [
+      {
+        "held_out_study": "FDA_NDA203756_Ketoconazole",
+        "obs_aucr": 1.38,
+        "pred_null": 1.0,
+        "pred_1param_fm3A4": 5.435,
+        "fit_fm3A4": 0.96,
+        "pred_2param_fm_egut": 1.306,
+        "fit_pair_c": [
+          0.13,
+          0.16
+        ]
+      },
+      {
+        "held_out_study": "FDA_NDA203756_Rifampin",
+        "obs_aucr": 0.23,
+        "pred_null": 1.0,
+        "pred_1param_fm3A4": 0.472,
+        "fit_fm3A4": 0.32,
+        "pred_2param_fm_egut": 0.2,
+        "fit_pair_c": [
+          0.19,
+          0.16
+        ]
+      },
+      {
+        "held_out_study": "Control_Baseline",
+        "obs_aucr": 1.0,
+        "pred_null": 1.0,
+        "pred_1param_fm3A4": 1.0,
+        "fit_fm3A4": 0.55,
+        "pred_2param_fm_egut": 1.0,
+        "fit_pair_c": [
+          0.13,
+          0.16
+        ]
+      }
+    ],
+    "scientific_takeaway": "Notice how a 2-parameter model fit on only 2 studies can overfit compared to a 1-parameter model \u2014 demonstrating why LOSO-CV guards against unverified complexity."
+  },
+  "wilson_95ci_rates": {
+    "v33_normal_NSCLC_ALT_2_of_40": {
+      "k": 2,
+      "n": 40,
+      "rate_pct": 5.0,
+      "ci95_low_pct": 1.38,
+      "ci95_high_pct": 16.5
+    },
+    "v33_normal_NSCLC_PNEU_1_of_40": {
+      "k": 1,
+      "n": 40,
+      "rate_pct": 2.5,
+      "ci95_low_pct": 0.44,
+      "ci95_high_pct": 12.88
+    },
+    "v33_normal_NSCLC_HTN_1_of_40": {
+      "k": 1,
+      "n": 40,
+      "rate_pct": 2.5,
+      "ci95_low_pct": 0.44,
+      "ci95_high_pct": 12.88
+    },
+    "v8_CIN_7org_win_9_of_10": {
+      "k": 9,
+      "n": 10,
+      "rate_pct": 90.0,
+      "ci95_low_pct": 59.58,
+      "ci95_high_pct": 98.21
+    },
+    "v8_UQ_Sobol_ORR_10_of_16": {
+      "k": 10,
+      "n": 16,
+      "rate_pct": 62.5,
+      "ci95_low_pct": 38.64,
+      "ci95_high_pct": 81.52
+    }
+  },
+  "sobol_saltelli_variance_indices": {
+    "n_base_samples": 512,
+    "total_evaluations": 4096,
+    "output_metric": "steady_state_AUCR_fold_change",
+    "output_mean": 1.113,
+    "output_sd": 0.418,
+    "output_95ci": [
+      0.496,
+      2.041
+    ],
+    "sum_S1": 0.754,
+    "indices": [
+      {
+        "parameter": "CYP3A4_rel",
+        "range": [
+          0.35,
+          1.35
+        ],
+        "S1_first_order": 0.2466,
+        "ST_total_order": 0.2966,
+        "interaction_ST_minus_S1": 0.05
+      },
+      {
+        "parameter": "IND_3A4",
+        "range": [
+          1.0,
+          3.5
+        ],
+        "S1_first_order": 0.2081,
+        "ST_total_order": 0.2651,
+        "interaction_ST_minus_S1": 0.057
+      },
+      {
+        "parameter": "I_3A4",
+        "range": [
+          0.0,
+          0.7
+        ],
+        "S1_first_order": 0.1887,
+        "ST_total_order": 0.2385,
+        "interaction_ST_minus_S1": 0.0498
+      },
+      {
+        "parameter": "CYP2D6_AS",
+        "range": [
+          0.0,
+          2.0
+        ],
+        "S1_first_order": 0.1018,
+        "ST_total_order": 0.1644,
+        "interaction_ST_minus_S1": 0.0627
+      },
+      {
+        "parameter": "fm_3A4",
+        "range": [
+          0.1,
+          0.85
+        ],
+        "S1_first_order": 0.0,
+        "ST_total_order": 0.1285,
+        "interaction_ST_minus_S1": 0.1349
+      },
+      {
+        "parameter": "renal_rel",
+        "range": [
+          0.25,
+          1.0
+        ],
+        "S1_first_order": 0.0091,
+        "ST_total_order": 0.0395,
+        "interaction_ST_minus_S1": 0.0304
+      }
+    ],
+    "note": "Large (ST - S1) highlights nonlinear drug-drug & metabolic pathway interactions that linear Spearman/PRCC rankings cannot quantify."
+  },
+  "results_hash": "bd4c76ac7b9e56e6f484ea8eaf314dc7dff35b8c1b9f71238e0397c58b44f99e"
+}

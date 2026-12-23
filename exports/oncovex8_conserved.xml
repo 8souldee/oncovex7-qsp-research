@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model id="oncovex8_conserved_biologic" name="ONCOVEX-8 v8.2 Conserved Two-Pore + TMDD Biologic PBPK" timeUnits="hour" substanceUnits="nanomole" volumeUnits="litre">
+    <notes>
+      <p xmlns="http://www.w3.org/1999/xhtml">Mass-conserving molar-amount formulation (nmol) with explicit sinks and two-pore lymphatic return. Research &amp; hypothesis-generation model only — not clinically validated.</p>
+    </notes>
+    <listOfCompartments>
+      <compartment id="central" spatialDimensions="3" size="3.2" units="litre" constant="true" />
+      <compartment id="peripheral" spatialDimensions="3" size="4.72" units="litre" constant="true" />
+      <compartment id="tumour_if" spatialDimensions="3" size="0.03" units="litre" constant="true" />
+      <compartment id="lung_if" spatialDimensions="3" size="0.12" units="litre" constant="true" />
+      <compartment id="clearance_sinks" spatialDimensions="3" size="1" units="litre" constant="true" />
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="A_cen" compartment="central" initialAmount="1438.356164" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="A_per" compartment="peripheral" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="A_tum_if" compartment="tumour_if" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="A_lung_if" compartment="lung_if" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="A_cplx_PD1" compartment="tumour_if" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="A_cplx_CTLA4" compartment="tumour_if" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="SINK_lin" compartment="clearance_sinks" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="SINK_int_PD1" compartment="clearance_sinks" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="SINK_int_CTLA4" compartment="clearance_sinks" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="CL_lin_L_h" value="0.01" units="dimensionless" constant="true" />
+      <parameter id="Q_dist_L_h" value="0.022" units="dimensionless" constant="true" />
+      <parameter id="L_tum_L_h" value="0.0032" units="dimensionless" constant="true" />
+      <parameter id="L_lun_L_h" value="0.0045" units="dimensionless" constant="true" />
+      <parameter id="sigma_tum" value="0.45" units="dimensionless" constant="true" />
+      <parameter id="sigma_lun" value="0.55" units="dimensionless" constant="true" />
+      <parameter id="sigma_lymph" value="0.2" units="dimensionless" constant="true" />
+      <parameter id="k_on_nM_h" value="0.36" units="dimensionless" constant="true" />
+      <parameter id="Kd_PD1_nM" value="0.5" units="dimensionless" constant="true" />
+      <parameter id="Kd_CTLA4_nM" value="1.2" units="dimensionless" constant="true" />
+      <parameter id="k_int_PD1_h" value="0.035" units="dimensionless" constant="true" />
+      <parameter id="k_int_CTLA4_h" value="0.055" units="dimensionless" constant="true" />
+      <parameter id="R_PD1_nM_base" value="1.5" units="dimensionless" constant="true" />
+      <parameter id="R_CTLA4_nM_base" value="0.9" units="dimensionless" constant="true" />
+    </listOfParameters>
+    <listOfReactions>
+      <reaction id="lin_clearance" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_cen" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="SINK_lin" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">CL_lin_L_h * (A_cen / central)</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_lin_clearance</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="periph_dist" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_cen" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="A_per" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">Q_dist_L_h * (A_cen/central - A_per/peripheral)</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_periph_dist</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="tum_two_pore" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_cen" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="A_tum_if" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">L_tum_L_h * ((1-sigma_tum)*(A_cen/central) - (1-sigma_lymph)*(A_tum_if/tumour_if))</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_tum_two_pore</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="lun_two_pore" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_cen" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="A_lung_if" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">L_lun_L_h * ((1-sigma_lun)*(A_cen/central) - (1-sigma_lymph)*(A_lung_if/lung_if))</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_lun_two_pore</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="pd1_bind" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_tum_if" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="A_cplx_PD1" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">k_on_nM_h * (A_tum_if/tumour_if) * R_free_PD1 - Kd_PD1_nM*k_on_nM_h*A_cplx_PD1</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_pd1_bind</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="pd1_internalize" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_cplx_PD1" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="SINK_int_PD1" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">k_int_PD1_h * A_cplx_PD1</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_pd1_internalize</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ctla4_bind" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_tum_if" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="A_cplx_CTLA4" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">k_on_nM_h * (A_tum_if/tumour_if) * R_free_CTLA4 - Kd_CTLA4_nM*k_on_nM_h*A_cplx_CTLA4</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_ctla4_bind</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ctla4_internalize" reversible="false">
+        <listOfReactants>
+          <speciesReference species="A_cplx_CTLA4" stoichiometry="1" constant="true" />
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="SINK_int_CTLA4" stoichiometry="1" constant="true" />
+        </listOfProducts>
+        <kineticLaw>
+          <notes>
+            <p xmlns="http://www.w3.org/1999/xhtml">k_int_CTLA4_h * A_cplx_CTLA4</p>
+          </notes>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <ci>rate_ctla4_internalize</ci>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

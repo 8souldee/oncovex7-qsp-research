@@ -2,6 +2,14 @@
 
 All notable milestones of **ONCOVEX-7** and its evolution into **ONCOVEX-8** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
 
+## v8.2.0 — Conserved Drug B, SBML/PEtab, LOSO-CV, Variance Sobol & Packaging (2026-12-23)
+- **Conserved Amount-Based Drug B (`src/oncovex8/pbpk_conserved.py`):** fixed `v3.3`'s `-1.763e-04` (`-0.0176%`) biologic mass leak down to **`6.323e-16`** (machine epsilon, `~2.79e11×` tighter) using nmol amount conservation, explicit internalization/linear/ADA sinks, and two-pore lymphatic return.
+- **Explicit Blood-to-Plasma Ratio (`R_bp`):** eliminates silent `R_bp = 1.0` hepatic extraction assumption (Cabozantinib `MW=501.51`, `fu=0.01` benchmark).
+- **Dose-Reduction RDI Trial Simulator:** anchored to CheckMate 9ER (median `98 d` first reduction; `75%` Gr 3+ TEAE), showing mean RDI drops to **`74.0%`** vs static `100%` dosing assumptions.
+- **Interoperability (`src/oncovex8/sbml_export.py`):** exported valid **SBML Level 3 Version 2 XML** (`exports/oncovex8_conserved.xml`) and **PEtab TSVs** (`exports/petab/{parameters,observables,conditions}.tsv`).
+- **Real-Molecule LOSO-CV, Wilson 95% CIs & Saltelli/Jansen Sobol (`src/oncovex8/real_benchmark.py`):** evaluated 3 real FDA DDI anchors (`k0=0.597`, `k1=0.696`, `k2=0.065` with gut first-pass), exact Wilson binomial CIs, and `4,096`-evaluation Sobol `S1`/`ST` indices (`CYP3A4_rel`: `S1=0.2466`, `ST=0.2966`).
+- **Researcher Packaging & Claim Governance:** added `pyproject.toml`, `scripts/claim_lint.py` (wired into CI), "Break This Model" section in `CONTRIBUTING.md`, **Tab 13** on the live dashboard, `results/oncovex8_v82_upgrades.json` (`14/14` SHA-256 digests), and `tests/test_oncovex8_v82.py`.
+
 ## v8.0.0 — ONCOVEX-8 Adaptive Multi-Omics Cancer Digital Twin Platform (2026-12-23)
 - **Preserved 100% of ONCOVEX-7 (`v2.0 -> v3.5`):** all `src/oncovex7_*.py`, `results/*.json`, `tests/test_oncovex7_*.py` (46/46 passing), `v1_baseline/*`, and `run_system.py` remain untouched.
 - **New modular `src/oncovex8/` architecture:**

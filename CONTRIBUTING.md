@@ -26,6 +26,13 @@ python3 -m pytest tests/ -v          # Runs all ONCOVEX-7 (46) + ONCOVEX-8 (20) 
 4. **Larger virtual cohorts (`N=5,000` full BDF ODEs):** Scale `run_v33_system.py` on cloud/HPC compute (rather than closed-form shortcuts) so rare `1.6%` pneumonitis is tightly powered.
 5. **Transporter & organ expansion:** Add hepatic `OATP1B1/1B3` and renal `OCT2/MATE` transporter kinetics plus GI/cardiac/thyroid mechanistic ODE states.
 
+## "Break This Model" Peer-Review Challenge
+We actively welcome skeptics, pharmacologists, mathematicians, and students to **break ONCOVEX-8**. High-value PRs include:
+1. A failing `pytest` test exposing a conservation leak, unit mismatch, positivity failure, or impossible biological behavior.
+2. A **blind out-of-sample** clinical or public-dataset (`TCGA`/`CPTAC`/`cBioPortal`/`DepMap`) residual comparison showing where our model fails.
+3. Importing `exports/oncovex8_conserved.xml` (SBML L3V2) into COPASI / Tellurium / SimBiology and reporting any discrepancy.
+4. Any claim in docs or dashboard HTML that overstates simulation evidence (verified automatically via `python3 scripts/claim_lint.py`).
+
 ## If You Make This Repo Private
 - On a **free GitHub plan**, making a repository private disables public GitHub Pages hosting — **but** everything still works locally/offline by opening `docs/index.html` in any browser, and all `docs/*.svg` animations render natively inside GitHub's repo viewer.
 - Remember to keep the `LICENSE` (MIT) and `CITATION.cff` attribution intact if sharing copies.

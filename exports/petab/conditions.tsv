@@ -1,0 +1,4 @@
+conditionId	dose_mg_kg	BW_kg	ADA_cl_mult
+cond_nivo_3mg_kg_Q3W	3.0	70.0	0.0
+cond_nivo_240mg_Q2W	3.43	70.0	0.0
+cond_ada_positive	3.0	70.0	0.8

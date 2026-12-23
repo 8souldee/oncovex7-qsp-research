@@ -1,0 +1,4 @@
+observableId	observableFormula	observableTransformation	noiseFormula	noiseDistribution
+obs_C_cen_nM	A_cen / central	lin	noise_pk	normal
+obs_RO_PD1	A_cplx_PD1 / (R_PD1_nM_base * tumour_if)	lin	0.05	normal
+obs_RO_CTLA4	A_cplx_CTLA4 / (R_CTLA4_nM_base * tumour_if)	lin	0.05	normal
