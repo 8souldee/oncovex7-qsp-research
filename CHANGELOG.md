@@ -1,0 +1,50 @@
+# Changelog
+
+All notable milestones of **ONCOVEX-7** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
+
+## v3.5 — Integrity Verification & Future-Handoff Release (2026-12-23)
+- Added `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.md`, and `scripts/verify_all_hashes.py` (`run_system.py --integrity`).
+- Wired `verify_all_hashes.py` directly into `.github/workflows/ci.yml` so every future commit verifies all sealed SHA-256 digests, all 5 SVG XML parses, internal links, and `docs/index.html` ↔ `docs/dashboard.html` sync.
+- Fixed remaining stale test-count labels (`docs/index.html:411` `35/35 → 46/46`; `README.md:257` `40/40 → 46/46`).
+
+## v3.4 — Physics/Math Spec, Virtual Chemistry & Monochrome Animations (`ed43ae8`, `f686c15`)
+- Added complete 46-state ODE specification (`docs/PHYSICS_AND_MATH_SPEC.md`).
+- Added conceptual medicinal chemistry & FDA-standard `100.0% w/w` inactive excipient formulation module (`src/oncovex7_v34_chem_formulation.py`, `docs/VIRTUAL_CHEM_AND_INGREDIENTS.md`, `results/oncovex7_v34_chemistry.json`, `SHA-256: 58598d0e93fcb4dd...`).
+- Added animated virtual mixing lab (`docs/virtual_drug_mixing_animation.svg`) and restyled all 5 SVGs in high-contrast monochrome black & white (`f686c15`).
+- Added 6 new verification tests (`tests/test_oncovex7_v34.py`) → **`46/46` pytest green in GitHub Actions**.
+
+## v3.3 — Unified System, Cloud-Evolved `ONCOVEX-X2` & CLI (`55e7cee`)
+- Promoted `ONCOVEX-X2` from GitHub Actions cloud discovery winner `C1-R08` (`15/18/67`, `IL-6R=0.70`, gentle `TGF-β=0.15`, `PDE4B=0.60`): **`81.2%` `STRICT_AUDITED_WIN`** (`87.5%` fragile ILD, `+336.4 mL/yr` FVC saved, `min_TGFB = 0.713`).
+- Added automatic CKD Stage 3/4, TB-rifampin, azole, and `ALT`-hold clinical dosing rules (`src/oncovex7_v33_system.py`), unified CLI (`run_system.py`), and `docs/system_v33_overview.svg` (`SHA-256: 3f63b9d4982622a0...`, **`40/40` tests green**).
+- Recalibrated `N=40` normal NSCLC ODE check: `ALT 5.0%` (ref `5.0%`), `PNEU 2.5%` (ref `1.6%`), `HTN 2.5%` (ref `13.0%` — noted honestly).
+
+## Cloud Discovery Loop & GitHub Pages (`7d5ce85`, `fd841db`, `f386c48`)
+- Deployed live GitHub Pages app at `https://8souldee.github.io/oncovex7-qsp-research/` running 1,280 real-time `v3.2` RK2 ODE simulations per cycle with continuous auto-evolution (`localStorage` Hall of Fame, fresh seed every run).
+- Configured daily scheduled GitHub Actions cloud worker (`0 2 * * *` / `07:30 AM IST`). First run `51260481516` succeeded and committed `C1-R08` (`f386c48`).
+
+## v3.2 — Honest Self-Audit, Errata & Uncapped Overdose (`53c6348`)
+- Caught and fixed **6 real mistakes** in `v2.0–v3.1`:
+  1. Replaced circular coin-flip Check #13 in `v3.1` with a real `N=40` normal-NSCLC ODE simulation (`2.5%` vs `1.6%` `PASS_2FOLD`).
+  2. Removed impossible `156 mmHg` `SBP` cap (`gr3_HTN >= 160` can now trigger).
+  3. Added uncapped `1×–50×` overdose cytotoxicity (`DIILD/ARDS` lung injury unshieldable by `IL-6R`, acute liver failure `>1,500 U/L`).
+  4. Fixed stuck `peak_TGFB = 1.000` bug → tracked `min_TGFB`, revealing `ONCOVEX-X` dropped to `0.378` (`0%` strict win!).
+  5. Added `renal_rel` CKD Stage 3/4 check (showing `+30.1%` ALT rise for renal-cleared `ONCOVEX-X` vs `+2.6%` Legacy).
+  6. Removed dead `ild_flag * 0.0` code and explicitly flagged shield trade-offs (`SHA-256: d6a188134bdc378d...`, **`35/35` tests green**).
+
+## v3.1 — 46-State Dual Cancer-Lung Engine & `ONCOVEX-X` (`855ffaf`)
+- Expanded ODE engine `42 → 46/46` active states adding `M_FIB`, `C_ECM`, `FVC`, and shared `TGF-β` bridge (`SHA-256: ba6c52d3781f3861...`, **`30/30` tests green**).
+
+## v3.0 — FDA/PBPK 2-Fold Gate & `N=15,000` Ancestry Risk (`dabf7ec`)
+- Added `12/13` (`92.3%`) 2-fold validation table, 24-month OS/PFS curves (`docs/survival_curve.svg`), `N=15,000` multi-ancestry DDI stratification, and `docs/NATURE_INSPIRED_TARGETS.md` (`SHA-256: a7560b3029f9fddc...`).
+
+## v2.2 — Survivability, Whole-Body Safety, Indian `CYP2D6` & TB (`db3c132`)
+- Added CheckMate 9ER whole-body AE panel, Weibull PFS/OS, South/Central Indian `CYP2D6` cohorts, TB rifampin study, and GitHub Actions CI (`SHA-256: f45dc564c806db82...`).
+
+## v2.1 — IL-6R Lung & Liver Shield (`5286f4e`)
+- Paired `n=16` experiment with frozen tumor biology: fragile ILD Safe Win rose `25.0% → 75.0%` (`SHA-256: 4f79921b2d03cece...`).
+
+## v2.0 — Clean 42-State Core Engine (`6a251ae`, `68bb888`, `bd6fe73`)
+- Rebuilt `v1.3.2` (`36/68` active) into `42/42` active ODEs with exact flow closure (`0.0 L/h`), wired `F_abs_gut`, dynamic `IL-6 → CYP3A4`, ADA clearance, real BDF cohort integration, 2025–2026 benchmarks, AI disclosure, and renamed conference brief cleanly (`SHA-256: b76bb4cbb6a21420...`).
+
+## v1_baseline — Preserved Original Archive
+- Untouched `ONCOVEX-7 v1.3.2` (`oncovex7_study_v3.py`, `oncovex7_results_v3.json`) and `FIBROVEX v1.0` (`pulmonary_qsp_study_v1.py`, `fibrovex_results_v1.json`).

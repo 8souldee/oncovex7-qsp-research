@@ -204,9 +204,9 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 
 | Folder / File | Purpose |
 | :--- | :--- |
-| `run_system.py` | Unified single-command CLI (`--status`, `--verify`, `--patient`, `--discover`, `--v33`) |
-| `README.md`, `LICENSE`, `requirements.txt`, `.gitignore` | Project overview, MIT license, Python dependencies (`numpy`, `scipy`, `pytest`) |
-| `.github/workflows/ci.yml` | Automated GitHub Actions verification running all `46` pytest checks on every push |
+| `run_system.py` | Unified single-command CLI (`--status`, `--integrity`, `--verify`, `--patient`, `--discover`, `--v33`) |
+| `README.md`, `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`, `requirements.txt`, `.gitignore` | Docs, GitHub citation metadata, version ledger, handoff guide, MIT license & deps |
+| `.github/workflows/ci.yml` | Automated GitHub Actions running integrity checks + all `46` pytest tests on every push |
 | `.github/workflows/live-discovery.yml` | Daily cron (`07:30 AM IST`) + manual 46-state cloud evolutionary discovery worker |
 | `src/oncovex7_v2.py` | Core 42-state QSP-PBPK engine (exact flow closure, IL-6 CYP3A4, ADA, `il6_blockade`) |
 | `src/oncovex7_v22_upgrades.py` | Whole-body AE panel (diarrhea/PPE/thyroid/QTcF), Weibull PFS/OS, Indian `CYP2D6` cohorts |
@@ -215,6 +215,7 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 | `src/oncovex7_v32_overdose_audit.py` | Honest audit fixing uncapped `1×–50×` overdose failure, `SBP` cap, `min_TGFB`, & `CKD` |
 | `src/oncovex7_v33_system.py` | Unified `v3.3` calibrated engine promoting cloud-evolved `ONCOVEX-X2` + auto-Rx rules |
 | `src/oncovex7_v34_chem_formulation.py` | Virtual chemistry, Lipinski/Veber checks & `100.0% w/w` FDA-standard excipient templates |
+| `scripts/verify_all_hashes.py` | Fast `<1s` CI checker (11 SHA-256 digests, 5 SVG XMLs, links, Pages sync & handoff files) |
 | `scripts/run_discovery_sweeps.py` | `v2.0` 8-arm trial, DDI, ADA, soft-drug & Spearman sensitivity sweep runner |
 | `scripts/run_v21_lung_shield.py` | `v2.1` paired IL-6R lung+liver shield runner |
 | `scripts/run_v22_survivability_india.py` | `v2.2` Central Indian + TB rifampin + whole-body safety runner |
@@ -254,13 +255,14 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 ```bash
 python3 -m pip install -r requirements.txt
 
-# 1. Unified CLI (status, 40/40 verification, single-patient lab, evolution!)
+# 1. Unified CLI (status, integrity checker, 46/46 tests, single-patient lab, evolution!)
 python3 run_system.py --status
+python3 run_system.py --integrity
 python3 run_system.py --verify
 python3 run_system.py --patient --drug oncovex_x2 --lung ild --renal 0.25 --comed tb --auto-rx
 python3 run_system.py --discover --n 20
 
-# 2. Reproduce sealed v2.0 → v3.3 benchmarks individually
+# 2. Reproduce sealed v2.0 → v3.4 benchmarks individually
 python3 scripts/run_discovery_sweeps.py --n-per-arm 10 --n-sens 20 --days 168
 python3 scripts/run_v21_lung_shield.py
 python3 scripts/run_v22_survivability_india.py
@@ -268,6 +270,7 @@ python3 src/oncovex7_v3_validation.py
 python3 scripts/run_v31_virtual_lab.py
 python3 scripts/run_v32_audit.py
 python3 scripts/run_v33_system.py
+python3 src/oncovex7_v34_chem_formulation.py
 ```
 
 ## AI-Assisted Research & Attribution

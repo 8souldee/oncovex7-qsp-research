@@ -89,6 +89,7 @@ def cmd_patient(args: argparse.Namespace) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="ONCOVEX-7 Unified QSP-PBPK System CLI")
     ap.add_argument("--status", action="store_true", help="Print sealed system & Cloud Hall-of-Fame status")
+    ap.add_argument("--integrity", action="store_true", help="Verify all SHA-256 digests, SVG XML, links & Pages sync")
     ap.add_argument("--verify", action="store_true", help="Run full ASME V&V 40 pytest suite")
     ap.add_argument("--v33", action="store_true", help="Run full v3.3 calibrated benchmark")
     ap.add_argument("--discover", action="store_true", help="Run 46-state evolutionary discovery cycle")
@@ -105,7 +106,9 @@ def main() -> None:
     ap.add_argument("--auto-rx", action="store_true", help="Enable automatic CKD/ALT dosing rules")
     args = ap.parse_args()
 
-    if args.verify:
+    if args.integrity:
+        sys.exit(subprocess.call([sys.executable, "scripts/verify_all_hashes.py"], cwd=ROOT))
+    elif args.verify:
         sys.exit(subprocess.call([sys.executable, "-m", "pytest", "tests/", "-v"], cwd=ROOT))
     elif args.v33:
         sys.exit(subprocess.call([sys.executable, "scripts/run_v33_system.py"], cwd=ROOT))

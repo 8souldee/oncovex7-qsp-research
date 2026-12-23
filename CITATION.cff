@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this open-source QSP-PBPK simulator or documentation in research, teaching, or conference work, please cite it as below."
+title: "ONCOVEX-7: Dual Cancer-Lung QSP-PBPK Simulator & In-Silico Discovery Lab"
+type: software
+version: "3.5.0"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/8souldee/oncovex7-qsp-research"
+url: "https://8souldee.github.io/oncovex7-qsp-research/"
+authors:
+  - alias: "8souldee"
+    name: "Independent Student Researcher (8souldee)"
+keywords:
+  - QSP
+  - PBPK
+  - oncology
+  - interstitial-lung-disease
+  - pharmacogenomics
+  - CYP2D6
+  - CYP3A4
+  - ASME-VV-40
+  - open-science
+  - in-silico-simulation
+abstract: >-
+  Open-source, ASME V&V 40-oriented 46-state QSP-PBPK simulator modeling a dual-modality
+  solid-tumor regimen coupled to pulmonary fibrosis/irILD, dynamic IL-6 CYP3A4 phenoconversion,
+  ancestry-specific CYP2D6/TB-rifampin DDIs, CKD dosing adjustments, uncapped overdose cytotoxicity,
+  and an evolutionary in-browser/cloud hypothesis discovery lab. Developed through human-directed
+  independent student research in collaboration with AI (Google Antigravity). All candidate profiles
+  are in-silico hypotheses only — not synthesized drugs or clinical advice.
