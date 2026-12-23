@@ -1,0 +1,38 @@
+name: Cloud Live Discovery Search (46-State BDF)
+
+on:
+  workflow_dispatch:
+    inputs:
+      n_candidates:
+        description: "Number of random candidates to test across 4 stress patients"
+        required: false
+        default: "24"
+      seed:
+        description: "Random seed for reproducibility"
+        required: false
+        default: "2026"
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run 46-state honest v3.2 cloud discovery
+        run: python scripts/run_cloud_discovery.py --n-candidates "${{ github.event.inputs.n_candidates }}" --seed "${{ github.event.inputs.seed }}"
+
+      - name: Upload discovered candidates JSON artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oncovex-cloud-discovery
+          path: results/cloud_discovery_latest.json

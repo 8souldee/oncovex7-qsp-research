@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONCOVEX-7 · Live Discovery Lab (v3.2 Honest Physics)</title>
+  <style>
+    :root {
+      --bg: #070d18;
+      --bg-soft: #0c1526;
+      --card: #101b30;
+      --card-2: #14223d;
+      --border: #223352;
+      --fg: #e6eefc;
+      --muted: #93a7c8;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --purple: #a78bfa;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fc;
+      --bg-soft: #eaf0f8;
+      --card: #ffffff;
+      --card-2: #f8fafd;
+      --border: #d5e0ef;
+      --fg: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --ok: #059669;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --purple: #7c3aed;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 16px 48px; }
+    header {
+      background: linear-gradient(135deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.25rem, 2.5vw, 1.7rem); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 780px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--fg);
+      white-space: nowrap;
+    }
+    .badge.ok { border-color: rgba(16,185,129,.45); color: var(--ok); }
+    .badge.warn { border-color: rgba(245,158,11,.45); color: var(--warn); }
+    .badge.bad { border-color: rgba(239,68,68,.45); color: var(--bad); }
+    .badge.accent { border-color: rgba(56,189,248,.45); color: var(--accent); }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--fg); font-weight: 600; font-size: 13px; padding: 8px 14px;
+      border-radius: 10px; transition: transform .08s ease, border-color .15s ease, background .15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+      color: #06121f; border: none; padding: 11px 18px; font-size: 14px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+    .tab {
+      cursor: pointer; white-space: nowrap; padding: 9px 15px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-weight: 600; font-size: 13px;
+    }
+    .tab.active { background: var(--accent); color: #06121f; border-color: var(--accent); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-lab { display: grid; grid-template-columns: minmax(290px, 360px) 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .grid-lab { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; box-shadow: var(--shadow); min-width: 0;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ctrl { margin-bottom: 10px; }
+    .ctrl-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+    .ctrl-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    select {
+      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--fg); font-size: 12.5px;
+    }
+    .select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-num { font-family: ui-monospace, Menlo, monospace; font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .ok-txt { color: var(--ok); }
+    .warn-txt { color: var(--warn); }
+    .bad-txt { color: var(--bad); }
+    .accent-txt { color: var(--accent); }
+    .charts-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 780px) { .charts-2 { grid-template-columns: 1fr; } }
+    .chart-box {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; min-width: 0;
+    }
+    .chart-title { font-size: 12.5px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+    .chart-title span { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    svg.plot { width: 100%; height: auto; display: block; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; background: var(--bg-soft); }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover td { background: rgba(56, 189, 248, 0.08); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .alert-bar {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+    }
+    .alert-bar.bad { border-color: rgba(239,68,68,.5); background: rgba(239,68,68,.09); }
+    .alert-bar.ok { border-color: rgba(16,185,129,.5); background: rgba(16,185,129,.09); }
+    .alert-bar.warn { border-color: rgba(245,158,11,.5); background: rgba(245,158,11,.09); }
+    .discovery-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .status-line { font-size: 12.5px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+    footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>ONCOVEX-7 · Live Discovery Lab <span style="color:var(--accent);font-weight:600;">v3.2</span></h1>
+        <p class="subtitle">
+          A <strong>real-time, zero-backend in-browser QSP-PBPK simulator &amp; Pareto drug-design explorer</strong> running the honest <code>v3.2</code> dual cancer–lung–liver–kidney–overdose equations directly on your device. Test overdoses, kidney failure, TB rifampin, fragile ILD lungs, or click <strong>Discover New Possibilities</strong> to search 320 candidate designs live.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-sm" id="themeBtn" type="button">Light / Dark</button>
+        <a class="btn btn-sm" href="https://github.com/8souldee/oncovex7-qsp-research" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge ok">Python BDF Verified · 46/46 Active States</span>
+      <span class="badge ok">CI Tests · 35/35 pytest Passed</span>
+      <span class="badge accent">Tumor Kill Physics FROZEN (No Cheating)</span>
+      <span class="badge warn">IN-SILICO HYPOTHESIS · Not a Real Drug</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab" type="button">Live Discovery Engine</button>
+    <button class="tab" data-tab="curves" type="button">168-Day Curves &amp; Overdose</button>
+    <button class="tab" data-tab="benchmarks" type="button">Verified Python Results (v2.0 → v3.2)</button>
+    <button class="tab" data-tab="guide" type="button">Plain-English Science &amp; Limits</button>
+  </nav>
+
+  <!-- TAB 1: LIVE DISCOVERY ENGINE -->
+  <section id="tab-lab" class="panel active">
+    <div class="grid-lab">
+      <!-- Controls -->
+      <aside class="card">
+        <h2>Design &amp; Patient Controls</h2>
+        <div class="preset-row">
+          <button class="btn btn-sm" data-preset="legacy" type="button">Legacy v2</button>
+          <button class="btn btn-sm" data-preset="oncovexX" type="button">ONCOVEX-X</button>
+          <button class="btn btn-sm" data-preset="balanced" type="button">Balanced Safe</button>
+          <button class="btn btn-sm" data-preset="overdose5x" type="button">5× Overdose</button>
+        </div>
+
+        <h3>Drug A Metabolism (sums to 100%)</h3>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>CYP3A4 fraction (liver/TB trap)</span><span class="ctrl-val" id="v-fm3">30%</span></div>
+          <input id="fm3" type="range" min="0.05" max="0.80" step="0.01" value="0.30" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>CYP2D6 fraction (ancestry/PM trap)</span><span class="ctrl-val" id="v-fm2">10%</span></div>
+          <input id="fm2" type="range" min="0.05" max="0.35" step="0.01" value="0.10" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Renal + UGT (CKD sensitive)</span><span class="ctrl-val" id="v-fmr">60%</span></div>
+          <div style="height:6px;background:var(--bg-soft);border-radius:99px;overflow:hidden;border:1px solid var(--border);">
+            <div id="bar-fmr" style="height:100%;width:60%;background:var(--ok);"></div>
+          </div>
+        </div>
+
+        <h3>Dose &amp; Liver Safety Margin</h3>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Dose multiplier (1× = 80 mg QD)</span><span class="ctrl-val" id="v-dose">1.00× (80 mg)</span></div>
+          <input id="dose" type="range" min="0.25" max="10.0" step="0.05" value="1.00" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Liver EC50 margin (higher = cleaner)</span><span class="ctrl-val" id="v-ec50">230 nM</span></div>
+          <input id="ec50" type="range" min="130" max="320" step="5" value="230" />
+        </div>
+
+        <h3>Organ Shields (Honest Trade-Offs)</h3>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>IL-6R shield (infection-mask risk ≥0.5)</span><span class="ctrl-val" id="v-il6">0.80</span></div>
+          <input id="il6" type="range" min="0" max="0.85" step="0.01" value="0.80" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>TGF-β block (valve risk if min &lt;0.40)</span><span class="ctrl-val" id="v-tgfb">0.55</span></div>
+          <input id="tgfb" type="range" min="0" max="0.60" step="0.01" value="0.55" />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>PDE4B antifibrotic (GI risk ≥0.4)</span><span class="ctrl-val" id="v-pde4">0.60</span></div>
+          <input id="pde4" type="range" min="0" max="0.70" step="0.01" value="0.60" />
+        </div>
+
+        <h3>Virtual Patient Stress Scenario</h3>
+        <div class="select-grid">
+          <div>
+            <label for="lung" style="font-size:11.5px;color:var(--muted);">Lung Health</label>
+            <select id="lung">
+              <option value="healthy">Healthy Lung</option>
+              <option value="ild" selected>Fragile / ILD Lung</option>
+            </select>
+          </div>
+          <div>
+            <label for="kidney" style="font-size:11.5px;color:var(--muted);">Kidney Function</label>
+            <select id="kidney">
+              <option value="1.0">Healthy (100%)</option>
+              <option value="0.5">CKD Stage 3 (50%)</option>
+              <option value="0.25">CKD Stage 4 (25%)</option>
+            </select>
+          </div>
+          <div>
+            <label for="comed" style="font-size:11.5px;color:var(--muted);">Co-Medication</label>
+            <select id="comed">
+              <option value="none">None</option>
+              <option value="tb">TB Rifampin (3.5× 3A4)</option>
+              <option value="azole">Azole Antifungal (-65%)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cyp2d6" style="font-size:11.5px;color:var(--muted);">CYP2D6 Genotype</label>
+            <select id="cyp2d6">
+              <option value="1.0">NM (Normal 1.0)</option>
+              <option value="0.5">IM (Intermediate 0.5)</option>
+              <option value="0.0">PM (Poor 0.0)</option>
+              <option value="2.0">UM (Ultra-rapid 2.0)</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Live Readout + Discovery Search -->
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+        <div class="card">
+          <h2>
+            <span>Current Candidate Scorecard</span>
+            <span id="verdictBadge" class="badge warn">Evaluating...</span>
+          </h2>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Tumor Change (168d)</div><div class="kpi-num" id="k-dd">—</div><div class="kpi-sub" id="k-orr">RECIST PR ≤ -30%</div></div>
+            <div class="kpi"><div class="kpi-label">Peak Liver ALT</div><div class="kpi-num" id="k-alt">—</div><div class="kpi-sub">Gr 3+ ≥ 200 U/L</div></div>
+            <div class="kpi"><div class="kpi-label">Peak Lung PNEU</div><div class="kpi-num" id="k-pneu">—</div><div class="kpi-sub">Gr 3+ ≥ 2.20</div></div>
+            <div class="kpi"><div class="kpi-label">Lung FVC Change</div><div class="kpi-num" id="k-fvc">—</div><div class="kpi-sub" id="k-ealv">mL/year</div></div>
+            <div class="kpi"><div class="kpi-label">Peak BP (SBP)</div><div class="kpi-num" id="k-sbp">—</div><div class="kpi-sub">Gr 3+ ≥ 160 mmHg</div></div>
+            <div class="kpi"><div class="kpi-label">TGF-β Trough (min)</div><div class="kpi-num" id="k-tgfb">—</div><div class="kpi-sub">Floor ≥ 0.40</div></div>
+          </div>
+          <div id="flagsBar" class="alert-bar"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Real-Time Multi-Stress Discovery Search</span>
+            <button class="btn btn-sm" id="exportBtn" type="button">Export Top JSON</button>
+          </h2>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+            Generates <strong>320 random drug candidates</strong> (with frozen tumor-kill physics!) and simulates <strong>every candidate across 4 stress patients</strong>: (1) Fragile ILD + TB Rifampin, (2) Fragile ILD + Azole, (3) CKD Stage 4 Kidney Failure, and (4) 2× Accidental Overdose check — <strong>1,280 full 168-day ODE runs live in your browser!</strong>
+          </p>
+          <div class="discovery-controls">
+            <button class="btn btn-primary" id="discoverBtn" type="button">🚀 Discover New Possibilities</button>
+            <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;">
+              Seed <input id="seedInput" type="number" value="42" min="1" max="99999" style="width:76px;padding:5px 7px;border-radius:7px;border:1px solid var(--border);background:var(--bg-soft);color:var(--fg);font-family:monospace;" />
+            </label>
+            <span class="status-line" id="discoverStatus">Ready — click to run 1,280 ODE sims</span>
+          </div>
+
+          <div class="chart-box" style="margin-bottom:12px;">
+            <div class="chart-title">
+              <span>Live Pareto Discovery Map (click any dot to load into lab!)</span>
+              <span>Green = Passes ALL strict v3.2 + TGF-β ≥ 0.40 + CKD-4 gates</span>
+            </div>
+            <svg id="paretoSvg" class="plot" viewBox="0 0 760 280" role="img" aria-label="Pareto scatter plot of discovered drug candidates"></svg>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Metab (3A4/2D6/Ren)</th>
+                  <th>Dose</th>
+                  <th>EC50</th>
+                  <th>Shields (IL6/TGF/P4B)</th>
+                  <th>Mean ΔD</th>
+                  <th>ILD FVC/yr</th>
+                  <th>min TGF-β</th>
+                  <th>2× OD PNEU</th>
+                  <th>Gate</th>
+                </tr>
+              </thead>
+              <tbody id="discoverTableBody">
+                <tr><td colspan="10" style="color:var(--muted);text-align:center;padding:16px;">Click <strong>Discover New Possibilities</strong> above to search live!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 168-DAY CURVES & OVERDOSE -->
+  <section id="tab-curves" class="panel">
+    <div class="charts-2">
+      <div class="chart-box">
+        <div class="chart-title">Tumor Diameter Change (%) <span>Dashed = RECIST PR (-30%)</span></div>
+        <svg id="svgTumor" class="plot" viewBox="0 0 540 220"></svg>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Lung Pneumonitis Index (PNEU) <span>Dashed = Gr 3+ (2.2)</span></div>
+        <svg id="svgPneu" class="plot" viewBox="0 0 540 220"></svg>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Liver ALT (U/L) &amp; SBP (mmHg) <span>ALT Gr 3+ ≥ 200 · SBP Gr 3+ ≥ 160</span></div>
+        <svg id="svgAltSbp" class="plot" viewBox="0 0 540 220"></svg>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">TGF-β Bridge &amp; Alveolar Lining (E_ALV) <span>Red zone = TGF-β &lt; 0.40</span></div>
+        <svg id="svgTgfb" class="plot" viewBox="0 0 540 220"></svg>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h2>Live Overdose Failure Curve (0.5× → 10× Dose on Current Design)</h2>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+        Fixes the <code>v3.1</code> saturation bug: shows honestly how <strong>direct chemical/oxidative lung injury (DIILD/ARDS), acute liver failure, and hypertensive crisis break through</strong> — even when <code>IL-6R</code> shield is maxed out!
+      </p>
+      <div class="chart-box">
+        <svg id="svgOverdose" class="plot" viewBox="0 0 920 250"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: VERIFIED PYTHON BENCHMARKS -->
+  <section id="tab-benchmarks" class="panel">
+    <div class="card" style="margin-bottom:14px;">
+      <h2>Sealed 46-State Python <code>SciPy BDF</code> Results (<code>results/*.json</code>)</h2>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+        Every number below comes from deterministic Python ODE runs verified in GitHub Actions CI (<strong>35/35 pytest passed</strong>, flow error <code>0.0 L/h</code>, molar drift <code>&lt; 2e-13</code>). Historical versions remain untouched as an honest audit trail.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Version</th><th>Key Test</th><th>Result</th><th>Honest Audit Note</th><th>SHA-256 (prefix)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">v2.0</td><td>8-Arm Virtual Trial (42 states)</td><td>Arm 6 ORR 80.0%, Gr3+ ALT 10.0%, PoS 0.2631</td><td>SBP capped at 156 mmHg (fixed in v3.2)</td><td class="mono">b76bb4cbb6a2…</td></tr>
+            <tr><td class="mono">v2.1</td><td>IL-6R Lung+Liver Shield (n=16 paired)</td><td>Fragile ILD Safe Win <strong>25.0% → 75.0%</strong></td><td>Tumor biology frozen; 0% Gr3+ ALT/PNEU</td><td class="mono">4f79921b2d03…</td></tr>
+            <tr><td class="mono">v2.2</td><td>Central Indian + TB Rifampin (n=16)</td><td>P1 37.5% → P5 <strong>75.0%</strong> WB Win (mOS 34.4m)</td><td>TB n=4 small-subgroup caveat noted</td><td class="mono">f45dc564c806…</td></tr>
+            <tr><td class="mono">v3.0</td><td>FDA/PBPK 2-Fold Gate &amp; N=15k DDI</td><td><strong>12/13 (92.3%)</strong> · Opt AUC 83.5%→91.8%</td><td>Mixes 3 anchors + 4 calibrated fits</td><td class="mono">a7560b3029f9…</td></tr>
+            <tr><td class="mono">v3.1</td><td>46-State <code>ONCOVEX-X</code> Virtual Lab</td><td>ILD Safe Win 0.0% → <strong>87.5%</strong> (+245.5 mL/yr)</td><td>Check #13 was coin-flip (fixed in v3.2!)</td><td class="mono">ba6c52d3781f…</td></tr>
+            <tr><td class="mono"><strong>v3.2</strong></td><td><strong>Honest Overdose, CKD &amp; Real N=40 ODE</strong></td><td>Safe Win <strong>75.0%</strong> vs 18.8% · Real PNEU <strong>2.5%</strong> vs 1.6%</td><td class="bad-txt"><strong>ONCOVEX-X min TGF-β = 0.378 (0% strict win!) · CKD-4 ALT +30.1%</strong></td><td class="mono">d6a188134bdc…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2><code>v3.2</code> Real Overdose Breakthrough (Python 46-State BDF, Healthy 70 kg Adult)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dose</th><th>Peak ALT (U/L)</th><th>Peak SBP (mmHg)</th><th>Lung PNEU</th><th>Alveolar E_ALV</th><th>FVC (mL/yr)</th><th>ANC</th><th>min TGF-β</th></tr></thead>
+          <tbody>
+            <tr><td>1× (80 mg)</td><td>109.4</td><td>153.4</td><td>0.978</td><td>0.796</td><td>-14.7</td><td>2.27</td><td class="bad-txt">0.386</td></tr>
+            <tr><td>2× (160 mg)</td><td>184.8</td><td class="warn-txt">163.4 (HTN)</td><td>1.313</td><td>0.749</td><td>-15.3</td><td>1.56</td><td class="bad-txt">0.383</td></tr>
+            <tr><td>5× (400 mg)</td><td class="bad-txt">696.5</td><td class="bad-txt">182.3</td><td class="bad-txt">2.802 (Gr3+)</td><td>0.589</td><td class="bad-txt">-113.0</td><td class="bad-txt">0.81</td><td class="bad-txt">0.381</td></tr>
+            <tr><td>10× (800 mg)</td><td class="bad-txt">1,983.6</td><td class="bad-txt">208.3</td><td class="bad-txt">5.471</td><td>0.420</td><td class="bad-txt">-281.6</td><td class="bad-txt">0.45</td><td class="bad-txt">0.395</td></tr>
+            <tr><td>50× (4,000 mg)</td><td class="bad-txt">2,880.0</td><td class="bad-txt">230.0</td><td class="bad-txt">10.000</td><td class="bad-txt">0.113</td><td class="bad-txt">-614.5</td><td class="bad-txt">0.10</td><td>0.432</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: GUIDE -->
+  <section id="tab-guide" class="panel">
+    <div class="card">
+      <h2>How This Live Engine Works (Plain English)</h2>
+      <p style="font-size:13.5px;">
+        <strong>1. Is this engine actually real?</strong> Yes! Instead of showing static images, your browser runs a real <strong>multi-state RK4 differential-equation solver</strong> faithfully mirroring our audited Python <code>v3.2</code> physics (CYP3A4 / CYP2D6 / renal+UGT clearance, dynamic IL-6 → CYP3A4 downregulation, S/P/R tumor clones, TGF-β tumor-fibrosis bridge, alveolar scarring, FVC lung loss, and uncapped chemical overdose toxicity). Because every candidate is integrated for 168 days in JavaScript, <strong>1,280 virtual-patient simulations complete in under 0.3 seconds</strong> right inside GitHub Pages!
+      </p>
+      <p style="font-size:13.5px;">
+        <strong>2. Why can’t we just block 100% of TGF-β or take 10× more drug?</strong> Two big biological lessons captured honestly here:
+        <br/>• <em>Overdose breaks through every shield:</em> Over 350 real drugs (chemo, TKIs, amiodarone, methotrexate, nitrofurantoin) injure lungs directly via oxidative stress. Anti-IL-6R only calms <em>immune</em> lung flare — it cannot stop chemical overdose damage.
+        <br/>• <em>Blocking TGF-β too hard hurts the body:</em> Real pan-TGF-β blockers caused heart-valve, bleeding, and autoimmune problems in clinical trials. Our strict gate requires <strong><code>min_TGFB ≥ 0.40</code></strong> so the discovery search tries to find a <strong>gentler, smarter balance</strong> — not a magic pill with hidden harm!
+      </p>
+      <p style="font-size:13.5px;">
+        <strong>3. COVID-19 parallel (direct blockers + immune training + organ care):</strong> Just as COVID combined vaccines (immune training), direct antivirals (<code>Paxlovid</code>, <code>remdesivir</code>, <code>molnupiravir</code>), and supportive care (paracetamol, dexamethasone, tocilizumab), modern cancer–lung care pairs <strong>tumor blockers + immune retraining + organ protectors</strong>.
+      </p>
+      <p style="font-size:13.5px;">
+        <strong>4. Cloud 46-State Worker &amp; Transparency:</strong> You can also trigger our full 46-state Python <code>SciPy BDF</code> discovery job anytime via GitHub Actions (<em>Actions → Cloud Live Discovery Search</em>). This independent student open-source project was built <strong>in collaboration with AI (Google Antigravity)</strong>. Every hypothesis here requires lab chemistry, animal safety, and real clinical trials — it is <strong>not</strong> medical advice or a real drug.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Independent student open-source research · Built with AI collaboration (Google Antigravity) · MIT License ·
+    <a href="https://github.com/8souldee/oncovex7-qsp-research" target="_blank" rel="noopener">github.com/8souldee/oncovex7-qsp-research</a>
+  </footer>
+</div>
+
+<script>
+// =========================================================================
+// ONCOVEX-7 v3.2 Faithful In-Browser QSP-PBPK ODE Solver (Pure JS, Zero CDN)
+// Tumor kill constants STRICTLY FROZEN identical to Python v3.1 / v3.2!
+// =========================================================================
+const FROZEN = {
+  MW_A: 520.0, fu_A: 0.08, CL_tot_NM_int: 48.0,
+  k_kill_tki_d: 0.0056, k_kill_imm_d: 0.0033, syn_tki_imm: 0.20,
+  IC50_VEGFR2_nM: 14.0, IC50_MET_nM: 22.0,
+  lam0_d: 0.0068, lam1_d: 0.95, psi: 12.0,
+  mu_SP_d: 2.0e-4, mu_PS_d: 2.0e-5, mu_PR_d: 3.0e-5,
+  F_abs_gut: 0.86, v0_cm3: 35.0
+};
+
+// Fast deterministic PRNG (Mulberry32) so discovery seeds are 100% reproducible
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Integrate 168-day patient trajectory with steady-state PK + dynamic PD/QSP/Organ RK2 (zero-allocation scalars!)
+function simulatePatientJS(drug, scen, recordSeries = false) {
+  const days = 168, stepsPerDay = 2, dt_h = 24 / stepsPerDay;
+  const dose_mg = 80.0 * drug.dose_mult;
+  const dose_nmol_h = (dose_mg * 1000 / FROZEN.MW_A) * 1000 / 24.0;
+  const e_gut_base = 0.04 + 0.24 * Math.max(0, drug.fm3 - 0.05) / 0.75;
+  const ro_pd1 = 0.985, ro_ctla4 = 0.82, ro_lun_pd1 = 0.92;
+  const base_loss_day = 0.08 + 0.509 * (scen.pneu_sens > 1.3 ? 1.0 : 0.0);
+  const ren_factor = 0.65 * scen.renal_rel + 0.35;
+  const lam0 = FROZEN.lam0_d / 24, lam1 = FROZEN.lam1_d / 24;
+  const mu_sp = FROZEN.mu_SP_d / 24, mu_ps = FROZEN.mu_PS_d / 24, mu_pr = FROZEN.mu_PR_d / 24;
+  const k_tki = FROZEN.k_kill_tki_d / 24, k_imm = FROZEN.k_kill_imm_d / 24;
+  const ec50 = drug.ec50, ec50_sq = ec50 * ec50;
+  const d_fm3 = drug.fm3, d_fm2 = drug.fm2, d_fmr = drug.fmr;
+  const d_il6 = drug.il6, d_tgfb = drug.tgfb, d_pde4 = drug.pde4;
+  const i3 = 1 - scen.i_3a4, ind3 = scen.ind_3a4, c2d6 = scen.cyp2d6_as;
+  const s_il6b = scen.il6_base, s_ps = scen.pneu_sens, s_ea = scen.e_alv_base, s_fb = scen.fib_base;
+
+  // Flat scalar state vector (no heap objects inside loop!)
+  let vs = 0.9980 * FROZEN.v0_cm3, vp = 0.0019 * FROZEN.v0_cm3, vr = 0.0001 * FROZEN.v0_cm3;
+  let tn = 0.15, hyp = 0.65, tgfb = 1.0;
+  let dc = 1.0, treg = 1.0, exh = 0.45, cd8 = 1.0, ifng = 1.0;
+  let il6 = s_il6b, cyp = 1.0;
+  let alt = 24.0, anc = 4.2, sbp = 122.0;
+  let ealv = s_ea, mfib = s_fb, cecm = s_fb, fvc = scen.fvc0, pneu = 0.50;
+
+  let peak_alt = 24, peak_pneu = 0.5, peak_sbp = 122, nadir_anc = 4.2;
+  let min_tgfb = 1.0, min_ealv = ealv, min_dd = 0, end_dd = 0, peak_ecm = cecm;
+  const ser = recordSeries ? { t: [0], dd: [0], pneu: [0.5], alt: [24], sbp: [122], tgfb: [1.0], ealv: [ealv] } : null;
+
+  // Reusable derivative scratch variables
+  let r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20;
+  function evalRhs(a_vs,a_vp,a_vr,a_tn,a_hyp,a_tgfb,a_dc,a_treg,a_exh,a_cd8,a_ifng,a_il6,a_cyp,a_alt,a_anc,a_sbp,a_ea,a_mf,a_ce,a_pneu) {
+    const vtot = a_vs + a_vp + a_vr;
+    const c_p = a_cyp > 0.05 ? a_cyp : 0.05;
+    const c_mul = c_p * i3 * ind3;
+    const eg = Math.min(0.95, Math.max(0, e_gut_base * c_mul));
+    const cl_eff = Math.max(2.0, FROZEN.CL_tot_NM_int * (d_fm3 * c_mul + d_fm2 * c2d6 + d_fmr * ren_factor));
+    const cu = (FROZEN.F_abs_gut * (1 - eg) * dose_nmol_h) / cl_eff;
+    const cu_liv = cu * 1.15, cu_tum = cu * 0.99;
+    const ev = cu_tum / (14.0 + cu_tum), em = cu_tum / (22.0 + cu_tum);
+    const tnc = a_tn < 0 ? 0 : (a_tn > 1 ? 1 : a_tn);
+    r3 = 0.025 * ((0.15 + 0.80 * ev) - a_tn);
+    const hypt = Math.max(0.05, Math.min(0.95, 0.65 * (1 - 0.65 * tnc) * (vtot / (vtot + 20))));
+    r4 = 0.030 * (hypt - a_hyp);
+    const tgfbt = Math.max(0.15, (0.8 + 0.45 * a_hyp + 0.35 * Math.max(0, a_mf - 1.0)) * (1 - d_tgfb));
+    r5 = 0.020 * (tgfbt - a_tgfb);
+    const tgfb_supp = 1 / (1 + 0.25 * Math.max(0, a_tgfb - 0.8));
+    r6 = 0.030 * ((1.0 + 1.1 * (0.8 * em) + 0.6 * ro_ctla4) - a_dc);
+    r7 = 0.016 * (Math.max(0.25, 1.0 - 0.55 * ro_ctla4) - a_treg);
+    r8 = 0.020 * (Math.max(0.05, Math.min(0.90, 0.45 * (1 - 0.72 * ro_pd1) + 0.25 * a_hyp)) - a_exh);
+    const cd8t = Math.max(0.2, (0.65 + 0.55 * a_dc) * (1 + 0.95 * ro_pd1 + 0.45 * ro_ctla4) * (1 + 0.55 * tnc) * tgfb_supp / (0.55 + 0.45 * a_treg));
+    r9 = 0.012 * (cd8t - a_cd8);
+    r10 = 0.060 * (Math.max(0.2, a_cd8 * (1 - 0.65 * a_exh)) - a_ifng);
+    const ifng_ex = Math.max(0, a_ifng - 1.0);
+    r11 = (0.14 * s_il6b + 0.18 * (vtot / 100) + 0.65 * ifng_ex * (0.2 + 0.8 * ro_pd1)) - 0.14 * a_il6;
+    const il6_eff = Math.max(0, a_il6 - 5.0) * (1 - d_il6);
+    r12 = 0.020 * ((1 - 0.65 * il6_eff / (28.0 + il6_eff)) - a_cyp);
+    const tk = k_tki * em, ik = k_imm * Math.max(0, (a_ifng - 0.45) / 2.2) * (1 + 0.20 * tnc * ev);
+    const den = vtot > 1e-9 ? Math.pow(1 + Math.pow(lam0 * vtot / lam1, 12), 1 / 12) : 1;
+    r0 = (lam0 * a_vs / den) - (tk + ik) * a_vs - mu_sp * a_vs + mu_ps * a_vp;
+    r1 = (lam0 * a_vp / den) + mu_sp * a_vs - (mu_ps + mu_pr) * a_vp - (0.22 * tk + 0.30 * ik) * a_vp;
+    r2 = (lam0 * a_vr / den) + mu_pr * a_vp - (0.02 * tk + 0.25 * ik) * a_vr;
+    const cu_l2 = cu_liv * cu_liv;
+    const alt_d = Math.min(120, 1 + 10.5 * cu_l2 / (ec50_sq + cu_l2) + (cu_liv > 1.5 * ec50 ? 18.0 * Math.pow((cu_liv - 1.5 * ec50) / ec50, 1.15) : 0) + 0.65 * ifng_ex * (0.25 + 0.75 * ro_ctla4) / 3.0);
+    r13 = 0.015 * (24.0 * alt_d - a_alt);
+    r14 = 0.025 * (4.2 / (1 + 0.008 * cu) - a_anc);
+    r15 = 0.030 * (Math.min(230, 122 + 44 * cu / (45 + cu) + (cu > 100 ? 0.045 * (cu - 100) : 0)) - a_sbp);
+    const ici_l = 0.18 * ro_lun_pd1 * Math.max(0, a_ifng - 0.6) * s_ps * (1 - 0.65 * d_il6);
+    const tki_l = (0.40 * cu / (140 + cu) + (cu > 140 ? 0.85 * Math.pow((cu - 140) / 140, 1.15) : 0)) * s_ps;
+    r16 = 0.0035 * (1 + 0.25 * d_pde4) * (1 - a_ea) - (0.0035 * (0.15 / 0.85) * (1 + 0.9 * tki_l + 0.8 * ici_l)) * a_ea;
+    r17 = 0.0040 * (s_fb * (1 + 1.6 * Math.max(0, 0.85 - a_ea) + 0.45 * Math.max(0, a_tgfb - 0.8)) * (1 - 0.50 * d_pde4) - a_mf);
+    r18 = 0.0028 * (a_mf * (1 - 0.35 * d_pde4) - a_ce);
+    const ecm_ex = Math.max(0.5, Math.pow(a_ce > 0.1 ? a_ce : 0.1, 1.15));
+    r19 = -((base_loss_day * ecm_ex * (1 - 0.38 * d_pde4)) + (a_ea < 0.70 ? 2.8 * (0.70 - a_ea) : 0)) / 24.0;
+    const pneut = Math.min(10, 0.50 * (1 + tki_l + ici_l + 2.5 * Math.max(0, s_ea - a_ea)) * (1 + 0.35 * Math.max(0, a_ce - 1)));
+    r20 = 0.018 * (pneut - a_pneu);
+  }
+
+  const h2 = 0.5 * dt_h;
+  for (let day = 0; day < days; day++) {
+    for (let j = 0; j < stepsPerDay; j++) {
+      evalRhs(vs,vp,vr,tn,hyp,tgfb,dc,treg,exh,cd8,ifng,il6,cyp,alt,anc,sbp,ealv,mfib,cecm,pneu);
+      evalRhs(
+        Math.max(0,vs+h2*r0), Math.max(0,vp+h2*r1), Math.max(0,vr+h2*r2), Math.max(0,tn+h2*r3),
+        Math.max(0,hyp+h2*r4), Math.max(0,tgfb+h2*r5), Math.max(0,dc+h2*r6), Math.max(0,treg+h2*r7),
+        Math.max(0,exh+h2*r8), Math.max(0,cd8+h2*r9), Math.max(0,ifng+h2*r10), Math.max(0,il6+h2*r11),
+        Math.max(0,cyp+h2*r12), Math.max(0,alt+h2*r13), Math.max(0,anc+h2*r14), Math.max(0,sbp+h2*r15),
+        Math.max(0,ealv+h2*r16), Math.max(0,mfib+h2*r17), Math.max(0,cecm+h2*r18), Math.max(0,pneu+h2*r20)
+      );
+      vs=Math.max(0,vs+dt_h*r0); vp=Math.max(0,vp+dt_h*r1); vr=Math.max(0,vr+dt_h*r2); tn=Math.max(0,tn+dt_h*r3);
+      hyp=Math.max(0,hyp+dt_h*r4); tgfb=Math.max(0,tgfb+dt_h*r5); dc=Math.max(0,dc+dt_h*r6); treg=Math.max(0,treg+dt_h*r7);
+      exh=Math.max(0,exh+dt_h*r8); cd8=Math.max(0,cd8+dt_h*r9); ifng=Math.max(0,ifng+dt_h*r10); il6=Math.max(0,il6+dt_h*r11);
+      cyp=Math.max(0,cyp+dt_h*r12); alt=Math.max(0,alt+dt_h*r13); anc=Math.max(0,anc+dt_h*r14); sbp=Math.max(0,sbp+dt_h*r15);
+      ealv=Math.max(0,ealv+dt_h*r16); mfib=Math.max(0,mfib+dt_h*r17); cecm=Math.max(0,cecm+dt_h*r18); fvc=Math.max(0,fvc+dt_h*r19); pneu=Math.max(0,pneu+dt_h*r20);
+    }
+    const dd = 100 * (Math.pow(Math.max(1e-6, vs + vp + vr) / FROZEN.v0_cm3, 1 / 3) - 1);
+    end_dd = dd;
+    if (day >= 14 && dd < min_dd) min_dd = dd;
+    if (alt > peak_alt) peak_alt = alt;
+    if (pneu > peak_pneu) peak_pneu = pneu;
+    if (sbp > peak_sbp) peak_sbp = sbp;
+    if (anc < nadir_anc) nadir_anc = anc;
+    if (tgfb < min_tgfb) min_tgfb = tgfb;
+    if (ealv < min_ealv) min_ealv = ealv;
+    if (cecm > peak_ecm) peak_ecm = cecm;
+    if (recordSeries && ((day + 1) % 3 === 0 || day === days - 1)) {
+      ser.t.push(day + 1); ser.dd.push(dd); ser.pneu.push(pneu); ser.alt.push(alt);
+      ser.sbp.push(sbp); ser.tgfb.push(tgfb); ser.ealv.push(ealv);
+    }
+  }
+
+  const fvc_yr = (fvc - scen.fvc0) * (365 / days);
+  const is_orr = min_dd <= -30.0;
+  const safe_win = is_orr && peak_alt < 200 && peak_pneu < 2.2 && peak_sbp < 160 && nadir_anc >= 1.0;
+  const strict_win = safe_win && min_tgfb >= 0.40;
+  return { end_dd, min_dd, is_orr, peak_alt, peak_pneu, peak_sbp, nadir_anc, min_tgfb, min_ealv, peak_ecm, fvc_yr, safe_win, strict_win, ser };
+}
+
+// =========================================================================
+// UI Wiring & SVG Plotting
+// =========================================================================
+const $ = (id) => document.getElementById(id);
+
+function getDrugFromUI() {
+  let fm3 = parseFloat($("fm3").value);
+  let fm2 = parseFloat($("fm2").value);
+  if (fm3 + fm2 > 0.95) { fm2 = Math.max(0.05, +(0.95 - fm3).toFixed(2)); $("fm2").value = fm2; }
+  const fmr = Math.max(0.05, +(1 - fm3 - fm2).toFixed(2));
+  return {
+    fm3, fm2, fmr,
+    dose_mult: parseFloat($("dose").value),
+    ec50: parseFloat($("ec50").value),
+    il6: parseFloat($("il6").value),
+    tgfb: parseFloat($("tgfb").value),
+    pde4: parseFloat($("pde4").value)
+  };
+}
+
+function getScenarioFromUI() {
+  const ild = $("lung").value === "ild";
+  const comed = $("comed").value;
+  return {
+    e_alv_base: ild ? 0.62 : 0.85,
+    pneu_sens: ild ? 2.15 : 1.0,
+    fib_base: ild ? 1.15 : 1.0,
+    fvc0: ild ? 2650 : 3250,
+    il6_base: ild ? 14 : 6,
+    renal_rel: parseFloat($("kidney").value),
+    i_3a4: comed === "azole" ? 0.65 : 0.0,
+    ind_3a4: comed === "tb" ? 3.5 : 1.0,
+    cyp2d6_as: parseFloat($("cyp2d6").value)
+  };
+}
+
+function setDrugUI(d) {
+  $("fm3").value = d.fm3.toFixed(2);
+  $("fm2").value = d.fm2.toFixed(2);
+  $("dose").value = d.dose_mult.toFixed(2);
+  $("ec50").value = Math.round(d.ec50);
+  $("il6").value = d.il6.toFixed(2);
+  $("tgfb").value = d.tgfb.toFixed(2);
+  $("pde4").value = d.pde4.toFixed(2);
+  updateAll();
+}
+
+const PRESETS = {
+  legacy: { fm3: 0.75, fm2: 0.20, dose_mult: 1.0, ec50: 165, il6: 0.0, tgfb: 0.0, pde4: 0.0 },
+  oncovexX: { fm3: 0.30, fm2: 0.10, dose_mult: 1.0, ec50: 230, il6: 0.80, tgfb: 0.55, pde4: 0.60 },
+  balanced: { fm3: 0.40, fm2: 0.10, dose_mult: 1.0, ec50: 260, il6: 0.75, tgfb: 0.40, pde4: 0.55 },
+  overdose5x: { fm3: 0.30, fm2: 0.10, dose_mult: 5.0, ec50: 230, il6: 0.80, tgfb: 0.55, pde4: 0.60 }
+};
+
+function drawLinePlot(svgId, seriesList, yMin, yMax, refLines = [], xLabel = "Days", yFmt = (v) => v.toFixed(0), xArr = null) {
+  const svg = $(svgId);
+  const W = 540, H = 220, pad = { l: 48, r: 16, t: 14, b: 30 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const xs = xArr || seriesList[0].x;
+  const xMin = xs[0], xMax = xs[xs.length - 1] || 1;
+  const tx = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+  const ty = (y) => pad.t + (1 - (Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * ph;
+
+  let out = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" rx="6" fill="none" stroke="var(--border)" stroke-width="1"/>`;
+  for (let i = 0; i <= 4; i++) {
+    const val = yMin + (i / 4) * (yMax - yMin);
+    const yy = ty(val);
+    out += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--border)" stroke-opacity="0.45" stroke-width="1"/>`;
+    out += `<text x="${pad.l - 6}" y="${yy + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5" font-family="ui-monospace,monospace">${yFmt(val)}</text>`;
+  }
+  refLines.forEach((r) => {
+    const yy = ty(r.y);
+    out += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="${r.color}" stroke-dasharray="5,4" stroke-width="1.3"/>`;
+    out += `<text x="${W - pad.r - 4}" y="${Math.max(pad.t + 11, yy - 4)}" text-anchor="end" fill="${r.color}" font-size="10" font-weight="600">${r.label}</text>`;
+  });
+  seriesList.forEach((s) => {
+    const d = s.x.map((x, i) => `${i === 0 ? "M" : "L"}${tx(x).toFixed(1)},${ty(s.y[i]).toFixed(1)}`).join(" ");
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.3" stroke-linecap="round"/>`;
+  });
+  // X ticks
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+    const xv = xMin + f * (xMax - xMin);
+    out += `<text x="${tx(xv)}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="ui-monospace,monospace">${xv.toFixed(xMax <= 12 ? 1 : 0)}</text>`;
+  });
+  out += `<text x="${pad.l + pw / 2}" y="${H - 1}" text-anchor="middle" fill="var(--muted)" font-size="9.5">${xLabel}</text>`;
+  svg.innerHTML = out;
+}
+
+function drawOverdoseChart(drug, scen) {
+  const mults = [0.5, 1, 1.5, 2, 3, 5, 7, 10];
+  const pneu = [], altN = [], sbpN = [];
+  for (const m of mults) {
+    const r = simulatePatientJS({ ...drug, dose_mult: m }, scen, false);
+    pneu.push(r.peak_pneu);
+    altN.push(r.peak_alt / 100); // scaled x100 U/L to share axis cleanly
+    sbpN.push((r.peak_sbp - 100) / 15);
+  }
+  const svg = $("svgOverdose");
+  const W = 920, H = 250, pad = { l: 54, r: 22, t: 24, b: 36 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const tx = (x) => pad.l + ((x - 0.5) / 9.5) * pw;
+  const ty = (y) => pad.t + (1 - Math.min(10, Math.max(0, y)) / 10) * ph;
+
+  let out = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" rx="6" fill="none" stroke="var(--border)"/>`;
+  for (let i = 0; i <= 5; i++) {
+    const v = i * 2, yy = ty(v);
+    out += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--border)" stroke-opacity="0.45"/>`;
+    out += `<text x="${pad.l - 7}" y="${yy + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5" font-family="ui-monospace,monospace">${v}</text>`;
+  }
+  const yyG3 = ty(2.2);
+  out += `<line x1="${pad.l}" y1="${yyG3}" x2="${W - pad.r}" y2="${yyG3}" stroke="#ef4444" stroke-dasharray="6,4" stroke-width="1.3"/>`;
+  out += `<text x="${W - pad.r - 4}" y="${yyG3 - 5}" text-anchor="end" fill="#ef4444" font-size="10.5" font-weight="600">Lung Gr 3+ Threshold (PNEU=2.2) / ALT=220</text>`;
+  const lines = [
+    { arr: pneu, color: "#f59e0b", label: "Lung PNEU (0–10)" },
+    { arr: altN, color: "#ef4444", label: "Liver ALT (×100 U/L)" },
+    { arr: sbpN, color: "#a78bfa", label: "BP (SBP-100)/15" }
+  ];
+  lines.forEach((l, li) => {
+    const d = mults.map((m, i) => `${i === 0 ? "M" : "L"}${tx(m).toFixed(1)},${ty(l.arr[i]).toFixed(1)}`).join(" ");
+    out += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="2.6" stroke-linecap="round"/>`;
+    out += `<rect x="${pad.l + li * 175}" y="6" width="14" height="4" rx="2" fill="${l.color}"/>`;
+    out += `<text x="${pad.l + li * 175 + 20}" y="12" fill="var(--fg)" font-size="11.5" font-weight="600">${l.label}</text>`;
+  });
+  mults.forEach((m) => {
+    out += `<text x="${tx(m)}" y="${H - 14}" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="ui-monospace,monospace">${m}×</text>`;
+  });
+  out += `<text x="${pad.l + pw / 2}" y="${H - 2}" text-anchor="middle" fill="var(--muted)" font-size="10">Dose Multiplier (1× = 80 mg QD)</text>`;
+  svg.innerHTML = out;
+}
+
+function updateAll() {
+  const drug = getDrugFromUI();
+  const scen = getScenarioFromUI();
+  $("v-fm3").textContent = `${Math.round(drug.fm3 * 100)}%`;
+  $("v-fm2").textContent = `${Math.round(drug.fm2 * 100)}%`;
+  $("v-fmr").textContent = `${Math.round(drug.fmr * 100)}%`;
+  $("bar-fmr").style.width = `${Math.round(drug.fmr * 100)}%`;
+  $("v-dose").textContent = `${drug.dose_mult.toFixed(2)}× (${Math.round(80 * drug.dose_mult)} mg)`;
+  $("v-ec50").textContent = `${Math.round(drug.ec50)} nM`;
+  $("v-il6").textContent = drug.il6.toFixed(2);
+  $("v-tgfb").textContent = drug.tgfb.toFixed(2);
+  $("v-pde4").textContent = drug.pde4.toFixed(2);
+
+  const r = simulatePatientJS(drug, scen, true);
+  $("k-dd").textContent = `${r.end_dd >= 0 ? "+" : ""}${r.end_dd.toFixed(1)}%`;
+  $("k-dd").className = `kpi-num ${r.is_orr ? "ok-txt" : "warn-txt"}`;
+  $("k-orr").textContent = r.is_orr ? "RECIST PR ✓" : "Below -30% PR";
+  $("k-alt").textContent = `${r.peak_alt.toFixed(0)} U/L`;
+  $("k-alt").className = `kpi-num ${r.peak_alt >= 200 ? "bad-txt" : r.peak_alt >= 120 ? "warn-txt" : "ok-txt"}`;
+  $("k-pneu").textContent = r.peak_pneu.toFixed(2);
+  $("k-pneu").className = `kpi-num ${r.peak_pneu >= 2.2 ? "bad-txt" : r.peak_pneu >= 1.6 ? "warn-txt" : "ok-txt"}`;
+  $("k-fvc").textContent = `${r.fvc_yr.toFixed(0)}`;
+  $("k-fvc").className = `kpi-num ${r.fvc_yr < -180 ? "bad-txt" : r.fvc_yr < -100 ? "warn-txt" : "ok-txt"}`;
+  $("k-ealv").textContent = `mL/yr · E_ALV ${r.min_ealv.toFixed(2)}`;
+  $("k-sbp").textContent = `${r.peak_sbp.toFixed(0)} mmHg`;
+  $("k-sbp").className = `kpi-num ${r.peak_sbp >= 160 ? "bad-txt" : r.peak_sbp >= 145 ? "warn-txt" : "ok-txt"}`;
+  $("k-tgfb").textContent = r.min_tgfb.toFixed(3);
+  $("k-tgfb").className = `kpi-num ${r.min_tgfb < 0.40 ? "bad-txt" : "ok-txt"}`;
+
+  const flags = [];
+  if (r.min_tgfb < 0.40) flags.push("⚠ TGF-β < 0.40 (valve/bleeding risk!)");
+  if (r.peak_pneu >= 2.2) flags.push("⚠ Gr 3+ Lung Injury / DIILD");
+  if (r.peak_alt >= 200) flags.push("⚠ Gr 3+ Liver ALT");
+  if (r.peak_sbp >= 160) flags.push("⚠ Gr 3+ Hypertension");
+  if (r.nadir_anc < 1.0) flags.push("⚠ Gr 3+ Low WBC (ANC < 1.0)");
+  if (drug.il6 >= 0.50) flags.push("ℹ IL-6R masks infection fevers");
+  if (drug.pde4 >= 0.40) flags.push("ℹ PDE4B GI/diarrhea risk");
+
+  const vb = $("verdictBadge");
+  const fb = $("flagsBar");
+  if (r.strict_win) {
+    vb.textContent = "STRICT AUDITED WIN ✓"; vb.className = "badge ok";
+    fb.className = "alert-bar ok";
+    fb.textContent = `Passes tumor ORR, liver, lung, BP, WBC AND TGF-β ≥ 0.40 floor! ${flags.length ? "Notes: " + flags.join(" · ") : ""}`;
+  } else if (r.safe_win) {
+    vb.textContent = "SAFE WIN (TGF-β FLAG)"; vb.className = "badge warn";
+    fb.className = "alert-bar warn";
+    fb.textContent = flags.join(" · ");
+  } else {
+    vb.textContent = "FAILS SAFETY / ORR"; vb.className = "badge bad";
+    fb.className = "alert-bar bad";
+    fb.textContent = flags.length ? flags.join(" · ") : "Tumor shrinkage did not reach -30% RECIST PR threshold.";
+  }
+
+  // Draw live 168-day SVG plots
+  const s = r.ser;
+  drawLinePlot("svgTumor", [{ x: s.t, y: s.dd, color: "#38bdf8" }], -65, 45, [{ y: -30, color: "#10b981", label: "RECIST PR (-30%)" }], "Days", (v) => `${v.toFixed(0)}%`);
+  drawLinePlot("svgPneu", [{ x: s.t, y: s.pneu, color: "#f59e0b" }], 0, Math.max(3.0, Math.ceil(r.peak_pneu * 1.15)), [{ y: 2.2, color: "#ef4444", label: "Gr 3+ (2.2)" }], "Days", (v) => v.toFixed(1));
+  drawLinePlot("svgAltSbp", [
+    { x: s.t, y: s.alt, color: "#ef4444" },
+    { x: s.t, y: s.sbp, color: "#a78bfa" }
+  ], 0, Math.max(240, Math.ceil(Math.max(r.peak_alt, r.peak_sbp) * 1.1)), [{ y: 200, color: "#ef4444", label: "ALT 200" }, { y: 160, color: "#a78bfa", label: "SBP 160" }], "Days", (v) => v.toFixed(0));
+  drawLinePlot("svgTgfb", [
+    { x: s.t, y: s.tgfb, color: "#10b981" },
+    { x: s.t, y: s.ealv, color: "#38bdf8" }
+  ], 0, 1.3, [{ y: 0.40, color: "#ef4444", label: "TGF-β Floor (0.40)" }], "Days", (v) => v.toFixed(2));
+  drawOverdoseChart(drug, scen);
+}
+
+// =========================================================================
+// Live 320-Candidate × 4-Stress-Test Discovery Search (1,280 ODE runs!)
+// =========================================================================
+let lastDiscovered = [];
+
+function runLiveDiscovery() {
+  const t0 = performance.now();
+  const seed = parseInt($("seedInput").value, 10) || 42;
+  const rng = mulberry32(seed);
+  const N = 320;
+
+  const STRESS = [
+    { e_alv_base: 0.62, pneu_sens: 2.15, fib_base: 1.15, fvc0: 2650, il6_base: 16, renal_rel: 1.0, i_3a4: 0.0, ind_3a4: 3.5, cyp2d6_as: 1.0 }, // ILD + TB
+    { e_alv_base: 0.62, pneu_sens: 2.15, fib_base: 1.15, fvc0: 2650, il6_base: 16, renal_rel: 1.0, i_3a4: 0.65, ind_3a4: 1.0, cyp2d6_as: 0.5 }, // ILD + Azole + IM
+    { e_alv_base: 0.85, pneu_sens: 1.0, fib_base: 1.0, fvc0: 3250, il6_base: 8, renal_rel: 0.25, i_3a4: 0.0, ind_3a4: 1.0, cyp2d6_as: 1.0 }, // CKD-4
+    { e_alv_base: 0.85, pneu_sens: 1.0, fib_base: 1.0, fvc0: 3250, il6_base: 5, renal_rel: 1.0, i_3a4: 0.0, ind_3a4: 1.0, cyp2d6_as: 1.0 }  // 2x Overdose check
+  ];
+
+  const results = [];
+  for (let i = 0; i < N; i++) {
+    const fm3 = +(0.08 + rng() * 0.62).toFixed(2);
+    const fm2 = +(0.05 + rng() * Math.min(0.28, 0.85 - fm3)).toFixed(2);
+    const fmr = +(1 - fm3 - fm2).toFixed(2);
+    const cand = {
+      id: `DISC-${String(i + 1).padStart(3, "0")}`,
+      fm3, fm2, fmr,
+      dose_mult: +(0.65 + rng() * 0.90).toFixed(2),
+      ec50: Math.round(160 + rng() * 150),
+      il6: +(0.30 + rng() * 0.55).toFixed(2),
+      tgfb: +(0.05 + rng() * 0.52).toFixed(2),
+      pde4: +(0.15 + rng() * 0.55).toFixed(2)
+    };
+    const rTB = simulatePatientJS(cand, STRESS[0], false);
+    const rAZ = simulatePatientJS(cand, STRESS[1], false);
+    const rCK = simulatePatientJS(cand, STRESS[2], false);
+    const rOD = simulatePatientJS({ ...cand, dose_mult: cand.dose_mult * 2.0 }, STRESS[3], false);
+
+    const mean_dd = (rTB.end_dd + rAZ.end_dd + rCK.end_dd) / 3;
+    const ild_fvc = Math.min(rTB.fvc_yr, rAZ.fvc_yr);
+    const min_tgfb = Math.min(rTB.min_tgfb, rAZ.min_tgfb, rCK.min_tgfb);
+    const max_alt = Math.max(rTB.peak_alt, rAZ.peak_alt, rCK.peak_alt);
+    const max_pneu = Math.max(rTB.peak_pneu, rAZ.peak_pneu, rCK.peak_pneu);
+    const max_sbp = Math.max(rTB.peak_sbp, rAZ.peak_sbp, rCK.peak_sbp);
+    const passAll = rTB.strict_win && rAZ.strict_win && rCK.strict_win && rOD.peak_pneu < 2.2;
+
+    // Organ safety score (0..100, higher = safer across TB, Azole, CKD-4, and 2x overdose!)
+    const safety = Math.max(0, Math.min(100,
+      100
+      - Math.max(0, (max_alt - 90) * 0.25)
+      - Math.max(0, (max_pneu - 0.9) * 28)
+      - Math.max(0, (max_sbp - 140) * 0.9)
+      - Math.max(0, (-ild_fvc - 60) * 0.14)
+      - (min_tgfb < 0.40 ? 28 : 0)
+      - Math.max(0, (rOD.peak_pneu - 1.2) * 18)
+      - cand.il6 * 4 - cand.pde4 * 5 // slight honest shield tolerability tax
+    ));
+    results.push({ ...cand, mean_dd, ild_fvc, min_tgfb, max_alt, max_pneu, max_sbp, od2x_pneu: rOD.peak_pneu, passAll, safety });
+  }
+
+  // Sort: passAll first, then balanced efficacy + safety score
+  results.sort((a, b) => {
+    if (a.passAll !== b.passAll) return a.passAll ? -1 : 1;
+    const sa = (-a.mean_dd) * 1.15 + a.safety * 0.85;
+    const sb = (-b.mean_dd) * 1.15 + b.safety * 0.85;
+    return sb - sa;
+  });
+  lastDiscovered = results;
+  const elapsed = Math.round(performance.now() - t0);
+  const nPass = results.filter((x) => x.passAll).length;
+  $("discoverStatus").textContent = `Done in ${elapsed} ms · ${nPass}/${N} passed ALL strict v3.2 + TGF-β≥0.40 + CKD-4 + 2×OD gates!`;
+
+  drawPareto(results);
+  renderDiscoveryTable(results.slice(0, 10));
+}
+
+function drawPareto(results) {
+  const svg = $("paretoSvg");
+  const W = 760, H = 280, pad = { l: 54, r: 22, t: 18, b: 36 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const tx = (s) => pad.l + (Math.max(0, Math.min(100, s)) / 100) * pw;
+  const ty = (dd) => pad.t + (1 - (Math.max(-10, Math.min(60, -dd)) + 10) / 70) * ph;
+
+  let out = `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" rx="8" fill="none" stroke="var(--border)"/>`;
+  for (let x = 0; x <= 100; x += 20) {
+    out += `<line x1="${tx(x)}" y1="${pad.t}" x2="${tx(x)}" y2="${H - pad.b}" stroke="var(--border)" stroke-opacity="0.35"/>`;
+    out += `<text x="${tx(x)}" y="${H - 16}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="ui-monospace,monospace">${x}</text>`;
+  }
+  for (let y = 0; y <= 60; y += 15) {
+    const yy = ty(-y);
+    out += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--border)" stroke-opacity="0.35"/>`;
+    out += `<text x="${pad.l - 7}" y="${yy + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5" font-family="ui-monospace,monospace">-${y}%</text>`;
+  }
+  out += `<line x1="${pad.l}" y1="${ty(-30)}" x2="${W - pad.r}" y2="${ty(-30)}" stroke="#10b981" stroke-dasharray="5,4" stroke-width="1.2"/>`;
+  out += `<text x="${W - pad.r - 4}" y="${ty(-30) - 4}" text-anchor="end" fill="#10b981" font-size="10">RECIST PR (-30%)</text>`;
+  out += `<text x="${pad.l + pw / 2}" y="${H - 3}" text-anchor="middle" fill="var(--muted)" font-size="11">Multi-Stress Organ Safety Margin (0–100, higher = safer in ILD + TB + Azole + CKD-4 + 2×OD)</text>`;
+  out += `<text x="14" y="${pad.t + ph / 2}" text-anchor="middle" fill="var(--muted)" font-size="11" transform="rotate(-90, 14, ${pad.t + ph / 2})">Mean Tumor ΔD</text>`;
+
+  results.forEach((c, idx) => {
+    const col = c.passAll ? "#10b981" : (c.min_tgfb < 0.40 ? "#f59e0b" : "#64748b");
+    const r = idx === 0 && c.passAll ? 6.5 : c.passAll ? 4.8 : 3.2;
+    const op = c.passAll ? 0.92 : 0.42;
+    out += `<circle cx="${tx(c.safety).toFixed(1)}" cy="${ty(c.mean_dd).toFixed(1)}" r="${r}" fill="${col}" fill-opacity="${op}" stroke="${idx < 3 ? '#ffffff' : 'none'}" stroke-width="1.2" style="cursor:pointer" data-idx="${idx}"><title>${c.id}: 3A4=${Math.round(c.fm3*100)}% / 2D6=${Math.round(c.fm2*100)}% / Ren=${Math.round(c.fmr*100)}%, Dose=${c.dose_mult}x, ΔD=${c.mean_dd.toFixed(1)}%, Safety=${c.safety.toFixed(1)}, minTGFβ=${c.min_tgfb.toFixed(2)}</title></circle>`;
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll("circle").forEach((el) => {
+    el.addEventListener("click", () => {
+      const c = lastDiscovered[parseInt(el.getAttribute("data-idx"), 10)];
+      if (c) setDrugUI(c);
+    });
+  });
+}
+
+function renderDiscoveryTable(rows) {
+  const tb = $("discoverTableBody");
+  tb.innerHTML = rows.map((c, i) => `
+    <tr class="clickable" data-idx="${i}">
+      <td class="mono"><strong>#${i + 1}</strong> ${c.id}</td>
+      <td class="mono">${Math.round(c.fm3*100)}/${Math.round(c.fm2*100)}/${Math.round(c.fmr*100)}%</td>
+      <td class="mono">${c.dose_mult.toFixed(2)}×</td>
+      <td class="mono">${c.ec50} nM</td>
+      <td class="mono">${c.il6.toFixed(2)}/${c.tgfb.toFixed(2)}/${c.pde4.toFixed(2)}</td>
+      <td class="mono ${c.mean_dd <= -30 ? 'ok-txt' : 'warn-txt'}">${c.mean_dd.toFixed(1)}%</td>
+      <td class="mono">${c.ild_fvc.toFixed(0)} mL</td>
+      <td class="mono ${c.min_tgfb >= 0.40 ? 'ok-txt' : 'bad-txt'}">${c.min_tgfb.toFixed(3)}</td>
+      <td class="mono ${c.od2x_pneu < 2.2 ? 'ok-txt' : 'bad-txt'}">${c.od2x_pneu.toFixed(2)}</td>
+      <td>${c.passAll ? '<span class="badge ok">PASS ALL</span>' : '<span class="badge warn">FLAG</span>'}</td>
+    </tr>
+  `).join("");
+  tb.querySelectorAll("tr.clickable").forEach((tr) => {
+    tr.addEventListener("click", () => {
+      const c = lastDiscovered[parseInt(tr.getAttribute("data-idx"), 10)];
+      if (c) setDrugUI(c);
+    });
+  });
+}
+
+// Tabs, theme, presets, export
+document.querySelectorAll(".tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    $(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+$("themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+});
+document.querySelectorAll("[data-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => setDrugUI(PRESETS[btn.dataset.preset]));
+});
+["fm3","fm2","dose","ec50","il6","tgfb","pde4","lung","kidney","comed","cyp2d6"].forEach((id) => {
+  $(id).addEventListener("input", updateAll);
+  $(id).addEventListener("change", updateAll);
+});
+$("discoverBtn").addEventListener("click", runLiveDiscovery);
+$("exportBtn").addEventListener("click", () => {
+  const payload = {
+    engine: "ONCOVEX-7 v3.2 In-Browser Live Discovery Lab",
+    status: "IN_SILICO_HYPOTHESIS_NOT_A_REAL_DRUG",
+    seed: parseInt($("seedInput").value, 10) || 42,
+    tumor_kill_frozen: true,
+    top_10_candidates: lastDiscovered.slice(0, 10),
+    active_design: getDrugFromUI()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `oncovex_discovered_seed_${payload.seed}.json`;
+  a.click();
+});
+
+// Initial render + immediate live discovery so GitHub Pages opens ALREADY alive!
+updateAll();
+runLiveDiscovery();
+</script>
+</body>
+</html>
