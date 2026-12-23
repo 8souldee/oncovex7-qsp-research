@@ -12,8 +12,11 @@ Thanks for exploring or building on **ONCOVEX-7**! This guide helps future stude
 ## Quick Verification Before Opening a PR
 ```bash
 python3 -m pip install -r requirements.txt
-python3 run_system.py --integrity   # Verifies SHA-256 digests, SVG XML, links & Pages sync (<1s)
-python3 run_system.py --verify      # Runs full 46-test ASME V&V 40 pytest suite (~3 min)
+python3 run_system.py --integrity    # Verifies ONCOVEX-7 SHA-256 digests, SVG XML, links & Pages sync (<1s)
+python3 run_oncovex8.py --status     # Prints ONCOVEX-8 platform & Evidence Registry status
+python3 run_oncovex8.py --validate   # Runs 3-tier Computational / Biological / Experimental validation
+python3 run_oncovex8.py --falsify    # Runs Scientific Falsification Engine (SFE)
+python3 -m pytest tests/ -v          # Runs all ONCOVEX-7 (46) + ONCOVEX-8 (20) tests
 ```
 
 ## Highest-Value Future Upgrades (Roadmap)

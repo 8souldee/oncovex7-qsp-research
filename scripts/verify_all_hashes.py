@@ -39,6 +39,7 @@ def check_json_hashes() -> list[str]:
         ("results/oncovex7_v34_chemistry.json", {"results_hash"}),
         ("docs/cloud_discoveries.json", {"results_hash", "elapsed_sec"}),
         ("results/cloud_discovery_latest.json", {"results_hash", "elapsed_sec"}),
+        ("results/oncovex8_snapshot.json", {"results_hash"}),
         ("v1_baseline/fibrovex_results_v1.json", {"results_hash"}),
     ]
     for rel, drop_keys in targets:
@@ -51,8 +52,11 @@ def check_json_hashes() -> list[str]:
         payload = {k: v for k, v in data.items() if k not in drop_keys}
         if _sha256(payload) != saved:
             errs.append(f"SHA-256 MISMATCH: {rel}")
-    # Also ensure clinical_benchmarks.json parses cleanly
+    # Also ensure clinical_benchmarks.json & ONCOVEX-8 evidence registry parse cleanly
     json.loads((ROOT / "results" / "clinical_benchmarks.json").read_text(encoding="utf-8"))
+    json.loads((ROOT / "results" / "oncovex8_evidence_registry.json").read_text(encoding="utf-8"))
+    if not (ROOT / "results" / "oncovex8_evidence_registry.csv").exists():
+        errs.append("MISSING CSV: results/oncovex8_evidence_registry.csv")
     # Ensure v1_baseline/oncovex7_results_v3.json parses cleanly (known cross-platform drift archive)
     json.loads((ROOT / "v1_baseline" / "oncovex7_results_v3.json").read_text(encoding="utf-8"))
     return errs
@@ -117,7 +121,7 @@ def main() -> None:
     if all_errs:
         print(f"\nIntegrity check FAILED ({len(all_errs)} issue(s)).")
         sys.exit(1)
-    print("\nALL INTEGRITY CHECKS PASSED (11/11 sealed SHA-256 digests, 5/5 SVGs, links, sync, handoff files).")
+    print("\nALL INTEGRITY CHECKS PASSED (12/12 sealed SHA-256 digests, 6/6 SVGs, links, sync, handoff files).")
 
 
 if __name__ == "__main__":

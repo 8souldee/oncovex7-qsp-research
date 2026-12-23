@@ -1,20 +1,63 @@
-# ONCOVEX-7 v3.1 & Candidate ONCOVEX-X — Dual Cancer–Lung QSP-PBPK Lab
+# ONCOVEX-8 — Adaptive Multi-Omics Cancer Digital Twin & Scientific Discovery Platform
+
+*(Evolved directly from **ONCOVEX-7 v2.0–v3.5** — all historical models, sealed JSONs, and 46/46 ONCOVEX-7 tests preserved intact.)*
 
 [![CI Verification](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml/badge.svg)](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![ODE States](https://img.shields.io/badge/active%20ODE%20states-46%2F46-emerald)
-![Validation](https://img.shields.io/badge/14--pt%20gate-13%2F14%20(92.9%25)-brightgreen)
-![Tests](https://img.shields.io/badge/pytest-46%20tests%20(40%2B6%20v3.4)-brightgreen)
+![ODE States](https://img.shields.io/badge/ONCOVEX--8%20ODE%20states-56%2F56%20(7%20organs)-emerald)
+![Tests](https://img.shields.io/badge/pytest-66%20tests%20(46%20OX7%20%2B%2020%20OX8)-brightgreen)
+![Lab Validation](https://img.shields.io/badge/experimental%20validation-NOT%20COMPLETED-red)
+
+<p align="center">
+  <img src="docs/oncovex8_architecture.svg" alt="ONCOVEX-8 Adaptive Multi-Omics Cancer Digital Twin Architecture" width="100%" />
+</p>
+
+> **Scientific Scope & Research Disclaimer:** ONCOVEX-8 is an **in-silico computational oncology research and hypothesis-generation platform**, **NOT** a clinical decision support system, diagnostic tool, or treatment recommendation engine. All virtual patient profiles and default multi-omics matrices are **synthetic (`SYNTHETIC_VIRTUAL_PATIENT`)**. All hypothetical drug compounds (`ONCOVEX-7`, `OX-TKI`, `ONCOVEX-X`, `ONCOVEX-X2`) are **`IN_SILICO_HYPOTHESIS`** concepts — not synthesized, approved, clinically effective, or safe. Modeling code, tests, documentation, and visuals were developed **in collaboration with AI (Google Antigravity)** under human direction and review.
+
+## What's New in ONCOVEX-8 (`v8.0.0`)
+
+| Module | File | Key Capability |
+| :--- | :--- | :--- |
+| **Virtual Cancer Patient Digital Twin** | [`src/oncovex8/virtual_patient.py`](src/oncovex8/virtual_patient.py) | 7 modular biological sub-profiles, synthetic cohort generator, ancestry/comorbidity presets, bootstrap/Mann-Whitney cohort comparison |
+| **Cancer Evolution Engine** | [`src/oncovex8/cancer_evolution.py`](src/oncovex8/cancer_evolution.py) | 4-clone hierarchy (`S`, `P`, `R_acq`, `R_pre`), Logistic/Gompertz/Simeoni growth, TME hypoxia, Shannon/Simpson entropy, continuous vs adaptive dosing |
+| **Multi-Omics Research Module** | [`src/oncovex8/multi_omics.py`](src/oncovex8/multi_omics.py) | 5 omics layers (`EGFR`, `ALK`, `KRAS`, `TP53`, `MET`, `PD-L1`+), external public CSV validator, exploratory Spearman + BH-FDR analysis (no fabricated data) |
+| **Multi-Organ Physiology (7 Organs)** | [`src/oncovex8/multi_organ_pbpk.py`](src/oncovex8/multi_organ_pbpk.py) | **`56/56` active ODEs** (`0.0 L/h` flow closure, `1.17e-13` molar drift) covering **Liver, Kidneys (`eGFR`/`KIM-1`), Lungs, Heart (`SBP`/`QTcF`/`CARD`), Bone Marrow (`ANC`/`PLT`/`HGB`), GI, and CNS** |
+| **Drug Response Framework** | [`src/oncovex8/drug_framework.py`](src/oncovex8/drug_framework.py) | Preserves all ONCOVEX-7 compounds, adds dosing schedules, analytical DDI AUCR screening, and Bliss independence |
+| **Uncertainty Quantification (UQ)** | [`src/oncovex8/uncertainty.py`](src/oncovex8/uncertainty.py) | Scrambled Sobol/LHS/MC sampling, PRCC/Spearman global sensitivity, bootstrap 95% CIs, scenario matrix, robustness sweeps, AIC/BIC-proxy model comparison |
+| **Scientific Falsification Engine (SFE)** | [`src/oncovex8/falsification.py`](src/oncovex8/falsification.py) | Assumption driver risk scores, adversarial contradiction probes, benchmark discrepancy table, evidence-gap report, append-only failed hypothesis ledger (`HYP-001`–`HYP-006`) |
+| **Scientific Evidence Registry** | [`src/oncovex8/evidence_registry.py`](src/oncovex8/evidence_registry.py) | 48 traceable parameters strictly classified into 6 evidence categories (`0` locally wet-lab measured) with JSON/CSV export |
+| **Independent Validation Framework** | [`src/oncovex8/validation.py`](src/oncovex8/validation.py) | Strictly separated Tier A (Computational), Tier B (Biological), and Tier C (Experimental: **`NOT_COMPLETED`**) |
+| **Grounded AI Research Assistant** | [`src/oncovex8/ai_assistant.py`](src/oncovex8/ai_assistant.py) | Offline, zero-hallucination assistant separating established facts, model output + uncertainty, speculation, and missing validation |
+| **11-View Research Dashboard** | [`docs/index.html`](docs/index.html) / [`docs/dashboard.html`](docs/dashboard.html) | Self-contained computational oncology dashboard powered by `results/oncovex8_snapshot.json` |
+
+### Core Documentation Suite
+- [ARCHITECTURE.md](ARCHITECTURE.md) &middot; [MATHEMATICAL_FRAMEWORK.md](MATHEMATICAL_FRAMEWORK.md) &middot; [BIOLOGICAL_ASSUMPTIONS.md](BIOLOGICAL_ASSUMPTIONS.md) &middot; [DATA_SOURCES.md](DATA_SOURCES.md) &middot; [VALIDATION_REPORT.md](VALIDATION_REPORT.md) &middot; [LIMITATIONS.md](LIMITATIONS.md) &middot; [CONTRIBUTING.md](CONTRIBUTING.md) &middot; [CHANGELOG.md](CHANGELOG.md)
+
+### ONCOVEX-8 Quick Start
+```bash
+python3 -m pip install -r requirements.txt
+python3 run_oncovex8.py --status
+python3 run_oncovex8.py --validate
+python3 run_oncovex8.py --falsify
+python3 run_oncovex8.py --evidence
+python3 run_oncovex8.py --evolution
+python3 run_oncovex8.py --ask "What are the unsupported assumptions?"
+python3 -m pytest tests/ -v          # Runs all 66 tests (46 ONCOVEX-7 + 20 ONCOVEX-8)
+```
+
+---
+
+## Preserved ONCOVEX-7 Heritage (`v2.0` → `v3.5`)
 
 <p align="center">
   <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
 </p>
 
-> **🚀 Live Auto-Evolving Discovery Engine (LIVE!):** Open [**`https://8souldee.github.io/oncovex7-qsp-research/`**](https://8souldee.github.io/oncovex7-qsp-research/) — **every visit and every cycle generates a brand-new random seed**, running **continuous evolutionary search** (50% fresh exploration + 50% mutating Hall-of-Fame winners across **1,280 real-time `v3.2` ODE sims** per cycle), **plus the new animated Chemistry & Virtual Mixing tab**! GitHub Actions also runs the full **46-state Python `SciPy BDF` cloud engine every day at 07:30 AM IST** ([`docs/cloud_discoveries.json`](docs/cloud_discoveries.json)).
+> **Live Web Lab:** [**`https://8souldee.github.io/oncovex7-qsp-research/`**](https://8souldee.github.io/oncovex7-qsp-research/) — GitHub Actions also runs the full **46-state Python `SciPy BDF` cloud engine every day at 07:30 AM IST** ([`docs/cloud_discoveries.json`](docs/cloud_discoveries.json)).
 
 Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — plus the redesigned **in-silico candidate profile `ONCOVEX-X2`** (`15/18/67` renal/UGT metabolic fix + `IL-6R` + **gentle `TGF-β=0.15`** + `PDE4B` lung shield) coupled inside a **46-state dual cancer–lung fibrosis (`E_ALV / M_FIB / C_ECM / FVC / TGF-β`) engine**.
 
-> **Scientific Scope & AI Collaboration Disclosure:** This is an **independent student open-source research project** (not affiliated with any company or institution) — an **in-silico hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks, **not** a synthesized drug, clinical candidate, DIY mixing recipe, or medical advice. Modeling code, automated tests, literature synthesis, documentation, and visuals were developed **in collaboration with AI (Google Antigravity)** under human-directed curiosity and review. See [docs/PHYSICS_AND_MATH_SPEC.md](docs/PHYSICS_AND_MATH_SPEC.md), [docs/VIRTUAL_CHEM_AND_INGREDIENTS.md](docs/VIRTUAL_CHEM_AND_INGREDIENTS.md), [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md), [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md), [docs/NATURE_INSPIRED_TARGETS.md](docs/NATURE_INSPIRED_TARGETS.md), and [docs/index.html](docs/index.html).
+> See [docs/PHYSICS_AND_MATH_SPEC.md](docs/PHYSICS_AND_MATH_SPEC.md), [docs/VIRTUAL_CHEM_AND_INGREDIENTS.md](docs/VIRTUAL_CHEM_AND_INGREDIENTS.md), [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md), [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md), [docs/NATURE_INSPIRED_TARGETS.md](docs/NATURE_INSPIRED_TARGETS.md), and [docs/index.html](docs/index.html).
 
 ---
 

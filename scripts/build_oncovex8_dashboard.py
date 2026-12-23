@@ -1,0 +1,1100 @@
+#!/usr/bin/env python3
+"""
+Builds the self-contained 11-view ONCOVEX-8 Scientific Research Dashboard
+into docs/index.html and copies it byte-identically to docs/dashboard.html.
+Embeds the real Python SciPy BDF snapshot from results/oncovex8_snapshot.json
+so the dashboard works seamlessly on GitHub Pages and offline.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAP_PATH = ROOT / "results" / "oncovex8_snapshot.json"
+OUT_INDEX = ROOT / "docs" / "index.html"
+OUT_DASH = ROOT / "docs" / "dashboard.html"
+
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONCOVEX-8 · Multi-Omics Cancer Digital Twin &amp; Discovery Platform</title>
+  <style>
+    :root {
+      --bg: #080d16;
+      --bg-elev: #0e1624;
+      --card: #121c2e;
+      --card-2: #162238;
+      --border: #24324c;
+      --fg: #e5ecf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --info: #818cf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-elev: #ebeef5;
+      --card: #ffffff;
+      --card-2: #f8fafd;
+      --border: #d4dce9;
+      --fg: #0f172a;
+      --muted: #475569;
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.10);
+      --ok: #047857;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --info: #4338ca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app { max-width: 1380px; margin: 0 auto; padding: 14px 16px 48px; }
+    .scope-bar {
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.38rem; letter-spacing: -0.02em; font-weight: 700; }
+    .subtitle { margin: 4px 0 8px; color: var(--muted); font-size: 0.87rem; max-width: 780px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; font-family: var(--mono);
+      padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--fg);
+      white-space: nowrap;
+    }
+    .pill.ok { border-color: rgba(16,185,129,.45); color: var(--ok); }
+    .pill.warn { border-color: rgba(245,158,11,.45); color: var(--warn); }
+    .pill.bad { border-color: rgba(239,68,68,.45); color: var(--bad); }
+    .pill.accent { border-color: rgba(56,189,248,.45); color: var(--accent); }
+    .pill.info { border-color: rgba(129,140,248,.45); color: var(--info); }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--fg); font-weight: 600; font-size: 12px; padding: 6px 12px;
+      border-radius: 8px; font-family: var(--sans);
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #04101d; border-color: var(--accent); }
+    nav.tabs {
+      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      cursor: pointer; white-space: nowrap; padding: 7px 11px; border-radius: 7px 7px 0 0;
+      border: 1px solid transparent; border-bottom: none;
+      background: transparent; color: var(--muted); font-weight: 600; font-size: 12px;
+      font-family: var(--sans);
+    }
+    .tab:hover { color: var(--fg); background: var(--bg-elev); }
+    .tab.active {
+      background: var(--card); color: var(--accent);
+      border-color: var(--border); border-bottom-color: var(--card);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; gap: 12px; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .g4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 8px; font-size: 13.5px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .card h3 {
+      margin: 12px 0 6px; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted);
+    }
+    .kpi {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-family: var(--mono); font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      padding: 6px 8px; border-bottom: 1px solid var(--border);
+      text-align: left; vertical-align: top;
+    }
+    th {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); font-weight: 600; background: var(--bg-elev);
+      position: sticky; top: 0;
+    }
+    td.num, th.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .ok-t { color: var(--ok); }
+    .warn-t { color: var(--warn); }
+    .bad-t { color: var(--bad); }
+    .chart-box {
+      width: 100%; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px; overflow: hidden;
+    }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+    .field { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--muted); }
+    input[type="text"], input[type="number"], select, textarea {
+      background: var(--bg-elev); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 9px; font-size: 12px; font-family: var(--sans);
+    }
+    textarea { width: 100%; font-family: var(--mono); resize: vertical; }
+    .callout {
+      border-left: 3px solid var(--accent); background: var(--accent-soft);
+      padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 12px; margin: 8px 0;
+    }
+    .callout.warn { border-left-color: var(--warn); background: rgba(245,158,11,.10); }
+    .callout.bad { border-left-color: var(--bad); background: rgba(239,68,68,.10); }
+    .callout.ok { border-left-color: var(--ok); background: rgba(16,185,129,.10); }
+    .bar-track {
+      height: 8px; border-radius: 4px; background: var(--bg-elev);
+      border: 1px solid var(--border); overflow: hidden; min-width: 80px;
+    }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .swatch { width: 10px; height: 3px; display: inline-block; border-radius: 2px; }
+    footer {
+      margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .ai-log { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; }
+    .ai-msg { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .ai-msg ul { margin: 4px 0 6px 18px; padding: 0; }
+    .svg-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+    .svg-gallery img { width: 100%; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="scope-bar">
+    <span>IN-SILICO COMPUTATIONAL ONCOLOGY RESEARCH PLATFORM &mdash; NOT A CLINICAL TREATMENT RECOMMENDATION SYSTEM</span>
+    <span>ALL VIRTUAL PATIENTS &amp; DEFAULT OMICS ARE SYNTHETIC &middot; HYPOTHETICAL COMPOUNDS ARE NOT SYNTHESIZED OR APPROVED</span>
+  </div>
+
+  <header>
+    <div>
+      <h1>ONCOVEX-8 &middot; Adaptive Multi-Omics Cancer Digital Twin Lab</h1>
+      <p class="subtitle">
+        Evolution of ONCOVEX-7 (v2.0&ndash;v3.5) into a 56-state, 7-organ QSP-PBPK, multi-omics, tumour-evolution,
+        uncertainty-quantification, scientific-falsification, and evidence-tracking research environment.
+      </p>
+      <div class="meta-row" id="header-badges"></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn" id="theme-toggle" type="button">Light / Dark</button>
+      <button class="btn primary" id="export-json-btn" type="button">Export Snapshot JSON</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="main-tabs">
+    <button class="tab active" data-tab="overview" type="button">1. Overview</button>
+    <button class="tab" data-tab="patients" type="button">2. Virtual Patients</button>
+    <button class="tab" data-tab="evolution" type="button">3. Tumour Evolution</button>
+    <button class="tab" data-tab="omics" type="button">4. Multi-Omics</button>
+    <button class="tab" data-tab="organs" type="button">5. Multi-Organ PBPK</button>
+    <button class="tab" data-tab="drug" type="button">6. Drug &amp; QSP</button>
+    <button class="tab" data-tab="uq" type="button">7. Uncertainty (UQ)</button>
+    <button class="tab" data-tab="sfe" type="button">8. Falsification (SFE)</button>
+    <button class="tab" data-tab="evidence" type="button">9. Evidence Registry</button>
+    <button class="tab" data-tab="validation" type="button">10. Validation</button>
+    <button class="tab" data-tab="assistant" type="button">11. AI Assistant</button>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section id="tab-overview" class="panel active"></section>
+  <!-- 2. VIRTUAL PATIENTS -->
+  <section id="tab-patients" class="panel"></section>
+  <!-- 3. TUMOUR EVOLUTION -->
+  <section id="tab-evolution" class="panel"></section>
+  <!-- 4. MULTI-OMICS -->
+  <section id="tab-omics" class="panel"></section>
+  <!-- 5. MULTI-ORGAN PBPK -->
+  <section id="tab-organs" class="panel"></section>
+  <!-- 6. DRUG & QSP -->
+  <section id="tab-drug" class="panel"></section>
+  <!-- 7. UNCERTAINTY QUANTIFICATION -->
+  <section id="tab-uq" class="panel"></section>
+  <!-- 8. SCIENTIFIC FALSIFICATION ENGINE -->
+  <section id="tab-sfe" class="panel"></section>
+  <!-- 9. EVIDENCE REGISTRY -->
+  <section id="tab-evidence" class="panel"></section>
+  <!-- 10. INDEPENDENT VALIDATION -->
+  <section id="tab-validation" class="panel"></section>
+  <!-- 11. AI RESEARCH ASSISTANT -->
+  <section id="tab-assistant" class="panel"></section>
+
+  <footer>
+    <span id="footer-meta">ONCOVEX-8 v8.0.0 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span>
+      Docs:
+      <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
+      <a href="VIRTUAL_CHEM_AND_INGREDIENTS.md">Virtual Chemistry</a> &middot;
+      <a href="CONFERENCE_RESEARCH_BRIEF.md">Research Brief</a> &middot;
+      <a href="2026_CANCER_LUNG_UPDATES.md">2026 Updates</a> &middot;
+      <a href="https://github.com/8souldee/oncovex7-qsp-research">Source Repo</a>
+    </span>
+  </footer>
+</div>
+
+<script id="oncovex8-data" type="application/json">__SNAPSHOT_JSON__</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
+  const R = DATA.results;
+  const UQ = DATA.uncertainty;
+  const VAL = DATA.validation;
+  const CFG = DATA.config;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = (v, d=2) => (typeof v === "number" && Number.isFinite(v)) ? v.toFixed(d) : String(v ?? "n/a");
+  const statusPill = (ok, yes="PASS", no="FLAG") => `<span class="pill ${ok ? 'ok' : 'bad'}">${ok ? yes : no}</span>`;
+
+  // Simple SVG multi-line chart builder (scientific axes, zero gimmicks)
+  function lineChart(series, xVals, opts={}) {
+    const w = opts.width || 620, h = opts.height || 230;
+    const pad = { l: 48, r: 16, t: 14, b: 28 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const allY = series.flatMap(s => s.data.filter(Number.isFinite));
+    if (opts.refLine !== undefined) allY.push(opts.refLine);
+    let ymin = opts.ymin !== undefined ? opts.ymin : Math.min(...allY);
+    let ymax = opts.ymax !== undefined ? opts.ymax : Math.max(...allY);
+    if (ymax === ymin) { ymax += 1; ymin -= 1; }
+    const ypad = (ymax - ymin) * 0.08;
+    if (opts.ymin === undefined) ymin -= ypad;
+    if (opts.ymax === undefined) ymax += ypad;
+    const xmin = xVals[0], xmax = xVals[xVals.length - 1] || 1;
+    const sx = x => pad.l + ((x - xmin) / (xmax - xmin || 1)) * iw;
+    const sy = y => pad.t + ih - ((y - ymin) / (ymax - ymin || 1)) * ih;
+
+    let grid = "";
+    for (let i = 0; i <= 4; i++) {
+      const yv = ymin + (ymax - ymin) * (i / 4);
+      const yy = sy(yv);
+      grid += `<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="currentColor" stroke-opacity="0.12" />`;
+      grid += `<text x="${pad.l-6}" y="${yy+3}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">${yv.toFixed(Math.abs(yv)<10?2:0)}</text>`;
+    }
+    for (let i = 0; i <= 4; i++) {
+      const xv = xmin + (xmax - xmin) * (i / 4);
+      const xx = sx(xv);
+      grid += `<text x="${xx}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${Math.round(xv)}${opts.xUnit||'d'}</text>`;
+    }
+    let refSvg = "";
+    if (opts.refLine !== undefined) {
+      const ry = sy(opts.refLine);
+      refSvg = `<line x1="${pad.l}" y1="${ry}" x2="${w-pad.r}" y2="${ry}" stroke="#ef4444" stroke-dasharray="4,3" stroke-width="1.2"/>` +
+               `<text x="${w-pad.r-4}" y="${ry-4}" text-anchor="end" font-size="9.5" fill="#ef4444" font-family="var(--mono)">${esc(opts.refLabel||'threshold')}</text>`;
+    }
+    const paths = series.map(s => {
+      const d = s.data.map((y, idx) => `${idx===0?'M':'L'}${sx(xVals[idx]).toFixed(1)},${sy(y).toFixed(1)}`).join(" ");
+      return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||1.8}" ${s.dash?`stroke-dasharray="${s.dash}"`:""}/>`;
+    }).join("");
+    const legend = `<div class="legend">${series.map(s => `<span><i class="swatch" style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div>`;
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}" role="img">${grid}${refSvg}${paths}</svg>${legend}</div>`;
+  }
+
+  // Header & Footer
+  const gate = R.conservation_gate_v8;
+  document.getElementById("header-badges").innerHTML = [
+    `<span class="pill accent">v${esc(DATA.version)}</span>`,
+    `<span class="pill ok">${gate.active_states}/${gate.n_states} ODE States Active</span>`,
+    `<span class="pill ok">Flow Error ${gate.flow_closure_error_L_h.toFixed(1)} L/h</span>`,
+    `<span class="pill ok">Molar Drift ${gate.molar_drift_72h.toExponential(2)}</span>`,
+    `<span class="pill info">${esc(CFG.experiment_id)}</span>`,
+    `<span class="pill warn">Seed ${CFG.random_seed}</span>`,
+    `<span class="pill bad">Lab Validation: NOT COMPLETED</span>`
+  ].join("");
+  document.getElementById("footer-meta").textContent =
+    `ONCOVEX-8 v${DATA.version} · Experiment ${CFG.experiment_id} · Git ${CFG.git_commit} · SHA-256 ${DATA.results_hash.slice(0,16)}...`;
+
+  // Theme & Export
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+  });
+  document.getElementById("export-json-btn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `oncovex8_snapshot_${CFG.experiment_id}.json`;
+    a.click();
+  });
+
+  // Tab switching
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ---------------- 1. OVERVIEW ----------------
+  const cin = R.virtual_populations.central_indian.summary;
+  const eur = R.virtual_populations.european_default.summary;
+  const evSum = R.evidence_registry.summary;
+  const sfe = R.falsification;
+  document.getElementById("tab-overview").innerHTML = `
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">Active ODE States (7 Organs)</div><div class="kpi-val ok-t">${gate.active_states} / ${gate.n_states}</div><div class="kpi-sub">Upgraded from 46 (ONCOVEX-7 v3.3)</div></div>
+      <div class="kpi"><div class="kpi-label">ONCOVEX-X2 7-Organ Win (CIN)</div><div class="kpi-val">${fmt(cin.seven_organ_win_pct_95ci.estimate,1)}%</div><div class="kpi-sub">95% CI: ${fmt(cin.seven_organ_win_pct_95ci.low,1)}–${fmt(cin.seven_organ_win_pct_95ci.high,1)}% (n=${cin.n})</div></div>
+      <div class="kpi"><div class="kpi-label">Evidence Registry</div><div class="kpi-val">${evSum.total_parameters} params</div><div class="kpi-sub">${evSum.anchored_pct}% ext. anchored · ${evSum.experimental_measurements_count} lab-measured</div></div>
+      <div class="kpi"><div class="kpi-label">SFE Contradictions Triggered</div><div class="kpi-val warn-t">${sfe.contradictions_triggered_count} / ${sfe.contradictory_scenarios.length}</div><div class="kpi-sub">${sfe.discrepancies_flagged_count} benchmark discrepancies flagged</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Platform Architecture &amp; Reproducibility</h2>
+        <p class="muted" style="margin-top:0;">${esc(DATA.disclaimer)}</p>
+        <table>
+          <tr><th>Field</th><th>Value</th></tr>
+          <tr><td>Experiment ID</td><td class="mono">${esc(CFG.experiment_id)}</td></tr>
+          <tr><td>Random Seed</td><td class="mono">${CFG.random_seed}</td></tr>
+          <tr><td>Dataset Version</td><td class="mono">${esc(CFG.dataset_version)}</td></tr>
+          <tr><td>Git Commit</td><td class="mono">${esc(CFG.git_commit)}</td></tr>
+          <tr><td>Canonical SHA-256</td><td class="mono" style="word-break:break-all;font-size:10.5px;">${esc(DATA.results_hash)}</td></tr>
+          <tr><td>Solver</td><td class="mono">SciPy BDF (conservation rtol=1e-10, atol=1e-14)</td></tr>
+          <tr><td>Runtime</td><td class="mono">${R.elapsed_sec} s (real ODE integration)</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Honest Limitations &amp; Validation Maturity</h2>
+        <div class="callout bad"><strong>Overall Maturity:</strong> ${esc(VAL.overall_maturity)}</div>
+        <ul style="margin:6px 0 0 18px;padding:0;font-size:12px;">
+          ${DATA.limitations.map(l => `<li style="margin-bottom:4px;">${esc(l)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <h2>Preserved ONCOVEX-7 Heritage Visuals (v2.0 &rarr; v3.4)</h2>
+      <div class="svg-gallery">
+        <div><img src="system_v33_overview.svg" alt="v3.3 Overview"/><div class="muted" style="font-size:11px;margin-top:3px;">ONCOVEX-7 v3.3 46-state benchmark</div></div>
+        <div><img src="survival_curve.svg" alt="Survival Curve"/><div class="muted" style="font-size:11px;margin-top:3px;">v3.0 24-month OS/PFS model vs benchmarks</div></div>
+        <div><img src="oncovex_x_comparison.svg" alt="ONCOVEX-X Scorecard"/><div class="muted" style="font-size:11px;margin-top:3px;">v3.1 dual cancer-lung scorecard</div></div>
+      </div>
+    </div>`;
+
+  // ---------------- 2. VIRTUAL PATIENTS ----------------
+  const vpComp = R.virtual_populations.comparison;
+  const vpRows = Object.entries(vpComp.comparisons).map(([m, c]) => `
+    <tr>
+      <td class="mono">${esc(m)}</td>
+      <td class="num">${fmt(c.CENTRAL_INDIAN_mean,2)} (${fmt(c.CENTRAL_INDIAN_median,2)})</td>
+      <td class="num">${fmt(c.EUROPEAN_DEFAULT_mean,2)} (${fmt(c.EUROPEAN_DEFAULT_median,2)})</td>
+      <td class="num">${fmt(c.mean_diff_b_minus_a,2)}</td>
+      <td class="num">[${fmt(c.bootstrap_95ci_low,2)}, ${fmt(c.bootstrap_95ci_high,2)}]</td>
+      <td class="num">${fmt(c.mann_whitney_p,4)}</td>
+    </tr>`).join("");
+  const sampleVPs = R.virtual_populations.central_indian.sample_patients;
+  const vpCardRows = sampleVPs.map(p => `
+    <tr>
+      <td class="mono">${esc(p.patient_id)}</td>
+      <td>${p.age_yr}${esc(p.sex)} · ${p.pk.bw_kg}kg</td>
+      <td class="mono">${p.genomics.cyp2d6_activity_score} / ${p.genomics.cyp3a4_base_activity}</td>
+      <td>${p.organs.is_ild_comorbid?'<span class="pill warn">ILD</span>':'<span class="pill ok">Normal</span>'} eGFR=${p.organs.renal_rel}</td>
+      <td>${esc(p.metabolism.comedication)}</td>
+      <td>PD-L1 ${p.immune.pdl1_tps_pct}% · IL-6 ${p.immune.il6_base_pg_ml}</td>
+      <td><span class="pill info">SYNTHETIC</span></td>
+    </tr>`).join("");
+  document.getElementById("tab-patients").innerHTML = `
+    <div class="callout warn"><strong>Data Origin Guarantee:</strong> Every profile below is strictly labeled <code>SYNTHETIC_VIRTUAL_PATIENT</code>. p-values reflect synthetic sample size (n=${vpComp.n_a} vs n=${vpComp.n_b}), not clinical trial findings.</div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Synthetic Population Comparison: Central Indian vs European Default (ONCOVEX-X2 + Auto-Rx)</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Metric</th><th class="num">Central Indian Mean (Med)</th><th class="num">European Mean (Med)</th><th class="num">Diff (EU&minus;IN)</th><th class="num">Bootstrap 95% CI</th><th class="num">Mann-Whitney p</th></tr>
+        ${vpRows}
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Sample Synthetic Digital Twins (Central Indian Cohort Preview)</h2>
+      <div class="table-wrap"><table>
+        <tr><th>ID</th><th>Demo / BW</th><th>CYP2D6 AS / 3A4</th><th>Lung &amp; Kidney</th><th>Co-Med</th><th>Immune</th><th>Origin</th></tr>
+        ${vpCardRows}
+      </table></div>
+    </div>`;
+
+  // ---------------- 3. TUMOUR EVOLUTION ----------------
+  const evo = R.cancer_evolution;
+  const evoRunCont = evo.runs.continuous;
+  const evoRunAdap = evo.runs.adaptive;
+  const evoDays = evoRunCont.timeseries.day;
+  const evoSumRows = Object.entries(evo.summary).map(([s, m]) => `
+    <tr>
+      <td class="mono">${esc(s)}</td>
+      <td class="num">${fmt(m.drug_on_fraction*100,1)}%</td>
+      <td class="num">${fmt(m.nadir_diameter_change_pct,1)}%</td>
+      <td class="num">${fmt(m.end_diameter_change_pct,1)}%</td>
+      <td class="num">${fmt(m.final_resistant_fraction*100,1)}%</td>
+      <td class="num">${m.time_to_resistance_50pct_days ?? '—'}</td>
+      <td class="num">${m.time_to_progression_days ?? '—'}</td>
+      <td class="num">${fmt(m.final_shannon_entropy,3)}</td>
+    </tr>`).join("");
+  document.getElementById("tab-evolution").innerHTML = `
+    <div class="callout"><strong>Hypothesis Note:</strong> ${esc(evo.runs.continuous.disclaimer)}</div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>4-Clone Dynamics: Continuous Treatment (360 d)</h2>
+        ${lineChart([
+          { label: "Sensitive (S)", data: evoRunCont.timeseries.S_cm3, color: "#38bdf8" },
+          { label: "Persister (P)", data: evoRunCont.timeseries.P_cm3, color: "#f59e0b" },
+          { label: "Resistant (R_acq)", data: evoRunCont.timeseries.R_acq_cm3, color: "#ef4444" },
+          { label: "Resistant (R_pre)", data: evoRunCont.timeseries.R_pre_cm3, color: "#a855f7" },
+          { label: "Total Volume", data: evoRunCont.timeseries.total_cm3, color: "#10b981", dash: "4,3" },
+        ], evoDays, { ymin: 0 })}
+      </div>
+      <div class="card">
+        <h2>Continuous vs Adaptive Resistance Fraction &amp; Entropy</h2>
+        ${lineChart([
+          { label: "Continuous R-frac", data: evoRunCont.timeseries.resistant_fraction, color: "#ef4444" },
+          { label: "Adaptive R-frac", data: evoRunAdap.timeseries.resistant_fraction, color: "#10b981" },
+          { label: "Continuous Shannon H", data: evoRunCont.timeseries.shannon_entropy, color: "#38bdf8", dash: "4,2" },
+          { label: "Adaptive Shannon H", data: evoRunAdap.timeseries.shannon_entropy, color: "#f59e0b", dash: "4,2" },
+        ], evoDays, { ymin: 0 })}
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Strategy Comparison Summary (Logistic Competition, K=220 cm&sup3;)</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Schedule</th><th class="num">Drug On</th><th class="num">Nadir &Delta;D</th><th class="num">End &Delta;D</th><th class="num">Final R%</th><th class="num">T<sub>R&gt;50%</sub> (d)</th><th class="num">TTP (d)</th><th class="num">Entropy H</th></tr>
+          ${evoSumRows}
+        </table></div>
+      </div>
+      <div class="card">
+        <h2>Documented Mathematical Assumptions</h2>
+        <ul style="margin:4px 0 0 18px;padding:0;font-size:12px;">
+          ${evo.assumptions.map(a => `<li style="margin-bottom:5px;">${esc(a)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <h2>Interactive Live 4-Clone Evolution Sandbox (Client-Side RK4) <span class="pill accent">REAL-TIME</span></h2>
+      <div class="ctrl-row">
+        <label class="field">Schedule<select id="evo-sched"><option value="continuous">Continuous</option><option value="intermittent">Intermittent (2w/1w)</option><option value="adaptive" selected>Adaptive (pause 50%, resume 100%)</option><option value="none">Untreated</option></select></label>
+        <label class="field">Growth Model<select id="evo-gm"><option value="logistic" selected>Logistic</option><option value="gompertz">Gompertz</option></select></label>
+        <label class="field">Resistant Fitness Cost (%)<input type="number" id="evo-fc" value="18" min="0" max="60" style="width:74px;"/></label>
+        <label class="field">Kill Multiplier<input type="number" id="evo-kill" value="1.0" min="0.2" max="2.5" step="0.1" style="width:74px;"/></label>
+        <label class="field">Hypoxia Penalty<input type="number" id="evo-hyp" value="0.35" min="0.05" max="0.85" step="0.05" style="width:74px;"/></label>
+        <label class="field">Plasticity Mult<input type="number" id="evo-pl" value="3.0" min="0.5" max="10" step="0.5" style="width:74px;"/></label>
+        <button class="btn primary" id="evo-run-btn" type="button">Run 360-Day RK4</button>
+      </div>
+      <div id="evo-live-kpi" class="grid g4" style="margin-bottom:8px;"></div>
+      <div id="evo-live-chart"></div>
+    </div>`;
+  function runLiveEvo() {
+    const sched = document.getElementById("evo-sched").value;
+    const gm = document.getElementById("evo-gm").value;
+    const fc = Math.max(0, Math.min(0.8, (+document.getElementById("evo-fc").value || 0) / 100));
+    const km = Math.max(0.1, +document.getElementById("evo-kill").value || 1.0);
+    const hyp = Math.max(0.05, Math.min(0.9, +document.getElementById("evo-hyp").value || 0.35));
+    const plm = Math.max(0.1, +document.getElementById("evo-pl").value || 3.0);
+    const v0 = 35.0, K = 220.0, rS = 0.0110, rP = 0.0040, rRa = rS * (1 - fc), rRp = rS * (1 - fc - 0.04);
+    let s = v0*0.935, p = v0*0.050, ra = v0*0.005, rp = v0*0.010;
+    let on = true, onDays = 0, tR50 = null;
+    const days = [0], arrS = [s], arrP = [p], arrR = [ra+rp], arrT = [s+p+ra+rp];
+    function deriv(st, act) {
+      const [cs, cp, cra, crp] = st.map(v => Math.max(0, v));
+      const vt = cs + cp + cra + crp;
+      const gf = gm === "logistic" ? Math.max(0, 1 - vt / K) : Math.max(0, Math.log(K / Math.max(1e-6, vt)) / (Math.log(K / v0) + 1.5));
+      const pen = Math.max(0.35, 1 - 0.25 * hyp * (vt / (vt + 18)));
+      const kT = act * km * 0.022 * pen, kI = act * km * 0.011 * 0.85;
+      const mSP = 3e-4 * (1 + plm * act), mPS = 4e-5 * (act < 0.5 ? 1.5 : 0.5), mPR = 4.5e-5 * (1 + 0.8 * act);
+      return [
+        rS*gf*cs - (kT+kI)*cs - mSP*cs + mPS*cp,
+        rP*gf*cp + mSP*cs - (mPS+mPR)*cp - 0.2*(kT+kI)*cp,
+        rRa*gf*cra + mPR*cp - (0.04*kT+0.3*kI)*cra,
+        rRp*gf*crp - (0.04*kT+0.3*kI)*crp,
+      ];
+    }
+    const dt = 0.5;
+    for (let d = 0; d < 360; d++) {
+      const vt = s+p+ra+rp;
+      let act = 0;
+      if (sched === "continuous") act = 1;
+      else if (sched === "intermittent") act = (d % 21) < 14 ? 1 : 0;
+      else if (sched === "adaptive") {
+        if (on && vt <= 0.5 * v0) on = false;
+        else if (!on && vt >= v0) on = true;
+        act = on ? 1 : 0;
+      }
+      if (act > 0.5) onDays++;
+      let st = [s, p, ra, rp];
+      for (let sub = 0; sub < 2; sub++) {
+        const k1 = deriv(st, act);
+        const k2 = deriv(st.map((v,i)=>v+0.5*dt*k1[i]), act);
+        const k3 = deriv(st.map((v,i)=>v+0.5*dt*k2[i]), act);
+        const k4 = deriv(st.map((v,i)=>v+dt*k3[i]), act);
+        st = st.map((v,i)=>Math.max(0, v + (dt/6)*(k1[i]+2*k2[i]+2*k3[i]+k4[i])));
+      }
+      [s, p, ra, rp] = st;
+      const tot = s+p+ra+rp;
+      const rf = (ra+rp) / Math.max(1e-9, tot);
+      if (tR50 === null && rf >= 0.5) tR50 = d+1;
+      if ((d+1) % 3 === 0) { days.push(d+1); arrS.push(s); arrP.push(p); arrR.push(ra+rp); arrT.push(tot); }
+    }
+    const endDD = 100 * (Math.pow(arrT[arrT.length-1]/v0, 1/3) - 1);
+    const endRF = 100 * (arrR[arrR.length-1] / Math.max(1e-9, arrT[arrT.length-1]));
+    document.getElementById("evo-live-kpi").innerHTML = [
+      `<div class="kpi"><div class="kpi-label">End &Delta;D (360 d)</div><div class="kpi-val">${endDD.toFixed(1)}%</div></div>`,
+      `<div class="kpi"><div class="kpi-label">Final Resistant %</div><div class="kpi-val ${endRF>50?'bad-t':'ok-t'}">${endRF.toFixed(1)}%</div></div>`,
+      `<div class="kpi"><div class="kpi-label">Time to R &gt; 50%</div><div class="kpi-val">${tR50 ?? '>360'} d</div></div>`,
+      `<div class="kpi"><div class="kpi-label">Drug-On Days</div><div class="kpi-val">${onDays} / 360</div></div>`,
+    ].join("");
+    document.getElementById("evo-live-chart").innerHTML = lineChart([
+      { label: "Sensitive (S)", data: arrS, color: "#38bdf8" },
+      { label: "Persister (P)", data: arrP, color: "#f59e0b" },
+      { label: "Total Resistant (R_acq + R_pre)", data: arrR, color: "#ef4444" },
+      { label: "Total Tumour (cm³)", data: arrT, color: "#10b981", dash: "4,3" },
+    ], days, { ymin: 0 });
+  }
+  document.getElementById("evo-run-btn").addEventListener("click", runLiveEvo);
+  ["evo-sched","evo-gm","evo-fc","evo-kill","evo-hyp","evo-pl"].forEach(id => document.getElementById(id).addEventListener("input", runLiveEvo));
+  runLiveEvo();
+
+  // ---------------- 4. MULTI-OMICS ----------------
+  const om = R.multi_omics;
+  const omRows = om.sample_profiles.map((p, idx) => {
+    const mod = om.sample_modulators[idx];
+    return `<tr>
+      <td class="mono">${esc(p.sample_id)}</td>
+      <td class="mono">${esc(p.genomics.EGFR)} / ${esc(p.genomics.ALK)} / ${esc(p.genomics.KRAS)} / ${esc(p.genomics.TP53)} / ${esc(p.genomics.MET)}</td>
+      <td class="num">${p.proteomics.PD_L1_TPS_pct}%</td>
+      <td class="num">${p.genomics.TMB_mut_Mb}</td>
+      <td class="num">${p.transcriptomics.IFNG_T_CELL_z}</td>
+      <td class="num">${p.epigenomics.PDL1_promoter_methyl}</td>
+      <td class="num">${p.metabolomics.lactate_mM} mM</td>
+      <td class="num">${mod.tki_sensitivity_mult}&times; / ${mod.immune_sensitivity_mult}&times;</td>
+    </tr>`;
+  }).join("");
+  const corrRows = om.correlations_vs_dD.map(c => `
+    <tr>
+      <td class="mono">${esc(c.marker)}</td>
+      <td class="num">${fmt(c.spearman_rho,3)}</td>
+      <td class="num">${fmt(c.p_raw,4)}</td>
+      <td class="num">${fmt(c.fdr_q,4)}</td>
+      <td><span class="pill warn">HYPOTHESIS ONLY</span></td>
+    </tr>`).join("");
+  document.getElementById("tab-omics").innerHTML = `
+    <div class="callout warn"><strong>No Fabricated Datasets:</strong> Profiles below are <code>is_synthetic: true</code> mock multi-omics layers demonstrating software integration across Genomics, Transcriptomics, Proteomics, Epigenomics, and Metabolomics. Biomarker associations are exploratory, NOT independently validated discoveries.</div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>5-Layer Multi-Omics Matrix (Synthetic Cohort Preview)</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Sample</th><th>EGFR / ALK / KRAS / TP53 / MET</th><th class="num">PD-L1</th><th class="num">TMB</th><th class="num">IFN&gamma; z</th><th class="num">PD-L1 Meth</th><th class="num">Lactate</th><th class="num">Mod (TKI / IMM)</th></tr>
+        ${omRows}
+      </table></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Exploratory Spearman Correlations vs Tumour &Delta;D (BH-FDR)</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Marker</th><th class="num">Spearman &rho;</th><th class="num">p (raw)</th><th class="num">FDR q</th><th>Status</th></tr>
+          ${corrRows}
+        </table></div>
+      </div>
+      <div class="card">
+        <h2>Public Dataset CSV Schema Validator (TCGA / CPTAC / DepMap-style)</h2>
+        <p class="muted" style="margin-top:0;font-size:11.5px;">Paste CSV rows with header <code>sample_id,EGFR,PD_L1_TPS_pct,TMB_mut_Mb,sIL6_pg_mL</code> to validate locally (missing/invalid rows flagged, never fabricated).</p>
+        <textarea id="omics-csv-in" rows="4">sample_id,EGFR,PD_L1_TPS_pct,TMB_mut_Mb,sIL6_pg_mL
+EXT-001,WT,65,11.4,7.2
+EXT-002,MUT,150,8.1,bad_val</textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+          <button class="btn primary" id="validate-csv-btn" type="button">Validate CSV Schema</button>
+          <span id="csv-val-out" class="mono" style="font-size:11.5px;"></span>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById("validate-csv-btn").addEventListener("click", () => {
+    const lines = document.getElementById("omics-csv-in").value.trim().split(/\r?\n/);
+    if (lines.length < 2) { document.getElementById("csv-val-out").textContent = "Need header + >=1 row"; return; }
+    const hdr = lines[0].split(",").map(s => s.trim());
+    let ok = 0, bad = 0; const msgs = [];
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",").map(s => s.trim());
+      const row = {}; hdr.forEach((h, j) => row[h] = cols[j] ?? "");
+      const errs = [];
+      if (!row.sample_id) errs.push("missing sample_id");
+      if (row.PD_L1_TPS_pct !== "" && (isNaN(+row.PD_L1_TPS_pct) || +row.PD_L1_TPS_pct < 0 || +row.PD_L1_TPS_pct > 100)) errs.push("PD_L1 out of [0,100]");
+      if (row.sIL6_pg_mL !== "" && (isNaN(+row.sIL6_pg_mL) || +row.sIL6_pg_mL < 0)) errs.push("invalid sIL6");
+      if (errs.length) { bad++; msgs.push(`Row ${i}: ${errs.join("; ")}`); } else ok++;
+    }
+    document.getElementById("csv-val-out").innerHTML = `<span class="${bad?'bad-t':'ok-t'}">Valid: ${ok}, Rejected: ${bad}</span> ${msgs.length ? '· '+esc(msgs.join(' | ')) : ''}`;
+  });
+
+  // ---------------- 5. MULTI-ORGAN PBPK (7 ORGANS) ----------------
+  const refLeg = R.reference_patient_curves.legacy.simulation;
+  const refX = R.reference_patient_curves.oncovex_x.simulation;
+  const refX2 = R.reference_patient_curves.oncovex_x2.simulation;
+  const refOD = R.reference_patient_curves.oncovex_x2_5x_od.simulation;
+  const organMetaRows = Object.entries(R.organ_physiology_metadata).map(([k, v]) => `
+    <tr>
+      <td style="text-transform:capitalize;font-weight:600;">${esc(k.replace("_"," "))}</td>
+      <td class="mono" style="font-size:10.5px;">${esc(v.states.join(", "))}</td>
+      <td class="num">${v.volume_70kg_L} L</td>
+      <td class="num">${(v.flow_fraction_QCO*100).toFixed(0)}%</td>
+      <td style="font-size:11px;">${esc(v.toxicity_gate)}</td>
+      <td class="muted" style="font-size:11px;">${esc(v.reference)}</td>
+    </tr>`).join("");
+  const toxCompareRows = [
+    ["Liver: Peak ALT (U/L)", refLeg.organs.liver.peak_ALT_U_L, refX.organs.liver.peak_ALT_U_L, refX2.organs.liver.peak_ALT_U_L, refOD.organs.liver.peak_ALT_U_L, "≥200"],
+    ["Kidneys: Min eGFR (rel)", refLeg.organs.kidneys.min_eGFR_rel, refX.organs.kidneys.min_eGFR_rel, refX2.organs.kidneys.min_eGFR_rel, refOD.organs.kidneys.min_eGFR_rel, "drop ≥35%"],
+    ["Kidneys: Peak KIM-1 idx", refLeg.organs.kidneys.peak_KIM1_idx, refX.organs.kidneys.peak_KIM1_idx, refX2.organs.kidneys.peak_KIM1_idx, refOD.organs.kidneys.peak_KIM1_idx, "≥3.0"],
+    ["Lungs: Peak PNEU idx", refLeg.organs.lungs.peak_PNEU, refX.organs.lungs.peak_PNEU, refX2.organs.lungs.peak_PNEU, refOD.organs.lungs.peak_PNEU, "≥2.2"],
+    ["Lungs: FVC (mL/yr)", refLeg.organs.lungs.fvc_change_mL_yr, refX.organs.lungs.fvc_change_mL_yr, refX2.organs.lungs.fvc_change_mL_yr, refOD.organs.lungs.fvc_change_mL_yr, "clinical"],
+    ["Heart: Peak SBP (mmHg)", refLeg.organs.heart.peak_SBP_mmHg, refX.organs.heart.peak_SBP_mmHg, refX2.organs.heart.peak_SBP_mmHg, refOD.organs.heart.peak_SBP_mmHg, "≥160"],
+    ["Heart: Peak ΔQTcF (ms)", refLeg.organs.heart.peak_dQTcF_ms, refX.organs.heart.peak_dQTcF_ms, refX2.organs.heart.peak_dQTcF_ms, refOD.organs.heart.peak_dQTcF_ms, "≥20"],
+    ["Bone Marrow: Nadir ANC", refLeg.organs.bone_marrow.nadir_ANC, refX.organs.bone_marrow.nadir_ANC, refX2.organs.bone_marrow.nadir_ANC, refOD.organs.bone_marrow.nadir_ANC, "<1.0"],
+    ["Bone Marrow: Nadir PLT", refLeg.organs.bone_marrow.nadir_PLT, refX.organs.bone_marrow.nadir_PLT, refX2.organs.bone_marrow.nadir_PLT, refOD.organs.bone_marrow.nadir_PLT, "<50"],
+    ["GI: Peak Diarrhea/Colitis idx", refLeg.organs.gastrointestinal.peak_GI_TOX, refX.organs.gastrointestinal.peak_GI_TOX, refX2.organs.gastrointestinal.peak_GI_TOX, refOD.organs.gastrointestinal.peak_GI_TOX, "≥2.5"],
+    ["CNS: Peak Neurotoxicity idx", refLeg.organs.cns.peak_CNS_TOX, refX.organs.cns.peak_CNS_TOX, refX2.organs.cns.peak_CNS_TOX, refOD.organs.cns.peak_CNS_TOX, "≥2.2"],
+    ["Safety: Min TGF-β", refLeg.min_TGFB, refX.min_TGFB, refX2.min_TGFB, refOD.min_TGFB, "<0.40"],
+  ].map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num bad-t">${r[4]}</td><td class="mono muted">${r[5]}</td></tr>`).join("");
+  document.getElementById("tab-organs").innerHTML = `
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>PBPK Organ Distribution (ONCOVEX-X2, 168 d, &mu;M)</h2>
+        ${lineChart([
+          { label: "Liver", data: refX2.timeseries.C_liv_uM, color: "#f59e0b" },
+          { label: "Lung", data: refX2.timeseries.C_lun_uM, color: "#38bdf8" },
+          { label: "Kidney", data: refX2.timeseries.C_kid_uM, color: "#a855f7" },
+          { label: "Brain (CNS)", data: refX2.timeseries.C_brn_uM, color: "#94a3b8" },
+          { label: "Tumour", data: refX2.timeseries.C_tum_uM, color: "#10b981" },
+        ], refX2.timeseries.day, { ymin: 0 })}
+      </div>
+      <div class="card">
+        <h2>7-Organ Toxicity Comparison (Reference Twin: ${esc(R.reference_patient_curves.oncovex_x2.patient_id)})</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Organ Endpoint</th><th class="num">Legacy</th><th class="num">OX-X</th><th class="num">OX-X2</th><th class="num">5&times; OD</th><th>Gate</th></tr>
+          ${toxCompareRows}
+        </table></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Physiological 7-Organ Parameters &amp; Traceable References (56/56 Active ODE States)</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Organ System</th><th>ODE States</th><th class="num">Vol (70kg)</th><th class="num">% Q_CO</th><th>Toxicity Gate</th><th>Reference</th></tr>
+        ${organMetaRows}
+      </table></div>
+    </div>`;
+
+  // ---------------- 6. DRUG RESPONSE & QSP ----------------
+  const drugRows = R.drug_profiles.map(d => `
+    <tr>
+      <td style="font-weight:600;">${esc(d.name)}</td>
+      <td class="num">${(d.fm_3A4*100).toFixed(0)} / ${(d.fm_2D6*100).toFixed(0)} / ${(d.fm_ren_ugt*100).toFixed(0)}%</td>
+      <td class="num">${d.EC50_ALT_nM} nM</td>
+      <td class="num">${d.il6_blockade} / ${d.tgfb_blockade} / ${d.pde4b_antifib}</td>
+      <td class="num">${d.k_kill_tki_d} / ${d.k_kill_imm_d}</td>
+      <td><span class="pill warn">${esc(d.status)}</span></td>
+    </tr>`).join("");
+  document.getElementById("tab-drug").innerHTML = `
+    <div class="callout warn">All ONCOVEX drug profiles are <code>IN_SILICO_HYPOTHESIS</code> concepts — not synthesized, approved, clinically effective, or safe. Tumour kill constants remain strictly frozen across comparisons.</div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>168-Day Liver ALT (U/L): Therapeutic vs 5&times; Overdose</h2>
+        ${lineChart([
+          { label: "Legacy (1×)", data: refLeg.timeseries.ALT, color: "#f59e0b" },
+          { label: "ONCOVEX-X (1×)", data: refX.timeseries.ALT, color: "#38bdf8" },
+          { label: "ONCOVEX-X2 (1×)", data: refX2.timeseries.ALT, color: "#10b981" },
+          { label: "ONCOVEX-X2 (5× OD)", data: refOD.timeseries.ALT, color: "#ef4444" },
+        ], refX2.timeseries.day, { refLine: 200, refLabel: "Gr 3+ ALT (200 U/L)", ymin: 0 })}
+      </div>
+      <div class="card">
+        <h2>168-Day TGF-&beta; Bridge &amp; Lung Pneumonitis Index</h2>
+        ${lineChart([
+          { label: "Legacy TGF-β", data: refLeg.timeseries.TGFB, color: "#94a3b8", dash: "4,3" },
+          { label: "OX-X TGF-β (0.55 block!)", data: refX.timeseries.TGFB, color: "#ef4444" },
+          { label: "OX-X2 TGF-β (0.15 gentle)", data: refX2.timeseries.TGFB, color: "#10b981" },
+          { label: "OX-X2 PNEU idx", data: refX2.timeseries.PNEU, color: "#38bdf8" },
+        ], refX2.timeseries.day, { refLine: 0.40, refLabel: "TGF-β safety floor (0.40)", ymin: 0 })}
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Interactive Steady-State DDI &amp; AUCR Screening Calculator</h2>
+      <div class="ctrl-row">
+        <label class="field">Drug<select id="ddi-drug"><option value="legacy">Legacy ONCOVEX-7 (75/20/5)</option><option value="oncovex_x">ONCOVEX-X (30/10/60)</option><option value="oncovex_x2" selected>ONCOVEX-X2 (15/18/67)</option></select></label>
+        <label class="field">CYP2D6 AS<select id="ddi-2d6"><option value="0">PM (0.0)</option><option value="0.5">IM (0.5)</option><option value="1" selected>NM (1.0)</option><option value="2">UM (2.0)</option></select></label>
+        <label class="field">Co-med<select id="ddi-comed"><option value="none">None</option><option value="tb">TB Rifampin (IND 3.5×)</option><option value="azole">Strong Azole (I 65%)</option></select></label>
+        <label class="field">Kidney eGFR<select id="ddi-renal"><option value="1">Normal (100%)</option><option value="0.5">CKD-3 (50%)</option><option value="0.25">CKD-4 (25%)</option></select></label>
+        <label class="field">IL-6 (pg/mL)<input type="number" id="ddi-il6" value="6" min="1" max="100" style="width:78px;"/></label>
+        <div id="ddi-out" class="kpi" style="min-width:210px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Preserved Hypothetical Compound Registry</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Profile</th><th class="num">3A4 / 2D6 / Ren+UGT</th><th class="num">EC50 ALT</th><th class="num">IL-6R / TGF-&beta; / PDE4B</th><th class="num">Kill TKI / IMM (frozen)</th><th>Status</th></tr>
+        ${drugRows}
+      </table></div>
+    </div>`;
+  function updateDDI() {
+    const k = document.getElementById("ddi-drug").value;
+    const d = R.drug_profiles.find(x => x.key === k);
+    const as = +document.getElementById("ddi-2d6").value;
+    const cm = document.getElementById("ddi-comed").value;
+    const ren = +document.getElementById("ddi-renal").value;
+    const il6 = +document.getElementById("ddi-il6").value || 6;
+    const i3 = cm === "azole" ? 0.65 : 0, ind = cm === "tb" ? 3.5 : 1.0;
+    const il6Eff = Math.max(0, il6 - 5) * (1 - d.il6_blockade);
+    const cyp3 = Math.max(0.05, 1 - 0.65 * il6Eff / (28 + il6Eff));
+    const cl = d.fm_3A4 * cyp3 * (1 - i3) * ind + d.fm_2D6 * as + d.fm_ren_ugt * (0.65 * ren + 0.35);
+    const aucr = 1 / Math.max(0.05, cl);
+    const cls = aucr >= 1.8 ? "bad-t" : (aucr <= 0.5 ? "warn-t" : "ok-t");
+    const zone = aucr >= 1.8 ? "DILI HIGH EXPOSURE" : (aucr <= 0.5 ? "SUBTHERAPEUTIC" : "OPTIMAL WINDOW");
+    document.getElementById("ddi-out").innerHTML = `<div class="kpi-label">Predicted AUCR (Analytical Screen)</div><div class="kpi-val ${cls}">${aucr.toFixed(2)}&times;</div><div class="kpi-sub">${zone} · CYP3A4=${cyp3.toFixed(2)}</div>`;
+  }
+  ["ddi-drug","ddi-2d6","ddi-comed","ddi-renal","ddi-il6"].forEach(id => document.getElementById(id).addEventListener("input", updateDDI));
+  updateDDI();
+
+  // ---------------- 7. UNCERTAINTY QUANTIFICATION ----------------
+  const uqDists = Object.entries(UQ.distributions).map(([k, d]) => `
+    <tr>
+      <td class="mono">${esc(k)}</td>
+      <td class="num">${d.median}</td>
+      <td class="num">[${d.q25}, ${d.q75}]</td>
+      <td class="num">[${d.q05}, ${d.q95}]</td>
+      <td class="num">[${d.q025}, ${d.q975}]</td>
+      <td class="num">${d.sd}</td>
+    </tr>`).join("");
+  const uqRates = Object.entries(UQ.rate_estimates_pct_95ci).map(([k, c]) => `
+    <div class="kpi"><div class="kpi-label">${esc(k)}</div><div class="kpi-val">${fmt(c.estimate,1)}%</div><div class="kpi-sub">95% CI: ${fmt(c.low,1)}–${fmt(c.high,1)}%</div></div>`).join("");
+  const sensList = UQ.sensitivity.peak_ALT;
+  const tornadoSvg = (() => {
+    const w = 540, h = sensList.length * 26 + 24, mid = 290;
+    const rows = sensList.map((s, i) => {
+      const val = s.prcc !== null ? s.prcc : s.spearman_rho;
+      const bw = Math.abs(val) * 190;
+      const x = val >= 0 ? mid : mid - bw;
+      const y = 14 + i * 26;
+      return `<text x="${mid-205}" y="${y+13}" font-size="11" fill="var(--fg)" font-family="var(--mono)">${esc(s.parameter)}</text>` +
+             `<rect x="${x}" y="${y+2}" width="${bw.toFixed(1)}" height="14" rx="2" fill="${val>=0?'#f59e0b':'#38bdf8'}"/>` +
+             `<text x="${val>=0?x+bw+5:x-5}" y="${y+13}" text-anchor="${val>=0?'start':'end'}" font-size="10" fill="var(--muted)" font-family="var(--mono)">${val.toFixed(2)}</text>`;
+    }).join("");
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}"><line x1="${mid}" y1="6" x2="${mid}" y2="${h-10}" stroke="var(--muted)" stroke-dasharray="3,2"/>${rows}</svg><div class="legend"><span><i class="swatch" style="background:#f59e0b"></i>Positive PRCC (raises Peak ALT)</span><span><i class="swatch" style="background:#38bdf8"></i>Negative PRCC (lowers Peak ALT)</span></div></div>`;
+  })();
+  const scenRows = Object.entries(R.scenarios.oncovex_x2.scenarios).map(([name, sc]) => `
+    <tr>
+      <td class="mono">${esc(name)}</td>
+      <td class="num">${sc.end_d_change_pct}%</td>
+      <td class="num">${sc.peak_ALT}</td>
+      <td class="num">${sc.peak_PNEU}</td>
+      <td class="num">${sc.peak_SBP}</td>
+      <td class="num">${sc.peak_dQTcF_ms}</td>
+      <td class="num">${sc.min_TGFB}</td>
+      <td>${statusPill(sc.seven_organ_safe_win, "7-ORG OK", "FLAG")}</td>
+    </tr>`).join("");
+  const robRows = Object.entries(R.robustness.robustness).map(([lvl, r]) => `
+    <tr>
+      <td class="mono">${esc(lvl)}</td>
+      <td class="num">${r.n_runs}</td>
+      <td class="num">${r.orr_preserved_pct}%</td>
+      <td class="num">${r.safe_win_preserved_pct}%</td>
+      <td class="num">${r.no_gr3_alt_pct}%</td>
+      <td class="num">${r.no_gr3_pneu_pct}%</td>
+      <td class="num">[${r.end_d_summary.q05}, ${r.end_d_summary.q95}]%</td>
+    </tr>`).join("");
+  const mcRows = R.model_comparison.map(m => `
+    <tr><td>${esc(m.model_name)}</td><td class="num">${m.n_states}</td><td class="num">${m.n_free_parameters}</td><td class="num">${m.rmse}</td><td class="num">${m.gmfe}</td><td class="num">${m.aic_proxy}</td><td class="num">${m.bic_proxy}</td></tr>`).join("");
+  document.getElementById("tab-uq").innerHTML = `
+    <div class="callout">${esc(UQ.uncertainty_note)} (Method: <code>${esc(UQ.sampling_method)}</code>, N=${UQ.n_samples}, seed=${UQ.seed}).</div>
+    <div class="grid g4" style="margin-bottom:12px;">${uqRates}</div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card"><h2>Global Sensitivity (PRCC Tornado &mdash; Peak ALT)</h2>${tornadoSvg}</div>
+      <div class="card">
+        <h2>Empirical Prediction Intervals (Sobol QMC)</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Endpoint</th><th class="num">Median</th><th class="num">IQR (50%)</th><th class="num">90% CI</th><th class="num">95% CI</th><th class="num">SD</th></tr>
+          ${uqDists}
+        </table></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Scenario Stress-Test Matrix (ONCOVEX-X2 + Auto-Rx)</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Scenario</th><th class="num">&Delta;D</th><th class="num">ALT</th><th class="num">PNEU</th><th class="num">SBP</th><th class="num">&Delta;QTcF</th><th class="num">min TGF-&beta;</th><th>7-Organ</th></tr>
+        ${scenRows}
+      </table></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h2>Robustness Analysis (&plusmn;20% / &plusmn;50% Perturbations)</h2><div class="table-wrap"><table><tr><th>Level</th><th class="num">n</th><th class="num">ORR</th><th class="num">Safe Win</th><th class="num">No Gr3 ALT</th><th class="num">No Gr3 PNEU</th><th class="num">90% &Delta;D</th></tr>${robRows}</table></div></div>
+      <div class="card"><h2>Model Comparison (vs Shared Clinical Anchors)</h2><div class="table-wrap"><table><tr><th>Model</th><th class="num">States</th><th class="num">k</th><th class="num">RMSE</th><th class="num">GMFE</th><th class="num">AIC*</th><th class="num">BIC*</th></tr>${mcRows}</table></div></div>
+    </div>`;
+
+  // ---------------- 8. SCIENTIFIC FALSIFICATION ENGINE ----------------
+  const drvRows = sfe.assumption_drivers.map(d => `
+    <tr>
+      <td class="mono">${esc(d.parameter_id)}</td>
+      <td>${esc(d.parameter_name)}</td>
+      <td><span class="pill warn">${esc(d.evidence_category)}</span></td>
+      <td class="num">${d.estimated_sensitivity}</td>
+      <td class="num">${d.weakness_weight}</td>
+      <td class="num"><strong>${d.assumption_risk_score}</strong></td>
+    </tr>`).join("");
+  const probeRows = sfe.contradictory_scenarios.map(p => `
+    <tr>
+      <td class="mono">${esc(p.probe)}</td>
+      <td class="num">${p.dose_multiplier}&times;</td>
+      <td>${p.prediction_broken?'<span class="pill bad">BROKEN</span>':'<span class="pill ok">HELD</span>'}</td>
+      <td class="mono" style="font-size:11px;">${p.failure_modes.length?esc(p.failure_modes.join(", ")):"—"}</td>
+    </tr>`).join("");
+  const discRows = sfe.benchmark_discrepancies.map(b => `
+    <tr>
+      <td class="mono">${esc(b.metric)}</td>
+      <td class="num">${b.observed}</td>
+      <td class="num">${b.modeled}</td>
+      <td class="num">${b.fold_error}</td>
+      <td>${esc(b.direction)}</td>
+      <td>${statusPill(b.status==="PASS_2FOLD","PASS 2x","DISCREPANCY")}</td>
+    </tr>`).join("");
+  let ledgerRows = [...sfe.hypothesis_ledger.records];
+  function renderLedger() {
+    document.getElementById("sfe-ledger-body").innerHTML = ledgerRows.map(h => `
+      <tr>
+        <td class="mono">${esc(h.hypothesis_id)}</td>
+        <td><span class="pill ${h.status==='FALSIFIED'?'bad':(h.status==='INCONCLUSIVE'?'warn':'accent')}">${esc(h.status)}</span></td>
+        <td>${esc(h.statement)}</td>
+        <td style="font-size:11.5px;">${esc(h.evidence_observed)}</td>
+        <td class="muted" style="font-size:11px;">${esc(h.root_cause_or_lesson)}</td>
+      </tr>`).join("");
+  }
+  document.getElementById("tab-sfe").innerHTML = `
+    <div class="callout bad"><strong>SFE Verdict:</strong> ${esc(sfe.sfe_verdict)}</div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>Adversarial Contradiction Probes (Trying to Break ONCOVEX-X2)</h2>
+        <div class="table-wrap"><table><tr><th>Probe</th><th class="num">Dose</th><th>Result</th><th>Triggered Failure Modes</th></tr>${probeRows}</table></div>
+      </div>
+      <div class="card">
+        <h2>Benchmark Discrepancy Check (2-Fold Gate)</h2>
+        <div class="table-wrap"><table><tr><th>Metric</th><th class="num">Observed</th><th class="num">Modeled</th><th class="num">FE</th><th>Dir</th><th>Status</th></tr>${discRows}</table></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Top Unverified Assumption Drivers (Risk = |Sensitivity| &times; Evidence Weakness)</h2>
+      <div class="table-wrap"><table><tr><th>ID</th><th>Parameter</th><th>Evidence Class</th><th class="num">|Sens|</th><th class="num">Weakness</th><th class="num">Risk</th></tr>${drvRows}</table></div>
+    </div>
+    <div class="card">
+      <h2>Failed Hypothesis Registry (Permanent Audit Ledger)</h2>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Status</th><th>Hypothesis Statement</th><th>Observed Evidence</th><th>Lesson / Root Cause</th></tr></thead><tbody id="sfe-ledger-body"></tbody></table></div>
+      <h3>Document New Hypothesis (Local Session)</h3>
+      <div class="ctrl-row">
+        <input type="text" id="hyp-stmt" placeholder="Hypothesis statement..." style="flex:2;min-width:200px;"/>
+        <select id="hyp-status"><option>FALSIFIED</option><option>INCONCLUSIVE</option><option>UNTESTED</option></select>
+        <input type="text" id="hyp-ev" placeholder="Evidence observed..." style="flex:2;min-width:180px;"/>
+        <button class="btn" id="hyp-add-btn" type="button">Append to Ledger</button>
+      </div>
+    </div>`;
+  renderLedger();
+  document.getElementById("hyp-add-btn").addEventListener("click", () => {
+    const st = document.getElementById("hyp-stmt").value.trim();
+    if (!st) return;
+    ledgerRows.push({
+      hypothesis_id: `HYP-${String(ledgerRows.length+1).padStart(3,"0")}`,
+      status: document.getElementById("hyp-status").value,
+      statement: st,
+      evidence_observed: document.getElementById("hyp-ev").value.trim() || "Recorded in browser session",
+      root_cause_or_lesson: "User-logged hypothesis entry (not persisted to git).",
+    });
+    document.getElementById("hyp-stmt").value = "";
+    document.getElementById("hyp-ev").value = "";
+    renderLedger();
+  });
+
+  // ---------------- 9. EVIDENCE REGISTRY ----------------
+  const allEv = R.evidence_registry.entries;
+  const evCats = [...new Set(allEv.map(e => e.evidence_category))];
+  const evMods = [...new Set(allEv.map(e => e.module))];
+  document.getElementById("tab-evidence").innerHTML = `
+    <div class="callout">${esc(evSum.note)}</div>
+    <div class="card">
+      <h2>Searchable Scientific Evidence Registry (${evSum.total_parameters} Parameters)</h2>
+      <div class="ctrl-row">
+        <input type="text" id="ev-q" placeholder="Search parameter, source, formula..." style="min-width:240px;"/>
+        <select id="ev-cat"><option value="">All Evidence Categories</option>${evCats.map(c => `<option value="${c}">${c}</option>`).join("")}</select>
+        <select id="ev-mod"><option value="">All Modules</option>${evMods.map(m => `<option value="${m}">${m}</option>`).join("")}</select>
+        <span id="ev-count" class="mono muted"></span>
+      </div>
+      <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>ID / Name</th><th>Module</th><th class="num">Value (Units)</th><th class="num">Uncertainty</th><th>Evidence Category</th><th>Status</th><th>Source &amp; Definition</th></tr></thead>
+          <tbody id="ev-tbody"></tbody>
+        </table>
+      </div>
+    </div>`;
+  function renderEv() {
+    const q = document.getElementById("ev-q").value.toLowerCase();
+    const cat = document.getElementById("ev-cat").value;
+    const mod = document.getElementById("ev-mod").value;
+    const filt = allEv.filter(e =>
+      (!cat || e.evidence_category === cat) &&
+      (!mod || e.module === mod) &&
+      (!q || JSON.stringify(e).toLowerCase().includes(q))
+    );
+    document.getElementById("ev-count").textContent = `Showing ${filt.length} / ${allEv.length}`;
+    document.getElementById("ev-tbody").innerHTML = filt.map(e => {
+      const cls = e.evidence_category.includes("measured")||e.evidence_category.includes("observed") ? "ok" :
+                  (e.evidence_category.includes("literature") ? "accent" : (e.evidence_category==="assumed"?"bad":"warn"));
+      return `<tr>
+        <td><strong class="mono">${esc(e.parameter_id)}</strong><br/><span>${esc(e.parameter_name)}</span></td>
+        <td class="mono" style="font-size:11px;">${esc(e.module)}</td>
+        <td class="num">${e.numerical_value} ${esc(e.units)}</td>
+        <td class="num">[${e.uncertainty_low}, ${e.uncertainty_high}]<br/><span class="muted" style="font-size:10px;">${esc(e.uncertainty_distribution)}</span></td>
+        <td><span class="pill ${cls}">${esc(e.evidence_category)}</span></td>
+        <td><span class="pill">${esc(e.validation_status)}</span></td>
+        <td style="font-size:11px;"><div>${esc(e.scientific_source)}</div><div class="mono muted">${esc(e.mathematical_definition)}</div></td>
+      </tr>`;
+    }).join("");
+  }
+  ["ev-q","ev-cat","ev-mod"].forEach(id => document.getElementById(id).addEventListener("input", renderEv));
+  renderEv();
+
+  // ---------------- 10. INDEPENDENT VALIDATION ----------------
+  const tierCard = (t, tone, body) => `
+    <div class="card">
+      <h2>${esc(t.tier)} <span class="pill ${tone}">${esc(t.status)} (${t.passed}/${t.total})</span></h2>
+      ${body}
+    </div>`;
+  const listChecks = (arr) => `<div class="table-wrap"><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>${
+    arr.map(c => `<tr><td class="mono">${esc(c.check)}</td><td>${statusPill(c.passed)}</td><td class="mono" style="font-size:11px;">${esc(c.detail)}</td></tr>`).join("")
+  }</table></div>`;
+  document.getElementById("tab-validation").innerHTML = `
+    <div class="grid g3" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">A. Computational Verification</div><div class="kpi-val ok-t">${VAL.tier_A_computational.passed}/${VAL.tier_A_computational.total}</div><div class="kpi-sub">${esc(VAL.tier_A_computational.status)}</div></div>
+      <div class="kpi"><div class="kpi-label">B. Biological Validation</div><div class="kpi-val warn-t">${VAL.tier_B_biological.passed}/${VAL.tier_B_biological.total}</div><div class="kpi-sub">${esc(VAL.tier_B_biological.status)}</div></div>
+      <div class="kpi"><div class="kpi-label">C. Experimental Validation</div><div class="kpi-val bad-t">${VAL.tier_C_experimental.passed}/${VAL.tier_C_experimental.total}</div><div class="kpi-sub">${esc(VAL.tier_C_experimental.status)}</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      ${tierCard(VAL.tier_A_computational, "ok", listChecks(VAL.tier_A_computational.checks))}
+      ${tierCard(VAL.tier_B_biological, "warn", `<p class="muted" style="font-size:11.5px;margin-top:0;">${esc(VAL.tier_B_biological.caveat)}</p>` + listChecks(VAL.tier_B_biological.checks))}
+    </div>
+    ${tierCard(VAL.tier_C_experimental, "bad", `
+      <div class="callout bad">${esc(VAL.tier_C_experimental.message)}</div>
+      <div class="table-wrap"><table><tr><th>ID</th><th>Required Independent Validation Study</th><th>Status</th></tr>
+      ${VAL.tier_C_experimental.pending_requirements.map(p => `<tr><td class="mono">${esc(p.id)}</td><td>${esc(p.name)}</td><td><span class="pill bad">${esc(p.status)}</span></td></tr>`).join("")}
+      </table></div>`)}`;
+
+  // ---------------- 11. AI RESEARCH ASSISTANT ----------------
+  const aiSamples = R.assistant_samples;
+  function renderAiMsg(r) {
+    const sec = (title, items, cls) => items && items.length ? `
+      <div style="margin-top:6px;"><span class="pill ${cls}">${title}</span>
+      <ul>${items.map(it => `<li>${typeof it === "string" ? esc(it) : `<strong>${esc(it.id)}:</strong> ${esc(it.hypothesis)} <span class="muted">(Falsify: ${esc(it.falsification_criterion)})</span>`}</li>`).join("")}</ul></div>` : "";
+    return `<div class="ai-msg">
+      <div style="display:flex;justify-content:space-between;gap:8px;"><strong>Query: ${esc(r.query)}</strong><span class="pill info">${esc(r.mode)}</span></div>
+      ${sec("ESTABLISHED EVIDENCE", r.established_evidence, "ok")}
+      ${sec("MODEL OUTPUT + UNCERTAINTY", r.model_output_with_uncertainty, "accent")}
+      ${sec("SPECULATION / HYPOTHESIS", r.speculation_or_hypothesis, "warn")}
+      ${sec("MISSING VALIDATION", r.missing_validation, "bad")}
+      ${sec("VERIFIED CITATIONS", r.citations_used, "info")}
+    </div>`;
+  }
+  function runLocalQuery(q) {
+    const ql = q.toLowerCase();
+    let res;
+    if (ql.includes("assum") || ql.includes("weak") || ql.includes("gap")) res = aiSamples.assumptions;
+    else if (ql.includes("lit") || ql.includes("paper") || ql.includes("checkmate") || ql.includes("cit")) res = aiSamples.literature;
+    else if (ql.includes("hypo") || ql.includes("next") || ql.includes("idea")) res = aiSamples.hypotheses;
+    else if (ql.includes("evol") || ql.includes("clone") || ql.includes("adapt")) {
+      res = {
+        query: q, mode: "GROUNDED_LOCAL_KNOWLEDGE_ENGINE",
+        established_evidence: [],
+        model_output_with_uncertainty: [`4-clone ODE (S, P, R_acq, R_pre): continuous final R%=${(evo.summary.continuous.final_resistant_fraction*100).toFixed(1)}% vs adaptive=${(evo.summary.adaptive.final_resistant_fraction*100).toFixed(1)}%.`],
+        speculation_or_hypothesis: ["Adaptive dosing only outperforms continuous therapy if resistant clones incur a growth fitness cost."],
+        missing_validation: evo.assumptions.slice(0,3),
+        citations_used: [],
+      };
+    } else res = aiSamples.overview;
+    const log = document.getElementById("ai-log");
+    log.insertAdjacentHTML("afterbegin", renderAiMsg({ ...res, query: q }));
+  }
+  document.getElementById("tab-assistant").innerHTML = `
+    <div class="callout">Grounded offline research assistant backed strictly by local ONCOVEX-8 artifacts (<code>results/clinical_benchmarks.json</code> &amp; Evidence Registry). Never fabricates publications, DOIs, or experimental results.</div>
+    <div class="card">
+      <h2>Ask the Grounded Research Assistant</h2>
+      <div class="ctrl-row">
+        <input type="text" id="ai-input" placeholder="Ask about assumptions, evolution, literature, or hypotheses..." style="flex:1;min-width:260px;"/>
+        <button class="btn primary" id="ai-send" type="button">Ask</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <button class="btn" data-q="Explain ONCOVEX-8 model" type="button">Explain Model</button>
+        <button class="btn" data-q="What are the unsupported assumptions?" type="button">Unsupported Assumptions</button>
+        <button class="btn" data-q="Summarize CheckMate literature benchmark" type="button">Literature Summary</button>
+        <button class="btn" data-q="Generate testable hypotheses" type="button">Generate Hypotheses</button>
+        <button class="btn" data-q="Explain tumour evolution & adaptive dosing" type="button">Evolution Analysis</button>
+      </div>
+      <div class="ai-log" id="ai-log">${renderAiMsg(aiSamples.assumptions)}${renderAiMsg(aiSamples.overview)}</div>
+    </div>`;
+  document.getElementById("ai-send").addEventListener("click", () => {
+    const inp = document.getElementById("ai-input");
+    if (inp.value.trim()) { runLocalQuery(inp.value.trim()); inp.value = ""; }
+  });
+  document.querySelectorAll("#tab-assistant [data-q]").forEach(b => b.addEventListener("click", () => runLocalQuery(b.dataset.q)));
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    if not SNAP_PATH.exists():
+        raise FileNotFoundError(f"Snapshot missing: {SNAP_PATH}. Run: python3 run_oncovex8.py --snapshot")
+    snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
+    # Protect against accidental closing script tags in JSON strings
+    snap_safe = snap_raw.replace("</script>", "<\\/script>")
+    html = HTML_TEMPLATE.replace("__SNAPSHOT_JSON__", snap_safe)
+    OUT_INDEX.write_text(html, encoding="utf-8")
+    OUT_DASH.write_text(html, encoding="utf-8")
+    print(f"Built {OUT_INDEX} and {OUT_DASH} ({len(html):,} bytes, byte-identical).")
+
+
+if __name__ == "__main__":
+    main()

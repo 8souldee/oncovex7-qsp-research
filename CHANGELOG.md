@@ -1,6 +1,24 @@
 # Changelog
 
-All notable milestones of **ONCOVEX-7** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
+All notable milestones of **ONCOVEX-7** and its evolution into **ONCOVEX-8** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
+
+## v8.0.0 — ONCOVEX-8 Adaptive Multi-Omics Cancer Digital Twin Platform (2026-12-23)
+- **Preserved 100% of ONCOVEX-7 (`v2.0 -> v3.5`):** all `src/oncovex7_*.py`, `results/*.json`, `tests/test_oncovex7_*.py` (46/46 passing), `v1_baseline/*`, and `run_system.py` remain untouched.
+- **New modular `src/oncovex8/` architecture:**
+  - `evidence_registry.py`: 48-parameter structured Evidence Registry strictly typed across 6 evidence categories (`experimentally_measured`, `clinically_observed`, `published_literature_derived`, `estimated`, `assumed`, `computationally_generated`) with JSON/CSV export.
+  - `virtual_patient.py`: 7-sub-profile synthetic `VirtualPatient` digital twin (`SYNTHETIC_VIRTUAL_PATIENT`), reproducible `PopulationGenerator`, and bootstrap/Mann-Whitney cohort comparison.
+  - `multi_omics.py`: 5-layer multi-omics schema (Genomics, Transcriptomics, Proteomics, Epigenomics, Metabolomics), external public CSV schema validator, and exploratory Spearman + Benjamini-Hochberg FDR analysis.
+  - `cancer_evolution.py`: Standalone 4-clone (`S`, `P`, `R_acq`, `R_pre`) tumour evolution engine with Logistic/Gompertz/Simeoni growth, TME hypoxia coupling, Shannon/Simpson heterogeneity metrics, and adaptive vs continuous therapy comparison.
+  - `multi_organ_pbpk.py`: Expanded **56/56 active ODE** multi-organ QSP-PBPK system covering **Liver, Kidneys (`eGFR`/`KIM-1`), Lungs, Heart (`SBP`/`QTcF`/`CARD`), Bone Marrow (`ANC`/`PLT`/`HGB`), Gastrointestinal (`GI_MUC`/`GI_TOX`), and CNS (`BBB`/`CNS_TOX`)**, preserving exact `0.0 L/h` flow closure and `< 1e-11` molar conservation drift.
+  - `drug_framework.py`: Preserved ONCOVEX-7 compounds (`legacy`, `ox_tki`, `oncovex_x`, `oncovex_x2`), dosing regimens, DDI AUCR estimator, and Bliss independence helper.
+  - `uncertainty.py`: Mandatory UQ engine with Sobol/LHS/MC sampling, PRCC/Spearman global sensitivity, bootstrap 95% CIs, scenario analysis, robustness sweeps, and AIC/BIC-proxy model comparison.
+  - `falsification.py`: **Scientific Falsification Engine (SFE)** with assumption-driver ranking, adversarial contradiction probes, benchmark discrepancy checks, evidence-gap report, and append-only failed hypothesis ledger (`HYP-001`–`HYP-006`).
+  - `validation.py`: 3-tier Independent Validation Framework strictly separating Computational Verification, Biological Validation, and Experimental Validation (`NOT_COMPLETED`).
+  - `ai_assistant.py`: Grounded, offline, zero-hallucination AI research assistant strictly citing local repository artifacts.
+  - `reproducibility.py`, `engine.py`, and `run_oncovex8.py`: deterministic `ExperimentConfig` IDs, git provenance, SHA-256 report sealing, and unified CLI.
+- **Documentation suite:** added `ARCHITECTURE.md`, `MATHEMATICAL_FRAMEWORK.md`, `BIOLOGICAL_ASSUMPTIONS.md`, `DATA_SOURCES.md`, `VALIDATION_REPORT.md`, `LIMITATIONS.md`, and upgraded `README.md`.
+- **Dashboard:** upgraded `docs/index.html` and byte-identical `docs/dashboard.html` into an 11-view computational oncology research laboratory dashboard powered by `results/oncovex8_snapshot.json` and interactive client-side simulation.
+- **Testing:** added 20 new tests in `tests/test_oncovex8_*.py` (`66/66` total tests across ONCOVEX-7 + ONCOVEX-8) and updated `.github/workflows/ci.yml`.
 
 ## v3.5 — Integrity Verification & Future-Handoff Release (2026-12-23)
 - Added `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.md`, and `scripts/verify_all_hashes.py` (`run_system.py --integrity`).

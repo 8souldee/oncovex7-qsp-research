@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this open-source QSP-PBPK simulator or documentation in research, teaching, or conference work, please cite it as below."
-title: "ONCOVEX-7: Dual Cancer-Lung QSP-PBPK Simulator & In-Silico Discovery Lab"
+message: "If you use ONCOVEX-8 (or its preserved ONCOVEX-7 QSP-PBPK core) in research, teaching, or conference work, please cite it as below."
+title: "ONCOVEX-8: Adaptive Multi-Omics Cancer Digital Twin & Scientific Discovery Platform"
 type: software
-version: "3.5.0"
+version: "8.0.0"
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/8souldee/oncovex7-qsp-research"
@@ -13,18 +13,19 @@ authors:
 keywords:
   - QSP
   - PBPK
-  - oncology
-  - interstitial-lung-disease
+  - cancer-digital-twin
+  - multi-omics
+  - tumour-evolution
+  - uncertainty-quantification
+  - scientific-falsification
   - pharmacogenomics
-  - CYP2D6
-  - CYP3A4
   - ASME-VV-40
   - open-science
-  - in-silico-simulation
 abstract: >-
-  Open-source, ASME V&V 40-oriented 46-state QSP-PBPK simulator modeling a dual-modality
-  solid-tumor regimen coupled to pulmonary fibrosis/irILD, dynamic IL-6 CYP3A4 phenoconversion,
-  ancestry-specific CYP2D6/TB-rifampin DDIs, CKD dosing adjustments, uncapped overdose cytotoxicity,
-  and an evolutionary in-browser/cloud hypothesis discovery lab. Developed through human-directed
-  independent student research in collaboration with AI (Google Antigravity). All candidate profiles
-  are in-silico hypotheses only — not synthesized drugs or clinical advice.
+  Open-source computational oncology research and hypothesis-generation platform evolving
+  ONCOVEX-7 (46-state dual cancer-lung QSP-PBPK) into ONCOVEX-8 (56-state, 7-organ QSP-PBPK,
+  synthetic virtual patient digital twins, 5-layer multi-omics, 4-clone tumour evolution,
+  Sobol/PRCC uncertainty quantification, Scientific Falsification Engine, 48-parameter Evidence
+  Registry, 3-tier independent validation framework, and grounded AI research assistant).
+  All virtual patients and default omics are synthetic, and all hypothetical drug profiles are
+  in-silico hypotheses only — not synthesized drugs or clinical advice.
