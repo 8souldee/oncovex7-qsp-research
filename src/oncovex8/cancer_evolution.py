@@ -111,8 +111,10 @@ def simulate_evolution(
         if p.growth_model == "logistic":
             return max(0.0, 1.0 - v_tot / p.carrying_capacity_cm3)
         if p.growth_model == "gompertz":
-            v_safe = max(1e-6, v_tot)
-            return max(0.0, math.log(p.carrying_capacity_cm3 / v_safe) / math.log(p.carrying_capacity_cm3 / max(1e-6, v0_cm3) + 1.5))
+            # Canonical normalized Gompertz: r_0 * ln(K / V) / ln(K / V_0) so rate(V_0) = r_0
+            v_safe = max(1e-9, min(v_tot, p.carrying_capacity_cm3))
+            denom = max(1e-6, math.log(p.carrying_capacity_cm3 / max(1e-6, v0_cm3)))
+            return max(0.0, math.log(p.carrying_capacity_cm3 / v_safe) / denom)
         # simeoni smooth cap
         lam1 = max(0.1, p.carrying_capacity_cm3 * 0.008)
         return 1.0 / ((1.0 + (p.r_s_day * v_tot / lam1) ** 8.0) ** (1.0 / 8.0))
@@ -156,8 +158,8 @@ def simulate_evolution(
             s_c, p_c, ra_c, rp_c = np.maximum(0.0, state)
             vt = s_c + p_c + ra_c + rp_c
             gf = _growth_factor(vt)
-            # Local TME hypoxia rises with tumour burden
-            hypox = float(np.clip(hypoxia_base * (vt / (vt + 18.0)) * (1.25 if active < 0.5 else 0.85), 0.05, 0.90))
+            # Continuous burden-dependent hypoxia (no discontinuous drug-toggle jump)
+            hypox = float(np.clip(hypoxia_base * (vt / (vt + 18.0)), 0.05, 0.90))
             pen = max(0.35, 1.0 - p.hypoxia_penetration_penalty * hypox)
             imm_sup = 1.0 / (1.0 + p.tgfb_immune_suppression * max(0.0, tgfb_base - 0.5))
 
@@ -177,7 +179,8 @@ def simulate_evolution(
         sol = solve_ivp(rhs, (float(d), float(d + 1)), y, method="Radau", rtol=1e-6, atol=1e-9)
         if not sol.success:
             raise RuntimeError(f"Evolution ODE solver failed on day {d}: {sol.message}")
-        y = np.maximum(0.0, sol.y[:, -1])
+        # Enforce 1-cell biological extinction floor (1 cm^3 ~= 1e9 cells -> 1 cell = 1e-9 cm^3)
+        y = np.where(sol.y[:, -1] < 1.0e-9, 0.0, sol.y[:, -1])
         vt = float(np.sum(y))
         fracs = y / max(1e-12, vt)
         rf = float(fracs[2] + fracs[3])

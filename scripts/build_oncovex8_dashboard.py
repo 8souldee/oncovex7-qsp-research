@@ -248,6 +248,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="evidence" type="button">9. Evidence Registry</button>
     <button class="tab" data-tab="validation" type="button">10. Validation</button>
     <button class="tab" data-tab="assistant" type="button">11. AI Assistant</button>
+    <button class="tab" data-tab="audit81" type="button">12. v8.1 Audit &amp; Spatial</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -272,9 +273,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-validation" class="panel"></section>
   <!-- 11. AI RESEARCH ASSISTANT -->
   <section id="tab-assistant" class="panel"></section>
+  <!-- 12. V8.1 SCIENTIFIC AUDIT & MULTISCALE SPATIAL -->
+  <section id="tab-audit81" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.0.0 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.1 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -287,6 +290,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 </div>
 
 <script id="oncovex8-data" type="application/json">__SNAPSHOT_JSON__</script>
+<script id="oncovex8-audit-data" type="application/json">__AUDIT81_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -544,7 +548,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     function deriv(st, act) {
       const [cs, cp, cra, crp] = st.map(v => Math.max(0, v));
       const vt = cs + cp + cra + crp;
-      const gf = gm === "logistic" ? Math.max(0, 1 - vt / K) : Math.max(0, Math.log(K / Math.max(1e-6, vt)) / (Math.log(K / v0) + 1.5));
+      const gf = gm === "logistic" ? Math.max(0, 1 - vt / K) : Math.max(0, Math.log(K / Math.max(1e-6, Math.min(vt, K))) / Math.log(K / v0));
       const pen = Math.max(0.35, 1 - 0.25 * hyp * (vt / (vt + 18)));
       const kT = act * km * 0.022 * pen, kI = act * km * 0.011 * 0.85;
       const mSP = 3e-4 * (1 + plm * act), mPS = 4e-5 * (act < 0.5 ? 1.5 : 0.5), mPR = 4.5e-5 * (1 + 0.8 * act);
@@ -1077,6 +1081,66 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
     if (inp.value.trim()) { runLocalQuery(inp.value.trim()); inp.value = ""; }
   });
   document.querySelectorAll("#tab-assistant [data-q]").forEach(b => b.addEventListener("click", () => runLocalQuery(b.dataset.q)));
+
+  // ---------------- 12. V8.1 SCIENTIFIC AUDIT & MULTISCALE SPATIAL ----------------
+  const A = JSON.parse(document.getElementById("oncovex8-audit-data").textContent);
+  const mg = A.math_10_gate_audit;
+  const idf = A.parameter_identifiability;
+  const rh = A.real_human_benchmark_audit;
+  const s3 = A.spatial_3shell_tumour;
+  const ml = A.multi_lesion_patient;
+  const st = A.stochastic_extinction_rescue;
+  const gateRows = mg.gates.map(g => {
+    const cls = g.status === "PASS" ? "ok" : (g.status.includes("LEAK") ? "bad" : "warn");
+    return `<tr><td class="mono">${esc(g.gate)}</td><td><span class="pill ${cls}">${esc(g.status)}</span></td><td class="mono" style="font-size:11px;">${esc(g.value)}</td></tr>`;
+  }).join("");
+  const rhRows = rh.comparisons.map(c => {
+    const cls = c.classification.includes("OUTSIDE") || c.classification.includes("OVERPREDICTED") ? "bad" :
+                (c.classification.includes("CIRCULAR") || c.classification.includes("CALIBRATED") || c.classification.includes("INDICATION") ? "warn" : "accent");
+    return `<tr><td>${esc(c.metric)}</td><td class="num">${c.observed_human}</td><td class="num">${c.model_value}</td><td class="num">${c.fold_error}&times;</td><td><span class="pill ${cls}">${esc(c.classification)}</span></td><td class="muted" style="font-size:11px;">${esc(c.note)}</td></tr>`;
+  }).join("");
+  const lesRows = ml.lesions.map(l => `<tr><td style="font-weight:600;">${esc(l.lesion)}</td><td class="num">${l.d0_cm} &rarr; ${l.d_end_cm} cm</td><td class="num">${l.dd_pct}%</td><td class="num">${l.resistant_plus_escape_pct}%</td><td><span class="pill ${l.lesion_status==='SHRINKING_PR'?'ok':'warn'}">${esc(l.lesion_status)}</span></td></tr>`).join("");
+  document.getElementById("tab-audit81").innerHTML = `
+    <div class="callout bad"><strong>First-Principles Peer-Review Audit (v8.1):</strong> Directly confronts 4 critiques — incorrect math assumptions, unvalidated parameters, oversimplified tumour biology, and overstated conclusions. Zero spin.</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">10-Gate Math Audit</div><div class="kpi-val warn-t">${mg.n_strict_pass} / ${mg.n_gates}</div><div class="kpi-sub">${mg.n_flagged_or_caveated} flagged/caveated (Drug B leak!)</div></div>
+      <div class="kpi"><div class="kpi-label">FIM/SVD Identifiability</div><div class="kpi-val bad-t">${idf.effective_rank} / ${idf.n_parameters_tested}</div><div class="kpi-sub">Nullspace dim = ${idf.nullspace_dimension} (fu_A norm=0)</div></div>
+      <div class="kpi"><div class="kpi-label">Blind Human Out-of-Sample</div><div class="kpi-val bad-t">${rh.independent_out_of_sample_validated_count} / ${rh.total_comparisons}</div><div class="kpi-sub">Separates circular anchors vs real tests</div></div>
+      <div class="kpi"><div class="kpi-label">Stochastic Rare-R (N=${st.n_trajectories})</div><div class="kpi-val">${st.median_final_R_cells} cells</div><div class="kpi-sub">p90=${st.p90_final_R_cells} · cure=${st.true_extinction_cure_pct}%</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>10-Gate Mathematical Audit (No Clamping Tricks)</h2>
+        <div class="table-wrap"><table><tr><th>Gate</th><th>Status</th><th>Measured Value</th></tr>${gateRows}</table></div>
+      </div>
+      <div class="card">
+        <h2>Multiscale 3-Shell Radial Diffusion-Reaction Tumour (180 d)</h2>
+        ${lineChart([
+          { label: "Viable Rim (cm³)", data: s3.rim_cm3, color: "#38bdf8" },
+          { label: "Hypoxic Mantle (cm³)", data: s3.mantle_cm3, color: "#f59e0b" },
+          { label: "Necrotic Core (cm³)", data: s3.necrotic_cm3, color: "#94a3b8" },
+          { label: "Total Volume (cm³)", data: s3.total_cm3, color: "#10b981", dash: "4,3" },
+        ], s3.timeseries_sample_days, { ymin: 0 })}
+        <p class="muted" style="font-size:11px;margin:6px 0 0;">End state: Rim ${s3.end_viable_rim_cm3} · Mantle ${s3.end_hypoxic_mantle_cm3} · Necrotic ${s3.end_necrotic_core_cm3} cm³ · MDSC ${s3.end_mdsc_rel}&times; · CAF ${s3.end_caf_rel}&times; · R+Esc ${(s3.end_resistant_plus_escape_frac*100).toFixed(1)}%</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Real-Human Clinical Benchmark Audit (Separating Circular Anchors vs Mismatches)</h2>
+      <div class="table-wrap"><table><tr><th>Metric</th><th class="num">Real Human</th><th class="num">Model</th><th class="num">FE</th><th>Classification</th><th>Honest Note</th></tr>${rhRows}</table></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>4-Lesion Heterogeneous Virtual Human (SoD &Delta;D=${ml.patient_level_sum_of_diameters_dd_pct}%)</h2>
+        <div class="table-wrap"><table><tr><th>Lesion</th><th class="num">Diameter</th><th class="num">&Delta;D</th><th class="num">R+Esc</th><th>Status</th></tr>${lesRows}</table></div>
+      </div>
+      <div class="card">
+        <h2>Exact Structural Degeneracies (FIM / SVD)</h2>
+        <div class="mono" style="font-size:11px;margin-bottom:6px;">Singular values: [${idf.singular_values.join(", ")}]</div>
+        <ul style="margin:4px 0 0 18px;padding:0;font-size:12px;">
+          ${idf.exact_structural_degeneracies.map(d => `<li style="margin-bottom:5px;">${esc(d)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>`;
 })();
 </script>
 </body>
@@ -1087,10 +1151,14 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
 def main() -> None:
     if not SNAP_PATH.exists():
         raise FileNotFoundError(f"Snapshot missing: {SNAP_PATH}. Run: python3 run_oncovex8.py --snapshot")
+    audit_path = ROOT / "results" / "oncovex8_v81_audit.json"
+    if not audit_path.exists():
+        raise FileNotFoundError(f"Audit JSON missing: {audit_path}. Run: python3 scripts/run_scientific_audit_v81.py")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
-    # Protect against accidental closing script tags in JSON strings
+    audit_raw = json.dumps(json.loads(audit_path.read_text(encoding="utf-8")), separators=(",", ":"))
     snap_safe = snap_raw.replace("</script>", "<\\/script>")
-    html = HTML_TEMPLATE.replace("__SNAPSHOT_JSON__", snap_safe)
+    audit_safe = audit_raw.replace("</script>", "<\\/script>")
+    html = HTML_TEMPLATE.replace("__SNAPSHOT_JSON__", snap_safe).replace("__AUDIT81_JSON__", audit_safe)
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")
     print(f"Built {OUT_INDEX} and {OUT_DASH} ({len(html):,} bytes, byte-identical).")

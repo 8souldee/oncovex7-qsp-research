@@ -160,15 +160,29 @@ def sample_parameter_matrix(
     else:
         raise ValueError(f"Unsupported sampling method '{method}'")
 
+    from scipy.stats import lognorm as sp_lognorm, norm as sp_norm
+
     X = np.empty((n_samples, d), dtype=float)
+    eps_u = 1e-6
     for j, name in enumerate(names):
         lo, hi, dist = priors_map[name]
+        u = np.clip(U[:, j], eps_u, 1.0 - eps_u)
         if dist == "lognormal":
-            log_lo, log_hi = math.log(max(1e-6, lo)), math.log(max(1e-5, hi))
-            X[:, j] = np.exp(log_lo + U[:, j] * (log_hi - log_lo))
-        else:
-            # Uniform over [lo, hi] (safe bounded support for QMC/LHS)
+            # Interpret [lo, hi] as 95% central credible interval (2.5th to 97.5th percentile)
+            log_lo, log_hi = math.log(max(1e-9, lo)), math.log(max(1e-8, hi))
+            mu = 0.5 * (log_lo + log_hi)
+            sigma = max(1e-6, (log_hi - log_lo) / (2.0 * 1.959963984540054))
+            X[:, j] = sp_lognorm.ppf(u, s=sigma, scale=math.exp(mu))
+        elif dist == "normal":
+            # Interpret [lo, hi] as 95% central interval (mean +/- 1.96 SD), clipped strictly to positive support
+            mu = 0.5 * (lo + hi)
+            sigma = max(1e-6, (hi - lo) / (2.0 * 1.959963984540054))
+            raw = sp_norm.ppf(u, loc=mu, scale=sigma)
+            X[:, j] = np.clip(raw, max(1e-6, lo * 0.5), hi * 1.5)
+        elif dist == "uniform":
             X[:, j] = lo + U[:, j] * (hi - lo)
+        else:
+            raise ValueError(f"Unsupported prior distribution '{dist}' for parameter '{name}'")
     return names, X
 
 
