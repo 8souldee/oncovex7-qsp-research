@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-label="ONCOVEX-X virtual lab head-to-head comparison vs Legacy ONCOVEX-7 and OX-TKI Only across 46 active ODE states">
+  <defs>
+    <linearGradient id="xbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0f1c30"/>
+    </linearGradient>
+    <linearGradient id="oxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="920" height="350" rx="16" fill="url(#xbg)" stroke="#24324d" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">ONCOVEX-X Virtual Lab Scorecard (46/46 Active States · Tumor Kill Frozen)</text>
+  <text x="32" y="53" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">In-silico candidate profile · Paired Central Indian cohort (n=16, fragile ILD + TB rifampin + azole) · NOT a clinical drug</text>
+
+  <!-- Left panel: Safe Win % -->
+  <g transform="translate(32,78)">
+    <rect width="415" height="202" rx="12" fill="#131f35" stroke="#24324d" stroke-width="1"/>
+    <text x="18" y="26" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Whole-Body Safe Win (ORR + Safe Liver &amp; Lung)</text>
+
+    <text x="18" y="64" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Placebo</text>
+    <rect x="165" y="52" width="185" height="14" rx="7" fill="#0b1220"/>
+    <text x="358" y="64" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">0.0%</text>
+
+    <text x="18" y="100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">ONCOVEX-7 (Legacy)</text>
+    <rect x="165" y="88" width="185" height="14" rx="7" fill="#0b1220"/>
+    <rect x="165" y="88" width="46.2" height="14" rx="7" fill="#f59e0b"/>
+    <text x="358" y="100" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11">25.0%</text>
+
+    <text x="18" y="136" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">OX-TKI Only (30/10/60)</text>
+    <rect x="165" y="124" width="185" height="14" rx="7" fill="#0b1220"/>
+    <rect x="165" y="124" width="69.4" height="14" rx="7" fill="#38bdf8"/>
+    <text x="358" y="136" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">37.5%</text>
+
+    <text x="18" y="172" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">ONCOVEX-X (Full)</text>
+    <rect x="165" y="160" width="185" height="14" rx="7" fill="#0b1220"/>
+    <rect x="165" y="160" width="150.2" height="14" rx="7" fill="url(#oxGrad)"/>
+    <text x="358" y="172" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">81.2%</text>
+  </g>
+
+  <!-- Right panel: FVC Lung Preserved & N=15,000 DDI -->
+  <g transform="translate(468,78)">
+    <rect width="420" height="202" rx="12" fill="#131f35" stroke="#24324d" stroke-width="1"/>
+    <text x="18" y="26" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Organ Injury &amp; N=15,000 DDI Stress Test</text>
+
+    <text x="18" y="60" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Fragile ILD Safe Win</text>
+    <text x="402" y="60" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">0.0% → 87.5%</text>
+
+    <text x="18" y="88" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Gr 3+ Liver Injury (ALT)</text>
+    <text x="402" y="88" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">12.5% → 0.0%</text>
+
+    <text x="18" y="116" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Gr 3+ Lung Injury (irILD)</text>
+    <text x="402" y="116" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">43.8% → 0.0%</text>
+
+    <text x="18" y="144" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">FVC Lung Decline (All / ILD)</text>
+    <text x="402" y="144" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">-205.7→-71.5 / -374.9→-129.4 mL/yr</text>
+
+    <text x="18" y="172" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Optimal AUC Window (N=15k, no swap)</text>
+    <text x="402" y="172" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">83.5% → 98.0%</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,296)">
+    <rect width="856" height="36" rx="8" fill="#0f172a" stroke="#24324d" stroke-width="1"/>
+    <text x="18" y="22" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">DILI Zone (AUC ≥1.8×): 7.78–9.18% → 0.00%  |  Flow Error: 0.0 L/h  |  Molar Drift: 1.88e-13  |  14-Pt Gate: 13/14 (92.9%)</text>
+  </g>
+</svg>

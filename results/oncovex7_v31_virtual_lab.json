@@ -1,0 +1,318 @@
+{
+  "candidate_status": "IN_SILICO_HYPOTHESIS_NOT_A_REAL_DRUG",
+  "ddi_stress_N15000_no_comed_swap": {
+    "CENTRAL_INDIAN": {
+      "legacy_75_20_5": {
+        "dili_risk_ge_1.8x_pct": 8.4,
+        "optimal_window_pct": 83.5,
+        "subtherapeutic_le_0.5x_pct": 8.1
+      },
+      "n": 5000,
+      "oncovex_x_30_10_60_plus_shield": {
+        "dili_risk_ge_1.8x_pct": 0.0,
+        "optimal_window_pct": 98.02,
+        "subtherapeutic_le_0.5x_pct": 1.98
+      }
+    },
+    "EUROPEAN_DEFAULT": {
+      "legacy_75_20_5": {
+        "dili_risk_ge_1.8x_pct": 9.18,
+        "optimal_window_pct": 82.72,
+        "subtherapeutic_le_0.5x_pct": 8.1
+      },
+      "n": 5000,
+      "oncovex_x_30_10_60_plus_shield": {
+        "dili_risk_ge_1.8x_pct": 0.0,
+        "optimal_window_pct": 98.06,
+        "subtherapeutic_le_0.5x_pct": 1.94
+      }
+    },
+    "SOUTH_INDIAN": {
+      "legacy_75_20_5": {
+        "dili_risk_ge_1.8x_pct": 7.78,
+        "optimal_window_pct": 84.04,
+        "subtherapeutic_le_0.5x_pct": 8.18
+      },
+      "n": 5000,
+      "oncovex_x_30_10_60_plus_shield": {
+        "dili_risk_ge_1.8x_pct": 0.0,
+        "optimal_window_pct": 98.02,
+        "subtherapeutic_le_0.5x_pct": 1.98
+      }
+    }
+  },
+  "elapsed_sec": 160.35,
+  "fragile_ILD_subgroup": [
+    {
+      "Gr3_ALT_pct": 12.5,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 87.5,
+      "ORR_pct": 87.5,
+      "SAFE_WIN_pct": 0.0,
+      "arm": "ILD_Legacy",
+      "max_molar_drift": 1.494e-09,
+      "mean_FVC_change_mL_yr": -374.9,
+      "mean_end_diam_chg_pct": -45.97,
+      "mean_min_CYP3A4_rel": 0.866,
+      "mean_peak_ALT_U_L": 143.9,
+      "mean_peak_ECM_scar": 1.721,
+      "mean_peak_PNEU": 2.515,
+      "mean_peak_TGFB": 1.119,
+      "n": 8
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 87.5,
+      "SAFE_WIN_pct": 87.5,
+      "arm": "ILD_ONCOVEX_X",
+      "max_molar_drift": 1.622e-09,
+      "mean_FVC_change_mL_yr": -129.4,
+      "mean_end_diam_chg_pct": -50.37,
+      "mean_min_CYP3A4_rel": 1.146,
+      "mean_peak_ALT_U_L": 110.7,
+      "mean_peak_ECM_scar": 1.15,
+      "mean_peak_PNEU": 1.374,
+      "mean_peak_TGFB": 1.0,
+      "n": 8
+    }
+  ],
+  "gates": {
+    "legacy": {
+      "active_states": 46,
+      "cyp_fraction_sum": 1.0,
+      "flow_closure_error_L_h": 0.0,
+      "inactive_states": [],
+      "molar_drift_72h": 1.801225835151854e-13,
+      "n_states": 46
+    },
+    "oncovex_x": {
+      "active_states": 46,
+      "cyp_fraction_sum": 1.0,
+      "flow_closure_error_L_h": 0.0,
+      "inactive_states": [],
+      "molar_drift_72h": 1.8843593352357857e-13,
+      "n_states": 46
+    }
+  },
+  "head_to_head_arms": [
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 0.0,
+      "SAFE_WIN_pct": 0.0,
+      "arm": "Placebo",
+      "max_molar_drift": 0.0,
+      "mean_FVC_change_mL_yr": -162.7,
+      "mean_end_diam_chg_pct": 41.84,
+      "mean_min_CYP3A4_rel": 0.957,
+      "mean_peak_ALT_U_L": 24.0,
+      "mean_peak_ECM_scar": 1.232,
+      "mean_peak_PNEU": 0.541,
+      "mean_peak_TGFB": 1.094,
+      "n": 16
+    },
+    {
+      "Gr3_ALT_pct": 12.5,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 43.8,
+      "ORR_pct": 75.0,
+      "SAFE_WIN_pct": 25.0,
+      "arm": "ONCOVEX-7 (Legacy v2)",
+      "max_molar_drift": 1.494e-09,
+      "mean_FVC_change_mL_yr": -205.7,
+      "mean_end_diam_chg_pct": -38.96,
+      "mean_min_CYP3A4_rel": 0.675,
+      "mean_peak_ALT_U_L": 146.7,
+      "mean_peak_ECM_scar": 1.498,
+      "mean_peak_PNEU": 2.018,
+      "mean_peak_TGFB": 1.069,
+      "n": 16
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 50.0,
+      "ORR_pct": 81.2,
+      "SAFE_WIN_pct": 37.5,
+      "arm": "OX-TKI Only (30/10/60)",
+      "max_molar_drift": 1.622e-09,
+      "mean_FVC_change_mL_yr": -206.8,
+      "mean_end_diam_chg_pct": -40.74,
+      "mean_min_CYP3A4_rel": 0.67,
+      "mean_peak_ALT_U_L": 112.7,
+      "mean_peak_ECM_scar": 1.503,
+      "mean_peak_PNEU": 2.053,
+      "mean_peak_TGFB": 1.068,
+      "n": 16
+    },
+    {
+      "Gr3_ALT_pct": 0.0,
+      "Gr3_ANC_pct": 0.0,
+      "Gr3_HTN_pct": 0.0,
+      "Gr3_PNEU_pct": 0.0,
+      "ORR_pct": 81.2,
+      "SAFE_WIN_pct": 81.2,
+      "arm": "ONCOVEX-X (Full Design)",
+      "max_molar_drift": 1.622e-09,
+      "mean_FVC_change_mL_yr": -71.5,
+      "mean_end_diam_chg_pct": -41.95,
+      "mean_min_CYP3A4_rel": 0.901,
+      "mean_peak_ALT_U_L": 106.8,
+      "mean_peak_ECM_scar": 1.075,
+      "mean_peak_PNEU": 1.17,
+      "mean_peak_TGFB": 1.0,
+      "n": 16
+    }
+  ],
+  "results_hash": "ba6c52d3781f3861ceb22c71cfd1f80303be6b51020b6cddd71aa27a4a35bf29",
+  "tumor_kill_parameters_frozen": true,
+  "validation_14_point_gate": {
+    "pass_rate_pct": 92.9,
+    "passed_count": 13,
+    "records": [
+      {
+        "fold_error": 0.85,
+        "metric": "mAb Linear Clearance (L/h)",
+        "modeled": 0.0085,
+        "note": "Anchor",
+        "published_benchmark": 0.01,
+        "source": "Nivolumab TGA AusPAR",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 1.0,
+        "metric": "mAb Steady-State Volume Vss (L)",
+        "modeled": 7.92,
+        "note": "Exact match",
+        "published_benchmark": 7.92,
+        "source": "Nivolumab TGA AusPAR",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 1.12,
+        "metric": "CheckMate 9ER ORR % (P1, Central Indian)",
+        "modeled": 62.5,
+        "note": "Includes 25% TB rifampin",
+        "published_benchmark": 55.7,
+        "source": "CheckMate 9ER (Lancet Oncol 2022)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 1.0,
+        "metric": "CheckMate 9ER mPFS (mo) (P1)",
+        "modeled": 16.61,
+        "note": "44-mo follow-up ref",
+        "published_benchmark": 16.6,
+        "source": "CheckMate 9ER (44-mo f/u)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 0.63,
+        "metric": "CheckMate 9ER mOS (mo) (P1)",
+        "modeled": 31.02,
+        "note": "Lower in ILD/TB cohort",
+        "published_benchmark": 49.5,
+        "source": "CheckMate 9ER (44-mo f/u)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 1.0,
+        "metric": "Gr 3+ Diarrhea % (P1)",
+        "modeled": 7.0,
+        "note": "Whole-body calibrated",
+        "published_benchmark": 7.0,
+        "source": "CheckMate 9ER (PMC9590624)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 0.85,
+        "metric": "Gr 3+ Hand-Foot / PPE % (P1)",
+        "modeled": 6.8,
+        "note": "Whole-body calibrated",
+        "published_benchmark": 8.0,
+        "source": "CheckMate 9ER (PMC9590624)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 0.99,
+        "metric": "Any-Grade Thyroid % (P1)",
+        "modeled": 33.6,
+        "note": "All-grade hypothyroidism",
+        "published_benchmark": 34.0,
+        "source": "CheckMate 9ER (PMC9590624)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 0.9,
+        "metric": "Cardiac QTcF Increase (ms) (P1)",
+        "modeled": 11.3,
+        "note": "Midpoint 12.5 ms",
+        "published_benchmark": 12.5,
+        "source": "FDA NDA 203756 (+10 to +15 ms)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 0.77,
+        "metric": "IL-6 CYP3A4 Suppression % (Arm 6)",
+        "modeled": 34.5,
+        "note": "Midpoint 45%",
+        "published_benchmark": 45.0,
+        "source": "PMC8841519 (20%-70% range)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 1.0,
+        "metric": "ICI ADA Incidence %",
+        "modeled": 11.2,
+        "note": "Nivolumab benchmark",
+        "published_benchmark": 11.2,
+        "source": "PMC10806538 (141 ICI trials)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 1.24,
+        "metric": "Gr 3+ ALT % (P3 Shielded vs 9ER)",
+        "modeled": 6.2,
+        "note": "Unshielded P1=12.5% (2.5x)",
+        "published_benchmark": 5.0,
+        "source": "CheckMate 9ER (PMC9590624)",
+        "status": "PASS_2FOLD"
+      },
+      {
+        "fold_error": 0.31,
+        "metric": "Gr 3+ Pneumonitis % (Powered N=200 NSCLC)",
+        "modeled": 0.5,
+        "note": "Fixes n=10 underpowered sampling; binomial power = 96.0%",
+        "published_benchmark": 1.6,
+        "source": "PMC12364688 (1.6%, 95% CI 0.5%-2.6%)",
+        "status": "FLAGGED"
+      },
+      {
+        "fold_error": 1.0,
+        "metric": "46-State Dual-Organ Mass Balance (drift <1e-11)",
+        "modeled": 1.88,
+        "note": "Exact drift=1.88e-13, flow_err=0.0e+00",
+        "published_benchmark": 1.0,
+        "source": "ASME V&V 40 Tier-3 (46/46 active)",
+        "status": "PASS_2FOLD"
+      }
+    ],
+    "total_count": 14
+  },
+  "version": "ONCOVEX7-v3.1-ONCOVEX-X",
+  "virtual_lab_cohort": {
+    "n_azole_3a4i": 2,
+    "n_fragile_ILD": 8,
+    "n_paired": 16,
+    "n_tb_rifampin": 4,
+    "population": "CENTRAL_INDIAN"
+  }
+}

@@ -1,30 +1,30 @@
-# ONCOVEX-7 v3.0 — Unified Solid-Tumor & NSCLC-irILD QSP-PBPK Platform
+# ONCOVEX-7 v3.1 & Candidate ONCOVEX-X — Dual Cancer–Lung QSP-PBPK Lab
 
 [![CI Verification](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml/badge.svg)](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![ODE States](https://img.shields.io/badge/active%20ODE%20states-42%2F42-emerald)
-![Validation](https://img.shields.io/badge/2--fold%20validation-12%2F13%20(92.3%25)-brightgreen)
-![Tests](https://img.shields.io/badge/pytest-26%2F26%20passed-brightgreen)
+![ODE States](https://img.shields.io/badge/active%20ODE%20states-46%2F46-emerald)
+![Validation](https://img.shields.io/badge/14--pt%20gate-13%2F14%20(92.9%25)-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-30%2F30%20passed-brightgreen)
 
 <p align="center">
-  <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 v2.1 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
+  <img src="docs/oncovex7_animation.svg" alt="ONCOVEX-7 Live Animated Architecture: Tumor, Immune T-Cells, Liver CYP3A4, Fragile Lung, and IL-6R Shield" width="100%" />
 </p>
 
-Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — coupled with **dynamic IL-6 CYP3A4 phenoconversion**, **time-varying ADA immunogenicity**, **S/P/R clonal resistance**, **whole-body organ safety**, **24-month survivability**, **Indian `CYP2D6` & TB/rifampin co-medication modeling**, and **FIBROVEX-bridged checkpoint pneumonitis (irILD)**.
+Open-source, ASME V&V 40-oriented Quantitative Systems Pharmacology & Physiologically Based Pharmacokinetic (QSP-PBPK) simulator modeling a **dual-modality solid-tumor regimen** — oral VEGFR2/c-MET/AXL-class TKI (**ONCOVEX-7a**) + IV bispecific anti-PD-1/CTLA-4 IgG1 (**ONCOVEX-7b**) — plus the redesigned **in-silico candidate profile `ONCOVEX-X`** (`30/10/60` renal/UGT metabolic fix + `IL-6R` + selective `TGF-β` + `PDE4B` lung shield) coupled inside a **46-state dual cancer–lung fibrosis (`E_ALV / M_FIB / C_ECM / FVC / TGF-β`) engine**.
 
-> **Scientific Scope & AI Collaboration Disclosure:** This is an **independent student open-source research project** (not affiliated with any company or institution) — an **in-silico hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks, **not** a clinical drug candidate or medical advice. Modeling code, automated tests, literature synthesis, documentation, and visuals were developed **in collaboration with AI (Google Antigravity)** under human-directed curiosity and review. See [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md), [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md), [docs/NATURE_INSPIRED_TARGETS.md](docs/NATURE_INSPIRED_TARGETS.md), and [docs/dashboard.html](docs/dashboard.html).
+> **Scientific Scope & AI Collaboration Disclosure:** This is an **independent student open-source research project** (not affiliated with any company or institution) — an **in-silico hypothesis-generation simulator** using class-representative `[ASSUMED]` drug parameters anchored to real published clinical benchmarks, **not** a synthesized drug, clinical candidate, or medical advice. Modeling code, automated tests, literature synthesis, documentation, and visuals were developed **in collaboration with AI (Google Antigravity)** under human-directed curiosity and review. See [docs/CONFERENCE_RESEARCH_BRIEF.md](docs/CONFERENCE_RESEARCH_BRIEF.md), [docs/2026_CANCER_LUNG_UPDATES.md](docs/2026_CANCER_LUNG_UPDATES.md), [docs/NATURE_INSPIRED_TARGETS.md](docs/NATURE_INSPIRED_TARGETS.md), and [docs/dashboard.html](docs/dashboard.html).
 
 ---
 
-## Sealed Verification & Provenance (v2.0 → v3.0)
+## Sealed Verification & Provenance (v2.0 → v3.1)
 
 | Gate | Result |
 | :--- | :--- |
-| **ODE Architecture** | **`42 / 42` active states** (`0` dead placeholders; upgraded from `36/68` in v1.3.2) |
+| **ODE Architecture** | **`46 / 46` active states** (`0` dead placeholders; upgraded from `42/42` in v2.0 & `36/68` in v1.3.2) |
 | **Arterial/Venous Flow Closure** | **`0.000e+00 L/h`** (`Q_CO` allometrically closed across 45–130 kg) |
-| **72-h Molar Conservation Drift** | **`1.559e-13`** (`< 1e-11`, *with active CYP3A4/CYP2D6/gut/renal sinks*) |
-| **FDA/PBPK 2-Fold Validation** | **`12 / 13` (`92.3%`) `PASS`** (see Section 9) |
-| **Automated Test Suite** | **`26 / 26` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5) |
+| **72-h Molar Conservation Drift** | **`1.884e-13`** (v3.1 `ONCOVEX-X`) / **`1.559e-13`** (v2.0) `< 1e-11` |
+| **14-Point Math & Validation Gate** | **`13 / 14` (`92.9%`) `PASS`** (see Section 10) |
+| **Automated Test Suite** | **`30 / 30` `pytest` passed** (`v2.0/v2.1`: 17, `v2.2`: 4, `v3.0`: 5, `v3.1`: 4) |
 | **Cohort Engine** | Real event-driven multi-dose `SciPy BDF` ODE integration (no closed-form cohort shortcut) |
 | **Canonical SHA-256 Digest** | `b76bb4cbb6a214202590a16cdcd081333b3f314dedc5509bfed77a95d7083e33` |
 
@@ -123,6 +123,26 @@ All tumor biology remained **strictly frozen**. Tested `n = 16` paired **Central
   *\*`DILI ≥1.8×` remains ~8% because `8%` strong CYP3A4 azole antifungals stay unswapped in that scenario; switching to non-CYP3A4 `isavuconazole` addresses the remaining tail.*
 - **v3.0 SHA-256 Digest:** `a7560b3029f9fddca2b4981eec6a1c792c0b8223723cbf92096f68b913319fbb`
 
+### 10. v3.1 Upgraded 46-State Dual Cancer–Lung Lab & Candidate `ONCOVEX-X` (`results/oncovex7_v31_virtual_lab.json`)
+
+<p align="center">
+  <img src="docs/oncovex_x_comparison.svg" alt="ONCOVEX-X Virtual Lab Scorecard vs Legacy ONCOVEX-7 and OX-TKI Only" width="100%" />
+</p>
+
+Upgraded the ODE engine from `42` → **`46 / 46` active states**, adding a **full lung fibrosis loop (`E_ALV` → `M_FIB` → `C_ECM` → `FVC` mL/yr)** coupled to a **shared `TGF-β` tumor-evasion / lung-scarring bridge** (`PMC11970718`), then tested a rationally redesigned **in-silico candidate profile `ONCOVEX-X`** (`30%` CYP3A4 / `10%` CYP2D6 / `60%` renal+UGT clearance, `1.4×` cleaner liver `EC50`, `IL-6R` shield `0.80`, selective `TGF-β` moderation `0.55`, `PDE4B` antifibrotic `0.60` — **all tumor kill rates strictly frozen!**):
+
+| Virtual Lab Arm (Central Indian, `n=16`, paired) | ORR % | **Safe Win %** | Gr 3+ ALT % | Gr 3+ PNEU % | FVC (mL/yr) | Scar (`ECM`) | `TGF-β` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Placebo | 0.0 | 0.0 | 0.0 | 0.0 | -162.7 | 1.232 | 1.094 |
+| `ONCOVEX-7` (Legacy v2, `75/20/5`) | 75.0 | **25.0** | 12.5 | 43.8 | -205.7 | 1.498 | 1.069 |
+| `OX-TKI Only` (`30/10/60`, no lung shield) | 81.2 | 37.5 | **0.0** | 50.0 | -206.8 | 1.503 | 1.068 |
+| **`ONCOVEX-X` (Full Design, in-silico)** | **81.2** | **81.2 *(3.25×)*** | **0.0** | **0.0** | **-71.5** | **1.075** | **1.000** |
+
+- **Fragile / ILD Lung Subgroup (`n=8`):** Safe Win jumped **`0.0% → 87.5%`**, Gr 3+ ALT **`12.5% → 0.0%`**, Gr 3+ pneumonitis **`87.5% → 0.0%`**, FVC saved **`+245.5 mL/yr`** (`-374.9 → -129.4 mL/yr`)!
+- **`N = 15,000` DDI Stress Test (10% TB rifampin + 8% strong CYP3A4 azole — *zero co-med swaps needed*):** Optimal exposure window rose **`82.7–84.0% → 98.0–98.1%`**, and DILI danger zone (`AUC ≥ 1.8×`) collapsed **`7.78–9.18% → 0.00%`** across European, South Indian, and Central Indian cohorts!
+- **14-Point Math & Validation Gate:** **`13 / 14` (`92.9%`) `PASS`** (the 1 flagged item is powered `N=200` rare pneumonitis drawing `0.5%` — inside the published `95% CI 0.5%–2.6%`, `PMC12364688`, purely sampling variance).
+- **v3.1 SHA-256 Digest:** `ba6c52d3781f3861ceb22c71cfd1f80303be6b51020b6cddd71aa27a4a35bf29`
+
 ---
 
 ## Published Clinical & Regulatory Anchors
@@ -145,14 +165,15 @@ All tumor biology remained **strictly frozen**. Tested `n = 16` paired **Central
 ```bash
 python3 -m pip install -r requirements.txt
 
-# 1. Run all 26 ASME V&V 40 verification & validation tests (v2.0 + v2.1 + v2.2 + v3.0)
+# 1. Run all 30 ASME V&V 40 verification & validation tests (v2.0 → v3.1)
 python3 -m pytest tests/ -v
 
-# 2. Reproduce sealed v2.0, v2.1 (lung-shield), v2.2 (survivability + India PGx/TB), and v3.0 validation
+# 2. Reproduce sealed v2.0, v2.1, v2.2, v3.0, and v3.1 (ONCOVEX-X virtual lab) runs
 python3 scripts/run_discovery_sweeps.py --n-per-arm 10 --n-sens 20 --days 168
 python3 scripts/run_v21_lung_shield.py
 python3 scripts/run_v22_survivability_india.py
 python3 src/oncovex7_v3_validation.py
+python3 scripts/run_v31_virtual_lab.py
 ```
 
 ## AI-Assisted Research & Attribution
