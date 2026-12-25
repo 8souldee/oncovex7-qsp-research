@@ -4,8 +4,9 @@
 
 [![CI Verification](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml/badge.svg)](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![ODE States](https://img.shields.io/badge/ONCOVEX--8%20ODE%20states-56%2F56%20(7%20organs)-emerald)
-![Tests](https://img.shields.io/badge/pytest-74%20tests%20(46%20OX7%20%2B%2028%20OX8)-brightgreen)
+![ODE States](https://img.shields.io/badge/ONCOVEX--8%20ODE%20states-66%2F66%20(12%20organs)-emerald)
+![Tests](https://img.shields.io/badge/pytest-76%20tests%20(46%20OX7%20%2B%2030%20OX8)-brightgreen)
+![Gate 3](https://img.shields.io/badge/Gate%203%20Drug%20B-ZERO%20LEAK%20(%3C1e--14)-brightgreen)
 ![Lab Validation](https://img.shields.io/badge/experimental%20validation-NOT%20COMPLETED-red)
 
 <p align="center">

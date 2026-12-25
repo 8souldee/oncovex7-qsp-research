@@ -2,6 +2,11 @@
 
 All notable milestones of **ONCOVEX-7** and its evolution into **ONCOVEX-8** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
 
+## v8.3.0 — Zero-Leak Full Coupled Engine & 12-Organ Whole-Body Expansion (2026-12-25)
+- **Fixed Gate 3 (`G03`) directly inside the full coupled ODE engine (`src/oncovex8/whole_body_v83.py`):** replaced concentration-based Drug B states with strict molar-amount conservation (`nmol`, `S19-S27`) + 3 explicit sinks (`LIN`, `INT_PD1`, `INT_CTLA4`) + two-pore lymphatic return — eliminating the `-1.763e-04` leak down to machine epsilon (`< 1e-14`), **`10/10` gates PASS** (`66/66` active states).
+- **Expanded physiology from 7 -> 12 organ systems** (adding explicit `[ASSUMED]`/`[ESTIMATED]` proxies): Liver **Total Bilirubin / Hy's Law DILI screen**, **Thyroid (`TSH`/`fT4`)**, **Skin (`PPE`/rash)**, **Pancreas (`Lipase`)**, **Adrenal (`Cortisol`)**, and **Skeletal Muscle (`CK` myositis)**, plus explicit **`R_bp`** blood-to-plasma ratio inside the full ODE engine.
+- **Tab 14 (`14. v8.3 12-Organ & Zero-Leak`)** added to `docs/index.html` & `docs/dashboard.html`; sealed `results/oncovex8_v83_whole_body.json` guarded in `scripts/verify_all_hashes.py` (`15/15` digests); added `tests/test_oncovex8_v83.py`.
+
 ## v8.2.0 — Conserved Drug B, SBML/PEtab, LOSO-CV, Variance Sobol & Packaging (2026-12-23)
 - **Conserved Amount-Based Drug B (`src/oncovex8/pbpk_conserved.py`):** fixed `v3.3`'s `-1.763e-04` (`-0.0176%`) biologic mass leak down to **`6.323e-16`** (machine epsilon, `~2.79e11×` tighter) using nmol amount conservation, explicit internalization/linear/ADA sinks, and two-pore lymphatic return.
 - **Explicit Blood-to-Plasma Ratio (`R_bp`):** eliminates silent `R_bp = 1.0` hepatic extraction assumption (Cabozantinib `MW=501.51`, `fu=0.01` benchmark).

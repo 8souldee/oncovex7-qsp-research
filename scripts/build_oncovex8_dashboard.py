@@ -250,6 +250,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="assistant" type="button">11. AI Assistant</button>
     <button class="tab" data-tab="audit81" type="button">12. v8.1 Audit &amp; Spatial</button>
     <button class="tab" data-tab="v82" type="button">13. v8.2 Conserved &amp; SBML</button>
+    <button class="tab" data-tab="v83" type="button">14. v8.3 12-Organ &amp; Zero-Leak</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -278,9 +279,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-audit81" class="panel"></section>
   <!-- 13. V8.2 CONSERVED PBPK, SBML, LOSO-CV & SOBOL -->
   <section id="tab-v82" class="panel"></section>
+  <!-- 14. V8.3 ZERO-LEAK 66-STATE 12-ORGAN WHOLE-BODY ENGINE -->
+  <section id="tab-v83" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.2 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.3 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -295,6 +298,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script id="oncovex8-data" type="application/json">__SNAPSHOT_JSON__</script>
 <script id="oncovex8-audit-data" type="application/json">__AUDIT81_JSON__</script>
 <script id="oncovex8-v82-data" type="application/json">__V82_JSON__</script>
+<script id="oncovex8-v83-data" type="application/json">__V83_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -1220,6 +1224,60 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
   }
   ["wil-k","wil-n"].forEach(id => document.getElementById(id).addEventListener("input", updateWilson));
   updateWilson();
+
+  // ---------------- 14. V8.3 ZERO-LEAK 66-STATE 12-ORGAN WHOLE-BODY ENGINE ----------------
+  const V83 = JSON.parse(document.getElementById("oncovex8-v83-data").textContent);
+  const g83 = V83.verification_10_gates_v83;
+  const sc83 = V83.scenarios_12_organ;
+  const sLeg = sc83.legacy_healthy_1x, sX = sc83.oncovex_x_healthy_1x, sX2 = sc83.oncovex_x2_healthy_1x, sILD = sc83.oncovex_x2_ild_1x, sOD = sc83.oncovex_x2_5x_overdose;
+  const g83Rows = g83.gates.map(g => `<tr><td class="mono">${esc(g.gate)}</td><td>${statusPill(g.status==="PASS","PASS","FAIL")}</td><td class="mono" style="font-size:11px;">${esc(g.value)}</td></tr>`).join("");
+  const org12Rows = [
+    ["1. Liver: ALT (U/L)", sLeg.organs_12.liver.peak_ALT, sX.organs_12.liver.peak_ALT, sX2.organs_12.liver.peak_ALT, sILD.organs_12.liver.peak_ALT, sOD.organs_12.liver.peak_ALT, "≥200"],
+    ["1. Liver: Bilirubin (mg/dL)", sLeg.organs_12.liver.peak_BILI, sX.organs_12.liver.peak_BILI, sX2.organs_12.liver.peak_BILI, sILD.organs_12.liver.peak_BILI, sOD.organs_12.liver.peak_BILI, "≥2.4 (Hy's)"],
+    ["2. Kidneys: KIM-1 / eGFR", `${sLeg.organs_12.kidneys.peak_KIM1} / ${sLeg.organs_12.kidneys.min_eGFR}`, `${sX.organs_12.kidneys.peak_KIM1} / ${sX.organs_12.kidneys.min_eGFR}`, `${sX2.organs_12.kidneys.peak_KIM1} / ${sX2.organs_12.kidneys.min_eGFR}`, `${sILD.organs_12.kidneys.peak_KIM1} / ${sILD.organs_12.kidneys.min_eGFR}`, `${sOD.organs_12.kidneys.peak_KIM1} / ${sOD.organs_12.kidneys.min_eGFR}`, "KIM1≥3"],
+    ["3. Lungs: PNEU idx", sLeg.organs_12.lungs.peak_PNEU, sX.organs_12.lungs.peak_PNEU, sX2.organs_12.lungs.peak_PNEU, sILD.organs_12.lungs.peak_PNEU, sOD.organs_12.lungs.peak_PNEU, "≥2.2"],
+    ["4. Heart: SBP / dQTcF", `${sLeg.organs_12.heart.peak_SBP} / +${sLeg.organs_12.heart.peak_dQTcF}`, `${sX.organs_12.heart.peak_SBP} / +${sX.organs_12.heart.peak_dQTcF}`, `${sX2.organs_12.heart.peak_SBP} / +${sX2.organs_12.heart.peak_dQTcF}`, `${sILD.organs_12.heart.peak_SBP} / +${sILD.organs_12.heart.peak_dQTcF}`, `${sOD.organs_12.heart.peak_SBP} / +${sOD.organs_12.heart.peak_dQTcF}`, "160 / 20ms"],
+    ["5. Marrow: ANC / PLT / HGB", `${sLeg.organs_12.bone_marrow.nadir_ANC}/${sLeg.organs_12.bone_marrow.nadir_PLT}/${sLeg.organs_12.bone_marrow.nadir_HGB}`, `${sX.organs_12.bone_marrow.nadir_ANC}/${sX.organs_12.bone_marrow.nadir_PLT}/${sX.organs_12.bone_marrow.nadir_HGB}`, `${sX2.organs_12.bone_marrow.nadir_ANC}/${sX2.organs_12.bone_marrow.nadir_PLT}/${sX2.organs_12.bone_marrow.nadir_HGB}`, `${sILD.organs_12.bone_marrow.nadir_ANC}/${sILD.organs_12.bone_marrow.nadir_PLT}/${sILD.organs_12.bone_marrow.nadir_HGB}`, `${sOD.organs_12.bone_marrow.nadir_ANC}/${sOD.organs_12.bone_marrow.nadir_PLT}/${sOD.organs_12.bone_marrow.nadir_HGB}`, "<1/50/8"],
+    ["6. GI: Diarrhea/Colitis idx", sLeg.organs_12.gastrointestinal.peak_GI_TOX, sX.organs_12.gastrointestinal.peak_GI_TOX, sX2.organs_12.gastrointestinal.peak_GI_TOX, sILD.organs_12.gastrointestinal.peak_GI_TOX, sOD.organs_12.gastrointestinal.peak_GI_TOX, "≥2.5"],
+    ["7. CNS: Neurotoxicity idx", sLeg.organs_12.cns.peak_CNS_TOX, sX.organs_12.cns.peak_CNS_TOX, sX2.organs_12.cns.peak_CNS_TOX, sILD.organs_12.cns.peak_CNS_TOX, sOD.organs_12.cns.peak_CNS_TOX, "≥2.2"],
+    ["8. Thyroid: TSH / fT4", `${sLeg.organs_12.thyroid.peak_TSH} / ${sLeg.organs_12.thyroid.nadir_fT4}`, `${sX.organs_12.thyroid.peak_TSH} / ${sX.organs_12.thyroid.nadir_fT4}`, `${sX2.organs_12.thyroid.peak_TSH} / ${sX2.organs_12.thyroid.nadir_fT4}`, `${sILD.organs_12.thyroid.peak_TSH} / ${sILD.organs_12.thyroid.nadir_fT4}`, `${sOD.organs_12.thyroid.peak_TSH} / ${sOD.organs_12.thyroid.nadir_fT4}`, "TSH≥10|fT4<10"],
+    ["9. Skin: PPE / Rash idx", sLeg.organs_12.skin.peak_PPE, sX.organs_12.skin.peak_PPE, sX2.organs_12.skin.peak_PPE, sILD.organs_12.skin.peak_PPE, sOD.organs_12.skin.peak_PPE, "≥2.5"],
+    ["10. Pancreas: Lipase (×ULN)", sLeg.organs_12.pancreas.peak_LIP, sX.organs_12.pancreas.peak_LIP, sX2.organs_12.pancreas.peak_LIP, sILD.organs_12.pancreas.peak_LIP, sOD.organs_12.pancreas.peak_LIP, "≥3.0"],
+    ["11. Adrenal: Cortisol (rel)", sLeg.organs_12.adrenal.nadir_CORT, sX.organs_12.adrenal.nadir_CORT, sX2.organs_12.adrenal.nadir_CORT, sILD.organs_12.adrenal.nadir_CORT, sOD.organs_12.adrenal.nadir_CORT, "<0.55"],
+    ["12. Muscle: CK (×ULN)", sLeg.organs_12.skeletal_muscle.peak_CK, sX.organs_12.skeletal_muscle.peak_CK, sX2.organs_12.skeletal_muscle.peak_CK, sILD.organs_12.skeletal_muscle.peak_CK, sOD.organs_12.skeletal_muscle.peak_CK, "≥5.0"],
+  ].map(r => `<tr><td style="font-weight:600;">${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num bad-t">${r[5]}</td><td class="mono muted">${r[6]}</td></tr>`).join("");
+  document.getElementById("tab-v83").innerHTML = `
+    <div class="callout ok"><strong>Gate 3 (G03) FIXED Directly Inside Full Coupled Engine:</strong> Drug B mass-balance drift dropped from <code>-1.763e-04 (-0.0176%)</code> in v8.1 to <code>${g83.drug_b_drift_72h.toExponential(3)}</code> in v8.3 — zero leak with explicit linear, PD-1, and CTLA-4 sinks + two-pore lymphatic return!</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">Active ODE States (12 Organs)</div><div class="kpi-val ok-t">${g83.active_states} / ${g83.n_states}</div><div class="kpi-sub">Upgraded from 56 (7 organs)</div></div>
+      <div class="kpi"><div class="kpi-label">10-Gate Math Audit (v8.3)</div><div class="kpi-val ok-t">${g83.n_pass} / ${g83.n_gates} PASS</div><div class="kpi-sub">Drug A ${g83.drug_a_drift_72h.toExponential(2)} · B ${g83.drug_b_drift_72h.toExponential(2)}</div></div>
+      <div class="kpi"><div class="kpi-label">5&times; OD Organ Flags</div><div class="kpi-val bad-t">${sOD.n_organ_flags} / 12</div><div class="kpi-sub">Hy's Law: ${sOD.hys_law_dili_flag ? 'TRIGGERED' : 'NO'} (BILI ${sOD.peak_BILI})</div></div>
+      <div class="kpi"><div class="kpi-label">1&times; OX-X2 Organ Flags</div><div class="kpi-val ok-t">${sX2.n_organ_flags} / 12</div><div class="kpi-sub">BILI ${sX2.peak_BILI} · driftB ${sX2.drug_b_drift.toExponential(2)}</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>10-Gate Verification (Full Coupled 66-State Engine)</h2>
+        <div class="table-wrap"><table><tr><th>Gate</th><th>Status</th><th>Measured Value</th></tr>${g83Rows}</table></div>
+      </div>
+      <div class="card">
+        <h2>New Organs 168-Day Curves (OX-X2 5&times; Overdose Stress)</h2>
+        ${lineChart([
+          { label: "Bilirubin (mg/dL, Hy's Law)", data: sOD.timeseries.BILI, color: "#ef4444" },
+          { label: "Thyroid TSH (mIU/L)", data: sOD.timeseries.TSH, color: "#38bdf8" },
+          { label: "Skin PPE idx", data: sOD.timeseries.PPE, color: "#f59e0b" },
+          { label: "Pancreas Lipase (×ULN)", data: sOD.timeseries.LIP, color: "#a855f7" },
+          { label: "Muscle CK (×ULN)", data: sOD.timeseries.CK, color: "#10b981" },
+        ], sOD.timeseries.day, { refLine: 2.4, refLabel: "Hy's Law BILI 2×ULN", ymin: 0 })}
+      </div>
+    </div>
+    <div class="card">
+      <h2>12-Organ Whole-Body Safety Matrix (v8.3 Zero-Leak Engine)</h2>
+      <p class="muted" style="font-size:11.5px;margin-top:0;">${esc(V83.disclaimer)}</p>
+      <div class="table-wrap"><table>
+        <tr><th>Organ Endpoint</th><th class="num">Legacy 1&times;</th><th class="num">OX-X 1&times;</th><th class="num">OX-X2 1&times;</th><th class="num">OX-X2 ILD</th><th class="num">OX-X2 5&times; OD</th><th>Gate</th></tr>
+        ${org12Rows}
+      </table></div>
+    </div>`;
 })();
 </script>
 </body>
@@ -1232,18 +1290,23 @@ def main() -> None:
         raise FileNotFoundError(f"Snapshot missing: {SNAP_PATH}. Run: python3 run_oncovex8.py --snapshot")
     audit_path = ROOT / "results" / "oncovex8_v81_audit.json"
     v82_path = ROOT / "results" / "oncovex8_v82_upgrades.json"
+    v83_path = ROOT / "results" / "oncovex8_v83_whole_body.json"
     if not audit_path.exists():
         raise FileNotFoundError(f"Audit JSON missing: {audit_path}")
     if not v82_path.exists():
         raise FileNotFoundError(f"v8.2 JSON missing: {v82_path}")
+    if not v83_path.exists():
+        raise FileNotFoundError(f"v8.3 JSON missing: {v83_path}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
     audit_raw = json.dumps(json.loads(audit_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v82_raw = json.dumps(json.loads(v82_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    v83_raw = json.dumps(json.loads(v83_path.read_text(encoding="utf-8")), separators=(",", ":"))
     html = (
         HTML_TEMPLATE
         .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
         .replace("__AUDIT81_JSON__", audit_raw.replace("</script>", "<\\/script>"))
         .replace("__V82_JSON__", v82_raw.replace("</script>", "<\\/script>"))
+        .replace("__V83_JSON__", v83_raw.replace("</script>", "<\\/script>"))
     )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")
