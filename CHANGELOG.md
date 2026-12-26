@@ -2,6 +2,13 @@
 
 All notable milestones of **ONCOVEX-7** and its evolution into **ONCOVEX-8** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
 
+## v8.5.0 — Virtual Human Safety Sandbox, 12 Real-Person Archetypes, Dual-Trial OOS & 10,000-Human MC (2026-12-26)
+- **Fast Zero-Allocation 66-State RHS (`src/oncovex8/v85_safety_sandbox.py`):** pre-unpacked scalar ODE closure verified identical to `whole_body_v83.rhs_ode_v83` (`max |Δdy| = 2.27e-13`, `1.39×` faster) with exact closed-loop molar mass balance (`Drug B < 1e-11`).
+- **Closed-Loop CTCAE v5.0 Safety Controller:** daily 12-organ surveillance with dose holds, stepwise RDI dose reductions (`100% -> 75% -> 50%`), antihypertensive rescue (`SBP >= 145 mmHg`), corticosteroid rescue (`irAE/PNEU/ALT/GI/CNS`) with honest `CD8`/`SBP`/`HPA` trade-offs, permanent discontinuation (`Hy's Law`, `Gr 4`, persistent `Gr 3+ > 14d`), and timestamped Safety Event Audit Log.
+- **12 Named Real-Person Virtual Human Archetypes + Paired `N=50` Cohort (`124` full 168-day 66-state ODE runs across 4 cores):** compares Unmanaged vs Protocol-Managed across all 12 organs and evaluates both against **CheckMate 9ER** AND independent out-of-sample **KEYNOTE-426** (exact Wilson 95% CIs, zero retuning).
+- **Vectorized 10,000-Virtual-Human Population PK/DDI/Safety Screen (`0.008 s`):** Rowland & Tozer hepatic clearance + `R_bp` + CYP3A4/2D6 + DDI + Hill `SBP/ALT/QTcF` quantiles and histograms (`10,124` total virtual humans evaluated).
+- **Tab 16 (`16. v8.5 Safety Sandbox`):** live client-side interactive "Real Person" sandbox sliders, 12-archetype trajectory & event-log explorer, 10k population histograms, and dual-trial OOS benchmark; `17/17` sealed SHA-256 digests in CI; `tests/test_oncovex8_v85.py` (`83` total tests).
+
 ## v8.4.0 — Powered 12-Organ Cohorts, Coupled Spatial Tumour, Profile Likelihood & HYP-005 Audit (2026-12-26)
 - **Powered 66-state zero-leak BDF cohorts (`src/oncovex8/v84_clinical_engine.py`, `scripts/run_v84_upgrade.py`):** `N=40` Normal NSCLC + `N=16` Real-World Comorbid (`ILD/CKD/TB`) cohorts with exact **Wilson 95% binomial CIs** across all 12 organ endpoints.
 - **PK/RO-Coupled 3-Shell Spatial Tumour:** feeds real daily systemic unbound PK, VEGF normalization, and PD-1 RO from the 66-state `v8.3` ODE engine directly into the 3-shell radial diffusion-reaction model (Rim / Hypoxic Mantle / Necrotic Core + MDSC/CAF exclusion).

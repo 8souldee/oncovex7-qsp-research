@@ -44,6 +44,7 @@ def check_json_hashes() -> list[str]:
         ("results/oncovex8_v82_upgrades.json", {"results_hash", "elapsed_sec"}),
         ("results/oncovex8_v83_whole_body.json", {"results_hash", "elapsed_sec"}),
         ("results/oncovex8_v84_clinical.json", {"results_hash", "elapsed_sec"}),
+        ("results/oncovex8_v85_safety_sandbox.json", {"results_hash", "elapsed_sec"}),
         ("v1_baseline/fibrovex_results_v1.json", {"results_hash"}),
     ]
     for rel, drop_keys in targets:
@@ -134,7 +135,7 @@ def main() -> None:
     if all_errs:
         print(f"\nIntegrity check FAILED ({len(all_errs)} issue(s)).")
         sys.exit(1)
-    print("\nALL INTEGRITY CHECKS PASSED (16/16 sealed SHA-256 digests, 6/6 SVGs, 2/2 SBML XMLs, links, sync, handoff files).")
+    print("\nALL INTEGRITY CHECKS PASSED (17/17 sealed SHA-256 digests, 6/6 SVGs, 2/2 SBML XMLs, links, sync, handoff files).")
 
 
 if __name__ == "__main__":

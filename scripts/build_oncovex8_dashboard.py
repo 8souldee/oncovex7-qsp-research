@@ -174,6 +174,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .ok-t { color: var(--ok); }
     .warn-t { color: var(--warn); }
     .bad-t { color: var(--bad); }
+    .accent-t { color: var(--accent); }
     .chart-box {
       width: 100%; background: var(--bg-elev); border: 1px solid var(--border);
       border-radius: 8px; padding: 8px; overflow: hidden;
@@ -252,6 +253,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="v82" type="button">13. v8.2 Conserved &amp; SBML</button>
     <button class="tab" data-tab="v83" type="button">14. v8.3 12-Organ &amp; Zero-Leak</button>
     <button class="tab" data-tab="v84" type="button">15. v8.4 Cohort &amp; Profile Lik.</button>
+    <button class="tab" data-tab="v85" type="button">16. v8.5 Safety Sandbox</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -284,9 +286,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-v83" class="panel"></section>
   <!-- 15. V8.4 POWERED COHORTS, HTN AUDIT, COUPLED SPATIAL & PROFILE LIKELIHOOD -->
   <section id="tab-v84" class="panel"></section>
+  <!-- 16. V8.5 VIRTUAL HUMAN SAFETY SANDBOX & 10K POPULATION STRESS -->
+  <section id="tab-v85" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.4 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.5 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -303,6 +307,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script id="oncovex8-v82-data" type="application/json">__V82_JSON__</script>
 <script id="oncovex8-v83-data" type="application/json">__V83_JSON__</script>
 <script id="oncovex8-v84-data" type="application/json">__V84_JSON__</script>
+<script id="oncovex8-v85-data" type="application/json">__V85_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -1348,6 +1353,243 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
       <div class="table-wrap" style="margin-bottom:10px;"><table><tr><th>Parameter</th><th>Identifiability Class</th><th class="num">95% Profile Range</th><th class="num">Max &Delta;&chi;&sup2;</th></tr>${plRows}</table></div>
       <div class="grid g2">${plCharts}</div>
     </div>`;
+
+  // ---------------- 16. V8.5 VIRTUAL HUMAN SAFETY SANDBOX & 10K POPULATION STRESS ----------------
+  const V85 = JSON.parse(document.getElementById("oncovex8-v85-data").textContent);
+  const sbxU = V85.cohort_paired_n50.unmanaged, sbxM = V85.cohort_paired_n50.protocol_managed;
+  const mc10 = V85.population_mc_10k, mcK = mc10.analytical_constants;
+  const fmtW85 = w => `${w.rate_pct}% [${w.ci95_low_pct}, ${w.ci95_high_pct}%]`;
+
+  function histSvg(hU, hM, unitLabel, xRef) {
+    const w = 600, h = 190, pad = { l: 42, r: 12, t: 14, b: 28 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const n = hU.centers.length;
+    const maxC = Math.max(1, ...hU.counts, ...hM.counts);
+    const bw = iw / n;
+    let bars = "";
+    for (let i = 0; i < n; i++) {
+      const hu = (hU.counts[i] / maxC) * ih;
+      const hm = (hM.counts[i] / maxC) * ih;
+      const x = pad.l + i * bw;
+      bars += `<rect x="${(x + 1).toFixed(1)}" y="${(pad.t + ih - hu).toFixed(1)}" width="${(bw * 0.45).toFixed(1)}" height="${hu.toFixed(1)}" fill="#ef4444" fill-opacity="0.72"/>`;
+      bars += `<rect x="${(x + 1 + bw * 0.46).toFixed(1)}" y="${(pad.t + ih - hm).toFixed(1)}" width="${(bw * 0.45).toFixed(1)}" height="${hm.toFixed(1)}" fill="#10b981" fill-opacity="0.80"/>`;
+    }
+    const cMin = hU.centers[0], cMax = hU.centers[n - 1];
+    let ticks = "";
+    for (let i = 0; i <= 4; i++) {
+      const val = cMin + (cMax - cMin) * (i / 4);
+      const tx = pad.l + (i / 4) * iw;
+      ticks += `<text x="${tx.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${Math.round(val)}${unitLabel}</text>`;
+    }
+    let ref = "";
+    if (xRef !== undefined && xRef >= cMin && xRef <= cMax) {
+      const rx = pad.l + ((xRef - cMin) / (cMax - cMin)) * iw;
+      ref = `<line x1="${rx.toFixed(1)}" y1="${pad.t}" x2="${rx.toFixed(1)}" y2="${pad.t + ih}" stroke="#f59e0b" stroke-dasharray="4,3" stroke-width="1.3"/><text x="${(rx - 3).toFixed(1)}" y="${pad.t + 10}" text-anchor="end" font-size="9.5" fill="#f59e0b" font-family="var(--mono)">${xRef}${unitLabel}</text>`;
+    }
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}" role="img">${bars}${ref}${ticks}</svg><div class="legend"><span><i class="swatch" style="background:#ef4444"></i>Unmanaged (n=10,000)</span><span><i class="swatch" style="background:#10b981"></i>Sandbox Protocol-Managed</span></div></div>`;
+  }
+
+  const dualRows = V85.dual_trial_benchmark.rows.map(r => {
+    const cls = r.ci_covers_obs_managed ? "ok" : (r.fold_err_managed && r.fold_err_managed <= 2.0 ? "warn" : "bad");
+    const trShort = r.trial.includes("KEYNOTE") ? "KN-426 (OOS)" : "CM-9ER";
+    return `<tr><td class="mono" style="font-size:11px;">${trShort}</td><td style="font-weight:600;">${esc(r.endpoint)}</td><td class="num">${r.observed_pct}%</td><td class="num">${r.unmanaged_pct}% [${r.unmanaged_ci95[0]}, ${r.unmanaged_ci95[1]}]</td><td class="num">${r.managed_pct}% [${r.managed_ci95[0]}, ${r.managed_ci95[1]}]</td><td><span class="pill ${cls}">${r.ci_covers_obs_managed ? "CI COVERS" : (r.fold_err_managed ? r.fold_err_managed + "x FE" : "0%")}</span></td></tr>`;
+  }).join("");
+
+  const coh85Rows = [
+    ["ORR (RECIST ΔD ≤ -30%)", fmtW85(sbxU.ORR), fmtW85(sbxM.ORR)],
+    ["Gr 3+ HTN (SBP ≥ 160)", fmtW85(sbxU.Gr3_HTN), fmtW85(sbxM.Gr3_HTN)],
+    ["Heart: ΔQTcF ≥ 20 ms", fmtW85(sbxU.QTcF_20ms), fmtW85(sbxM.QTcF_20ms)],
+    ["Liver: Gr 3+ ALT (≥200)", fmtW85(sbxU.Gr3_ALT), fmtW85(sbxM.Gr3_ALT)],
+    ["Liver: Hy's Law DILI", fmtW85(sbxU.Hys_Law), fmtW85(sbxM.Hys_Law)],
+    ["Lungs: Gr 3+ PNEU", fmtW85(sbxU.Gr3_PNEU), fmtW85(sbxM.Gr3_PNEU)],
+    ["GI: Gr 3+ Diarrhea/Colitis", fmtW85(sbxU.Gr3_GI), fmtW85(sbxM.Gr3_GI)],
+    ["Skin: Gr 3+ PPE/Rash", fmtW85(sbxU.Gr3_PPE), fmtW85(sbxM.Gr3_PPE)],
+    ["Kidneys: AKI / KIM-1 ≥ 3", fmtW85(sbxU.Gr3_AKI), fmtW85(sbxM.Gr3_AKI)],
+    ["CNS: Neurotoxicity ≥ 2.2", fmtW85(sbxU.Gr3_CNS), fmtW85(sbxM.Gr3_CNS)],
+    ["Thyroid: Overt Hypothyroid", fmtW85(sbxU.Thyroid_overt), fmtW85(sbxM.Thyroid_overt)],
+    ["Pancreas: Lipase ≥ 3×ULN", fmtW85(sbxU.Pancreas_Lip_Gr3), fmtW85(sbxM.Pancreas_Lip_Gr3)],
+    ["Adrenal: Low Cortisol", fmtW85(sbxU.Adrenal_Low), fmtW85(sbxM.Adrenal_Low)],
+    ["Muscle: CK ≥ 5×ULN", fmtW85(sbxU.Muscle_CK_Gr3), fmtW85(sbxM.Muscle_CK_Gr3)],
+    ["Protocol: Any Dose Hold", "0.0% [0, 7.13%]", fmtW85(sbxM.Any_Hold)],
+    ["Protocol: Permanent DLT Stop", "0.0% [0, 7.13%]", fmtW85(sbxM.Discontinued)],
+  ].map(r => `<tr><td style="font-weight:600;">${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join("");
+
+  const archOpts = V85.archetypes_12.map((a, i) => `<option value="${i}">${esc(a.id)} — ${esc(a.name)}</option>`).join("");
+
+  document.getElementById("tab-v85").innerHTML = `
+    <div class="callout warn">${esc(V85.disclaimer)}</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">Total Virtual Humans</div><div class="kpi-val accent-t">${V85.total_virtual_humans_evaluated.toLocaleString()}</div><div class="kpi-sub">${V85.n_full_ode_runs} full 66-state ODE + 10,000 MC</div></div>
+      <div class="kpi"><div class="kpi-label">N=50 Gr 3+ HTN (Unmanaged → Managed)</div><div class="kpi-val ok-t">${sbxU.Gr3_HTN.rate_pct}% &rarr; ${sbxM.Gr3_HTN.rate_pct}%</div><div class="kpi-sub">Antihypertensive rescue (-14 mmHg)</div></div>
+      <div class="kpi"><div class="kpi-label">Mean Drug A RDI (Managed)</div><div class="kpi-val">${sbxM.mean_rdi_a_pct}%</div><div class="kpi-sub">Holds ${sbxM.Any_Hold.rate_pct}% · DLT Stop ${sbxM.Discontinued.rate_pct}%</div></div>
+      <div class="kpi"><div class="kpi-label">Max Drug B Drift (${V85.n_full_ode_runs} runs)</div><div class="kpi-val ok-t">${Math.max(sbxU.max_drug_b_drift, sbxM.max_drug_b_drift).toExponential(2)}</div><div class="kpi-sub">Zero-leak closed-loop conservation</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Interactive "Real Person" Live Safety Sandbox (Instant Rowland &amp; Tozer + Hill Emax Screen)</h2>
+      <p class="muted" style="font-size:11px;margin-top:0;">Adjust a hypothetical adult's physiology, pharmacogenomics, DDI co-medications, and supportive-care rules to inspect predicted exposure &amp; CTCAE v5 risk instantaneously. <strong>Research hypothesis sandbox only — NOT clinical dosing advice.</strong></p>
+      <div class="grid g3" style="gap:10px;margin-bottom:10px;">
+        <label class="muted" style="font-size:11px;">Dose A (mg/d): <strong id="sbx-da-val" class="mono">80</strong><input id="sbx-da" type="range" min="20" max="400" step="10" value="80" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Body Weight (kg): <strong id="sbx-bw-val" class="mono">70</strong><input id="sbx-bw" type="range" min="45" max="130" step="1" value="70" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Baseline SBP (mmHg): <strong id="sbx-sbp-val" class="mono">126</strong><input id="sbx-sbp" type="range" min="95" max="165" step="1" value="126" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">eGFR Fraction: <strong id="sbx-ren-val" class="mono">1.00</strong><input id="sbx-ren" type="range" min="0.20" max="1.20" step="0.05" value="1.00" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">CYP3A4 Activity: <strong id="sbx-c3-val" class="mono">1.00</strong><input id="sbx-c3" type="range" min="0.25" max="2.20" step="0.05" value="1.00" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Blood-to-Plasma R_bp: <strong id="sbx-rbp-val" class="mono">1.00</strong><input id="sbx-rbp" type="range" min="0.65" max="1.50" step="0.05" value="1.00" style="width:100%;"></label>
+      </div>
+      <div class="grid g3" style="gap:10px;margin-bottom:10px;align-items:center;">
+        <label class="muted" style="font-size:11px;">CYP3A4 DDI Perpetrator:
+          <select id="sbx-ddi" style="width:100%;padding:4px;margin-top:2px;background:var(--panel-2,#0f172a);color:var(--text,#e2e8f0);border:1px solid var(--border,#334155);border-radius:4px;">
+            <option value="none">None (I=0, IND=1.0)</option>
+            <option value="keto">Strong Inhibitor (Ketoconazole-class, I=0.85)</option>
+            <option value="rif">Strong Inducer (Rifampin-class, IND=4.0)</option>
+          </select>
+        </label>
+        <label class="muted" style="font-size:11px;"><input id="sbx-auto" type="checkbox" checked> Auto-CKD / Strong-Inhibitor Dose Reduction</label>
+        <label class="muted" style="font-size:11px;"><input id="sbx-antihtn" type="checkbox" checked> Antihypertensive Rescue (&minus;14 mmHg if SBP &ge; 145)</label>
+      </div>
+      <div id="sbx-live-out" class="grid g4"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;">12 Real-Person Virtual Human Archetypes (Full 168-Day 66-State ODE Sandbox)</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="v85-arch-sel" style="padding:5px 8px;background:var(--panel-2,#0f172a);color:var(--text,#e2e8f0);border:1px solid var(--border,#334155);border-radius:4px;">${archOpts}</select>
+          <select id="v85-arm-sel" style="padding:5px 8px;background:var(--panel-2,#0f172a);color:var(--text,#e2e8f0);border:1px solid var(--border,#334155);border-radius:4px;">
+            <option value="managed">Protocol-Managed (Sandbox)</option>
+            <option value="unmanaged">Unmanaged (Raw Drug)</option>
+          </select>
+        </div>
+      </div>
+      <div id="v85-arch-body"></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>10,000-Virtual-Human Unbound Exposure C<sub>u,avg</sub> (nM)</h2>
+        ${histSvg(mc10.exposure_cu_nM.hist_unmanaged, mc10.exposure_cu_nM.hist_managed, "", 180)}
+        <p class="muted" style="font-size:11px;margin:4px 0 0;">P50/P95/P99: Unmanaged ${mc10.exposure_cu_nM.unmanaged_quantiles.p50} / ${mc10.exposure_cu_nM.unmanaged_quantiles.p95} / ${mc10.exposure_cu_nM.unmanaged_quantiles.p99} nM &rarr; Managed ${mc10.exposure_cu_nM.managed_quantiles.p50} / ${mc10.exposure_cu_nM.managed_quantiles.p95} / ${mc10.exposure_cu_nM.managed_quantiles.p99} nM.</p>
+      </div>
+      <div class="card">
+        <h2>10,000-Virtual-Human Peak SBP Distribution (mmHg)</h2>
+        ${histSvg(mc10.sbp_mmHg.hist_unmanaged, mc10.sbp_mmHg.hist_managed, "", 160)}
+        <p class="muted" style="font-size:11px;margin:4px 0 0;">Gr 3+ HTN (&ge;160): ${fmtW85(mc10.rates_unmanaged.Gr3_HTN_160)} &rarr; ${fmtW85(mc10.rates_managed.Gr3_HTN_160)} | QTcF &ge;20ms: ${mc10.rates_unmanaged.QTcF_20ms.rate_pct}% &rarr; ${mc10.rates_managed.QTcF_20ms.rate_pct}%.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h2>Dual-Trial Benchmark: CheckMate 9ER + Out-of-Sample KEYNOTE-426</h2>
+        <p class="muted" style="font-size:11px;margin-top:0;">${esc(V85.dual_trial_benchmark.honest_note)}</p>
+        <div class="table-wrap"><table><tr><th>Trial</th><th>Endpoint</th><th class="num">Obs.</th><th class="num">Unmanaged [95% CI]</th><th class="num">Managed [95% CI]</th><th>Check</th></tr>${dualRows}</table></div>
+      </div>
+      <div class="card">
+        <h2>Paired N=50 Cohort Summary (All 12 Organs + Protocol Actions)</h2>
+        <div class="table-wrap"><table><tr><th>Endpoint (n=50 paired)</th><th class="num">Unmanaged</th><th class="num">Protocol-Managed</th></tr>${coh85Rows}</table></div>
+      </div>
+    </div>`;
+
+  // Live Interactive Sandbox Calculator
+  function updateLiveSandbox() {
+    const daIn = +document.getElementById("sbx-da").value;
+    const bw = +document.getElementById("sbx-bw").value;
+    const sbp0 = +document.getElementById("sbx-sbp").value;
+    const ren = +document.getElementById("sbx-ren").value;
+    const c3 = +document.getElementById("sbx-c3").value;
+    const rbp = +document.getElementById("sbx-rbp").value;
+    const ddi = document.getElementById("sbx-ddi").value;
+    const autoRx = document.getElementById("sbx-auto").checked;
+    const doBp = document.getElementById("sbx-antihtn").checked;
+
+    document.getElementById("sbx-da-val").textContent = daIn;
+    document.getElementById("sbx-bw-val").textContent = bw;
+    document.getElementById("sbx-sbp-val").textContent = sbp0;
+    document.getElementById("sbx-ren-val").textContent = ren.toFixed(2);
+    document.getElementById("sbx-c3-val").textContent = c3.toFixed(2);
+    document.getElementById("sbx-rbp-val").textContent = rbp.toFixed(2);
+
+    const i3 = ddi === "keto" ? 0.85 : 0.0;
+    const ind3 = ddi === "rif" ? 4.0 : 1.0;
+    const mult = autoRx ? ((ren < 0.45 ? 0.65 : 1.0) * (i3 > 0.5 ? 0.50 : 1.0)) : 1.0;
+    const effDa = daIn * mult;
+
+    const bwCl = Math.pow(bw / 70.0, 0.75);
+    const qH = 90.0 * bwCl;
+    const fuB = mcK.fu_A / rbp;
+    const clInt = mcK.CL_tot_NM_int * bwCl * (mcK.fm_3A4 * c3 * (1 - i3) * ind3 + mcK.fm_2D6 * 1.0);
+    const eH = (fuB * clInt) / (qH + fuB * clInt);
+    const fH = 1.0 - eH;
+    const eGut = Math.max(0, Math.min(0.95, mcK.E_gut_base * c3 * (1 - i3) * ind3));
+    const clRen = mcK.CL_tot_NM_int * mcK.fm_ren_ugt * bwCl * (0.65 * ren + 0.35);
+    const clTotB = qH * eH + fuB * clRen;
+    const doseUmolD = (effDa * 1000.0) / mcK.MW_A;
+    const cuNm = 1000.0 * (0.86 * (1 - eGut) * fH * doseUmolD / 24.0) * fuB / Math.max(0.5, clTotB) * mcK.ref_scale_cu;
+
+    const sbpPre = Math.min(230, sbp0 + 36 * cuNm / (45 + cuNm) + 0.055 * Math.max(0, cuNm - 120));
+    const antiActive = doBp && sbpPre >= 145;
+    const sbp = antiActive ? Math.max(95, sbpPre - 14) : sbpPre;
+    const alt = 24 * Math.min(120, 1 + 7 * (cuNm * cuNm) / (mcK.EC50_ALT_nM * mcK.EC50_ALT_nM + cuNm * cuNm));
+    const qt = Math.min(85, 18.5 * cuNm / (52 + cuNm) + 0.075 * Math.max(0, cuNm - 120));
+    const action = (alt >= 200 || qt >= 45 || sbp >= 180) ? "HOLD / DLT ALERT" : (antiActive ? "ANTIHTN RESCUE" : (mult < 1 ? `DOSE ADJUST (${effDa.toFixed(0)} mg)` : "CONTINUE NOMINAL"));
+    const aCls = action.includes("HOLD") ? "bad-t" : (action === "CONTINUE NOMINAL" ? "ok-t" : "warn-t");
+
+    document.getElementById("sbx-live-out").innerHTML = `
+      <div class="kpi"><div class="kpi-label">Effective Dose / C<sub>u,avg</sub></div><div class="kpi-val">${effDa.toFixed(0)} mg · ${cuNm.toFixed(0)} nM</div><div class="kpi-sub">E<sub>H</sub>=${eH.toFixed(2)} · F<sub>H</sub>=${fH.toFixed(2)} · R<sub>bp</sub>=${rbp.toFixed(2)}</div></div>
+      <div class="kpi"><div class="kpi-label">Predicted SBP (mmHg)</div><div class="kpi-val ${sbp>=160?'bad-t':(sbp>=145?'warn-t':'ok-t')}">${sbp.toFixed(1)}</div><div class="kpi-sub">${antiActive ? `Pre-rescue ${sbpPre.toFixed(1)} (-14)` : 'No BP rescue triggered'}</div></div>
+      <div class="kpi"><div class="kpi-label">Predicted ALT / ΔQTcF</div><div class="kpi-val ${(alt>=200||qt>=20)?'bad-t':(alt>=120?'warn-t':'ok-t')}">${alt.toFixed(0)} U/L · ${qt.toFixed(1)} ms</div><div class="kpi-sub">ALT Gr3≥200 · QTcF warn≥20 ms</div></div>
+      <div class="kpi"><div class="kpi-label">Sandbox Safety Action</div><div class="kpi-val ${aCls}" style="font-size:15px;">${action}</div><div class="kpi-sub">Analytical screen (in-silico only)</div></div>`;
+  }
+  ["sbx-da","sbx-bw","sbx-sbp","sbx-ren","sbx-c3","sbx-rbp","sbx-ddi","sbx-auto","sbx-antihtn"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateLiveSandbox);
+    document.getElementById(id).addEventListener("change", updateLiveSandbox);
+  });
+  updateLiveSandbox();
+
+  // Archetype Explorer
+  function renderArch() {
+    const idx = +document.getElementById("v85-arch-sel").value;
+    const arm = document.getElementById("v85-arm-sel").value;
+    const arch = V85.archetypes_12[idx];
+    const r = arch[arm], other = arch[arm === "managed" ? "unmanaged" : "managed"];
+    const ts = r.timeseries;
+    const evRows = r.events.length ? r.events.map(e =>
+      `<tr><td class="num">${e.day}</td><td class="mono">${esc(e.organ)}</td><td class="num">Gr ${e.grade}</td><td>${esc(e.action)}</td><td class="muted" style="font-size:11px;">${esc(e.trigger)} (${e.dose_before}&rarr;${e.dose_after} mg)</td></tr>`
+    ).join("") : `<tr><td colspan="5" class="muted" style="text-align:center;">No protocol interventions triggered (or unmanaged arm).</td></tr>`;
+    document.getElementById("v85-arch-body").innerHTML = `
+      <p class="muted" style="font-size:11.5px;margin:0 0 8px;"><strong>${esc(arch.name)}</strong> · ${esc(arch.bio)} · Planned ${arch.dose_a_mg} mg Drug A + ${arch.dose_b_mg_kg} mg/kg Drug B</p>
+      <div class="grid g4" style="margin-bottom:10px;">
+        <div class="kpi"><div class="kpi-label">Tumour ΔD% (End)</div><div class="kpi-val">${r.end_d_change_pct}%</div><div class="kpi-sub">vs ${arm==='managed'?'unmanaged':'managed'} ${other.end_d_change_pct}%</div></div>
+        <div class="kpi"><div class="kpi-label">RDI (A / B)</div><div class="kpi-val">${r.rdi_drug_a_pct}% / ${r.rdi_drug_b_pct}%</div><div class="kpi-sub">${r.n_holds} holds · ${r.n_reductions} reductions</div></div>
+        <div class="kpi"><div class="kpi-label">Max CTCAE Grade</div><div class="kpi-val ${r.max_ctcae_grade>=3?'bad-t':(r.max_ctcae_grade>=2?'warn-t':'ok-t')}">Gr ${r.max_ctcae_grade}</div><div class="kpi-sub">${r.discontinued ? `DLT Stop d${r.discontinue_day}` : 'Completed 168 d'}</div></div>
+        <div class="kpi"><div class="kpi-label">Zero-Leak Drift B</div><div class="kpi-val ok-t">${r.drug_b_drift.toExponential(2)}</div><div class="kpi-sub">Steroid ${r.steroid_days} d · BP rescue ${r.antihtn_started_day ? 'd'+r.antihtn_started_day : 'none'}</div></div>
+      </div>
+      <div class="grid g2" style="margin-bottom:10px;">
+        <div>
+          <div class="mono" style="font-size:11px;margin-bottom:3px;font-weight:600;">Liver / Tumour / Dose A (168 d)</div>
+          ${lineChart([
+            { label: "ALT (U/L)", data: ts.ALT, color: "#ef4444" },
+            { label: "Dose A (mg/d)", data: ts.dose_a, color: "#38bdf8", dash: "4,3" },
+            { label: "Tumour (cm³)", data: ts.V_tum, color: "#10b981" },
+            { label: "SBP (mmHg)", data: ts.SBP, color: "#f59e0b" },
+          ], ts.day, { refLine: 200, refLabel: "Gr3 ALT=200", ymin: 0 })}
+        </div>
+        <div>
+          <div class="mono" style="font-size:11px;margin-bottom:3px;font-weight:600;">Multi-Organ Indices (168 d)</div>
+          ${lineChart([
+            { label: "PNEU idx", data: ts.PNEU, color: "#38bdf8" },
+            { label: "GI idx", data: ts.GI, color: "#f59e0b" },
+            { label: "PPE idx", data: ts.PPE, color: "#a855f7" },
+            { label: "TSH (mIU/L)", data: ts.TSH, color: "#10b981" },
+            { label: "LIP (×ULN)", data: ts.LIP, color: "#ef4444" },
+            { label: "CK (×ULN)", data: ts.CK, color: "#94a3b8" },
+          ], ts.day, { refLine: 2.5, refLabel: "Gr3 proxy ~2.5", ymin: 0 })}
+        </div>
+      </div>
+      <div class="table-wrap"><table><tr><th class="num">Day</th><th>Organ</th><th class="num">Grade</th><th>Protocol Action</th><th>Trigger &amp; Dose</th></tr>${evRows}</table></div>`;
+  }
+  document.getElementById("v85-arch-sel").addEventListener("change", renderArch);
+  document.getElementById("v85-arm-sel").addEventListener("change", renderArch);
+  renderArch();
 })();
 </script>
 </body>
@@ -1362,7 +1604,8 @@ def main() -> None:
     v82_path = ROOT / "results" / "oncovex8_v82_upgrades.json"
     v83_path = ROOT / "results" / "oncovex8_v83_whole_body.json"
     v84_path = ROOT / "results" / "oncovex8_v84_clinical.json"
-    for p in (audit_path, v82_path, v83_path, v84_path):
+    v85_path = ROOT / "results" / "oncovex8_v85_safety_sandbox.json"
+    for p in (audit_path, v82_path, v83_path, v84_path, v85_path):
         if not p.exists():
             raise FileNotFoundError(f"Required JSON missing: {p}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
@@ -1370,6 +1613,7 @@ def main() -> None:
     v82_raw = json.dumps(json.loads(v82_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v83_raw = json.dumps(json.loads(v83_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v84_raw = json.dumps(json.loads(v84_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    v85_raw = json.dumps(json.loads(v85_path.read_text(encoding="utf-8")), separators=(",", ":"))
     html = (
         HTML_TEMPLATE
         .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
@@ -1377,6 +1621,7 @@ def main() -> None:
         .replace("__V82_JSON__", v82_raw.replace("</script>", "<\\/script>"))
         .replace("__V83_JSON__", v83_raw.replace("</script>", "<\\/script>"))
         .replace("__V84_JSON__", v84_raw.replace("</script>", "<\\/script>"))
+        .replace("__V85_JSON__", v85_raw.replace("</script>", "<\\/script>"))
     )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")
