@@ -43,6 +43,7 @@ def check_json_hashes() -> list[str]:
         ("results/oncovex8_v81_audit.json", {"results_hash", "elapsed_sec"}),
         ("results/oncovex8_v82_upgrades.json", {"results_hash", "elapsed_sec"}),
         ("results/oncovex8_v83_whole_body.json", {"results_hash", "elapsed_sec"}),
+        ("results/oncovex8_v84_clinical.json", {"results_hash", "elapsed_sec"}),
         ("v1_baseline/fibrovex_results_v1.json", {"results_hash"}),
     ]
     for rel, drop_keys in targets:
@@ -121,18 +122,19 @@ def main() -> None:
             print(f"         -> {msg}")
         all_errs.extend(e)
 
-    sbml = ROOT / "exports" / "oncovex8_conserved.xml"
-    if not sbml.exists():
-        all_errs.append("MISSING SBML EXPORT: exports/oncovex8_conserved.xml")
-    else:
-        try:
-            ET.parse(sbml)
-        except ET.ParseError as exc:
-            all_errs.append(f"INVALID SBML XML: {exc}")
+    for sbml_rel in ("exports/oncovex8_conserved.xml", "exports/oncovex8_v83_12organ.xml"):
+        sbml = ROOT / sbml_rel
+        if not sbml.exists():
+            all_errs.append(f"MISSING SBML EXPORT: {sbml_rel}")
+        else:
+            try:
+                ET.parse(sbml)
+            except ET.ParseError as exc:
+                all_errs.append(f"INVALID SBML XML ({sbml_rel}): {exc}")
     if all_errs:
         print(f"\nIntegrity check FAILED ({len(all_errs)} issue(s)).")
         sys.exit(1)
-    print("\nALL INTEGRITY CHECKS PASSED (15/15 sealed SHA-256 digests, 6/6 SVGs, SBML XML, links, sync, handoff files).")
+    print("\nALL INTEGRITY CHECKS PASSED (16/16 sealed SHA-256 digests, 6/6 SVGs, 2/2 SBML XMLs, links, sync, handoff files).")
 
 
 if __name__ == "__main__":

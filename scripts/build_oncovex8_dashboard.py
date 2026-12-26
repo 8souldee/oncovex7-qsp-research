@@ -251,6 +251,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="audit81" type="button">12. v8.1 Audit &amp; Spatial</button>
     <button class="tab" data-tab="v82" type="button">13. v8.2 Conserved &amp; SBML</button>
     <button class="tab" data-tab="v83" type="button">14. v8.3 12-Organ &amp; Zero-Leak</button>
+    <button class="tab" data-tab="v84" type="button">15. v8.4 Cohort &amp; Profile Lik.</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -281,9 +282,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-v82" class="panel"></section>
   <!-- 14. V8.3 ZERO-LEAK 66-STATE 12-ORGAN WHOLE-BODY ENGINE -->
   <section id="tab-v83" class="panel"></section>
+  <!-- 15. V8.4 POWERED COHORTS, HTN AUDIT, COUPLED SPATIAL & PROFILE LIKELIHOOD -->
+  <section id="tab-v84" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.3 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.4 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -299,6 +302,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script id="oncovex8-audit-data" type="application/json">__AUDIT81_JSON__</script>
 <script id="oncovex8-v82-data" type="application/json">__V82_JSON__</script>
 <script id="oncovex8-v83-data" type="application/json">__V83_JSON__</script>
+<script id="oncovex8-v84-data" type="application/json">__V84_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -338,7 +342,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     for (let i = 0; i <= 4; i++) {
       const xv = xmin + (xmax - xmin) * (i / 4);
       const xx = sx(xv);
-      grid += `<text x="${xx}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${Math.round(xv)}${opts.xUnit||'d'}</text>`;
+      const xLab = (xmax - xmin) < 5 ? xv.toFixed(2) : Math.round(xv);
+      const xU = opts.xUnit !== undefined ? opts.xUnit : 'd';
+      grid += `<text x="${xx}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${xLab}${xU}</text>`;
     }
     let refSvg = "";
     if (opts.refLine !== undefined) {
@@ -1278,6 +1284,70 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
         ${org12Rows}
       </table></div>
     </div>`;
+
+  // ---------------- 15. V8.4 POWERED COHORTS, HTN AUDIT, COUPLED SPATIAL & PROFILE LIKELIHOOD ----------------
+  const V84 = JSON.parse(document.getElementById("oncovex8-v84-data").textContent);
+  const nn = V84.normal_nsclc_n40, cm = V84.comorbid_realworld_n16, ha = V84.htn_hyp005_audit, cs = V84.coupled_spatial_tumour, pl = V84.profile_likelihood;
+  const fmtW = w => `${w.rate_pct}% [${w.ci95_low_pct}, ${w.ci95_high_pct}%]`;
+  const cohRows = [
+    ["ORR (RECIST ΔD ≤ -30%)", fmtW(nn.ORR), fmtW(cm.ORR), "55.7% (CM9ER aRCC)"],
+    ["Liver: Gr 3+ ALT", fmtW(nn.Gr3_ALT), fmtW(cm.Gr3_ALT), "5.0% (CM9ER)"],
+    ["Liver: Hy's Law DILI", fmtW(nn.Hys_Law), fmtW(cm.Hys_Law), "Rare"],
+    ["Kidneys: AKI / KIM-1 ≥ 3", fmtW(nn.Gr3_AKI), fmtW(cm.Gr3_AKI), "Class monitor"],
+    ["Lungs: Gr 3+ PNEU", fmtW(nn.Gr3_PNEU), fmtW(cm.Gr3_PNEU), "1.6% [0.5, 2.6%]"],
+    ["Heart: Gr 3+ HTN (≥160)", fmtW(nn.Gr3_HTN), fmtW(cm.Gr3_HTN), "13.0% (CM9ER)"],
+    ["Heart: ΔQTcF ≥ 20 ms", fmtW(nn.QTcF_20ms), fmtW(cm.QTcF_20ms), "NDA 203756 warn"],
+    ["GI: Gr 3+ Diarrhea/Colitis", fmtW(nn.Gr3_GI), fmtW(cm.Gr3_GI), "7.0% (CM9ER)"],
+    ["CNS: Neurotoxicity ≥ 2.2", fmtW(nn.Gr3_CNS), fmtW(cm.Gr3_CNS), "Assumed"],
+    ["Thyroid: Overt Hypothyroid", fmtW(nn.Thyroid_overt), fmtW(cm.Thyroid_overt), "CM9ER ~34% any-gr"],
+    ["Skin: PPE / Rash ≥ 2.5", fmtW(nn.Skin_PPE_Gr3), fmtW(cm.Skin_PPE_Gr3), "8.0% (CM9ER)"],
+    ["Pancreas: Lipase ≥ 3×ULN", fmtW(nn.Pancreas_Lip_Gr3), fmtW(cm.Pancreas_Lip_Gr3), "Assumed"],
+    ["Adrenal: Low Cortisol", fmtW(nn.Adrenal_Low), fmtW(cm.Adrenal_Low), "Assumed"],
+    ["Muscle: CK ≥ 5×ULN", fmtW(nn.Muscle_CK_Gr3), fmtW(cm.Muscle_CK_Gr3), "Assumed"],
+  ].map(r => `<tr><td style="font-weight:600;">${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="muted" style="font-size:11px;">${r[3]}</td></tr>`).join("");
+  const htnRows = ha.vascular_gain_sweep.map(s => `
+    <tr><td class="num">${s.vascular_gain_mult}&times;</td><td class="num">${s.gr3_htn_k} / ${s.n}</td><td class="num">${s.gr3_htn_pct}%</td><td class="num">[${s.wilson_95ci[0]}, ${s.wilson_95ci[1]}]%</td><td class="num">${s.fold_error_vs_CM9ER}&times;</td><td>${statusPill(s.within_2fold,"PASS 2x","FLAG")}</td></tr>`).join("");
+  const plRows = Object.entries(pl.profiles).map(([k, p]) => {
+    const cls = p.identifiability === "IDENTIFIABLE_BOUNDED" ? "ok" : (p.identifiability.includes("FLAT") ? "bad" : "warn");
+    return `<tr><td class="mono">${esc(k)}</td><td><span class="pill ${cls}">${esc(p.identifiability)}</span></td><td class="num">${p.ci95_range_in_grid ? `[${p.ci95_range_in_grid[0]}, ${p.ci95_range_in_grid[1]}]` : '—'}</td><td class="num">${Math.max(...p.delta_chi2).toFixed(2)}</td></tr>`;
+  }).join("");
+  const plCharts = Object.entries(pl.profiles).map(([k, p]) => {
+    return `<div><div class="mono" style="font-size:11px;margin-bottom:3px;font-weight:600;">${esc(k)} (${esc(p.identifiability)})</div>${lineChart([{label:"Δχ²",data:p.delta_chi2,color:p.identifiability.includes("FLAT")?"#ef4444":"#38bdf8"}], p.x, {height:150,refLine:pl.chi2_threshold_95,refLabel:"95% CI (χ²=3.84)",ymin:0,xUnit:""})}</div>`;
+  }).join("");
+  document.getElementById("tab-v84").innerHTML = `
+    <div class="callout warn">${esc(V84.disclaimer)}</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">N=40 Normal NSCLC Max Drift B</div><div class="kpi-val ok-t">${nn.max_drug_b_drift.toExponential(2)}</div><div class="kpi-sub">Zero leak across all 40 BDF runs</div></div>
+      <div class="kpi"><div class="kpi-label">N=40 Gr 3+ HTN (HYP-005)</div><div class="kpi-val">${nn.Gr3_HTN.rate_pct}%</div><div class="kpi-sub">Wilson 95% CI [${nn.Gr3_HTN.ci95_low_pct}, ${nn.Gr3_HTN.ci95_high_pct}]%</div></div>
+      <div class="kpi"><div class="kpi-label">Coupled 3-Shell vs Well-Mixed</div><div class="kpi-val warn-t">${cs.spatial_3shell_end_dD_pct}%</div><div class="kpi-sub">vs well-mixed ${cs.well_mixed_end_dD_pct}% (gap ${cs.gap_pct_points > 0 ? '+' : ''}${cs.gap_pct_points} pt)</div></div>
+      <div class="kpi"><div class="kpi-label">12-Organ SBML L3V2</div><div class="kpi-val ok-t">${V84.sbml_12organ_export.n_species} species</div><div class="kpi-sub">${V84.sbml_12organ_export.n_compartments} organs · valid XML</div></div>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Powered 66-State 12-Organ Virtual Cohorts (Exact Wilson 95% CIs, Auto-CKD Active)</h2>
+      <div class="table-wrap"><table><tr><th>Endpoint (All 12 Organs)</th><th class="num">Normal NSCLC (n=${nn.n})</th><th class="num">Comorbid ILD/CKD/TB (n=${cm.n})</th><th>Benchmark Context</th></tr>${cohRows}</table></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>PK/RO-Coupled 3-Shell Spatial Tumour vs Well-Mixed (168 d)</h2>
+        ${lineChart([
+          { label: "Well-Mixed v8.3 (cm³)", data: cs.well_mixed_total_cm3, color: "#10b981", dash: "4,3" },
+          { label: "3-Shell Spatial Total (cm³)", data: cs.spatial_total_cm3, color: "#38bdf8" },
+          { label: "Hypoxic Mantle (cm³)", data: cs.mantle_cm3, color: "#f59e0b" },
+          { label: "Necrotic Core (cm³)", data: cs.necrotic_cm3, color: "#94a3b8" },
+        ], cs.days, { ymin: 0 })}
+        <p class="muted" style="font-size:11px;margin:6px 0 0;">${esc(cs.note)}</p>
+      </div>
+      <div class="card">
+        <h2>HYP-005 Vascular HTN Audit (N=${nn.n} Realistic SBP Spread 126&plusmn;13)</h2>
+        <p class="muted" style="font-size:11px;margin-top:0;">${esc(ha.honest_note)}</p>
+        <div class="table-wrap"><table><tr><th class="num">Gain</th><th class="num">k / n</th><th class="num">Rate</th><th class="num">Wilson 95% CI</th><th class="num">FE</th><th>2x Gate</th></tr>${htnRows}</table></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>1D Profile Likelihood Identifiability (Threshold &Delta;&chi;&sup2; = 3.841)</h2>
+      <div class="table-wrap" style="margin-bottom:10px;"><table><tr><th>Parameter</th><th>Identifiability Class</th><th class="num">95% Profile Range</th><th class="num">Max &Delta;&chi;&sup2;</th></tr>${plRows}</table></div>
+      <div class="grid g2">${plCharts}</div>
+    </div>`;
 })();
 </script>
 </body>
@@ -1291,22 +1361,22 @@ def main() -> None:
     audit_path = ROOT / "results" / "oncovex8_v81_audit.json"
     v82_path = ROOT / "results" / "oncovex8_v82_upgrades.json"
     v83_path = ROOT / "results" / "oncovex8_v83_whole_body.json"
-    if not audit_path.exists():
-        raise FileNotFoundError(f"Audit JSON missing: {audit_path}")
-    if not v82_path.exists():
-        raise FileNotFoundError(f"v8.2 JSON missing: {v82_path}")
-    if not v83_path.exists():
-        raise FileNotFoundError(f"v8.3 JSON missing: {v83_path}")
+    v84_path = ROOT / "results" / "oncovex8_v84_clinical.json"
+    for p in (audit_path, v82_path, v83_path, v84_path):
+        if not p.exists():
+            raise FileNotFoundError(f"Required JSON missing: {p}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
     audit_raw = json.dumps(json.loads(audit_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v82_raw = json.dumps(json.loads(v82_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v83_raw = json.dumps(json.loads(v83_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    v84_raw = json.dumps(json.loads(v84_path.read_text(encoding="utf-8")), separators=(",", ":"))
     html = (
         HTML_TEMPLATE
         .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
         .replace("__AUDIT81_JSON__", audit_raw.replace("</script>", "<\\/script>"))
         .replace("__V82_JSON__", v82_raw.replace("</script>", "<\\/script>"))
         .replace("__V83_JSON__", v83_raw.replace("</script>", "<\\/script>"))
+        .replace("__V84_JSON__", v84_raw.replace("</script>", "<\\/script>"))
     )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")

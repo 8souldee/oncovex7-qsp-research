@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model id="oncovex8_v83_12organ_66state" name="ONCOVEX-8 v8.3 Zero-Leak 66-State 12-Organ Whole-Body QSP-PBPK" timeUnits="hour" substanceUnits="nanomole" volumeUnits="litre">
+    <notes>
+      <p xmlns="http://www.w3.org/1999/xhtml">Complete 66-state, 12-organ structural SBML scaffold (zero-leak Drug A umol + conserved Drug B nmol with explicit sinks + explicit R_bp). Research model only.</p>
+    </notes>
+    <listOfCompartments>
+      <compartment id="liver" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="kidneys" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="lungs" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="heart" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="bone_marrow" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="gastrointestinal" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="cns" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="thyroid" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="skin" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="pancreas" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="adrenal" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+      <compartment id="skeletal_muscle" spatialDimensions="3" size="1.0" units="litre" constant="true" />
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="S00" compartment="gastrointestinal" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S01" compartment="gastrointestinal" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S02" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S03" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S04" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S05" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S06" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S07" compartment="kidneys" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S08" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S09" compartment="cns" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S10" compartment="skeletal_muscle" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S11" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S12" compartment="skin" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S13" compartment="bone_marrow" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S14" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S15" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S16" compartment="kidneys" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S17" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S18" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S19" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S20" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S21" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S22" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S23" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S24" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S25" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S26" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S27" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S28" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S29" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S30" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S31" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S32" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S33" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S34" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S35" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S36" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S37" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S38" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S39" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S40" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S41" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S42" compartment="liver" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S43" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S44" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S45" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S46" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S47" compartment="lungs" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S48" compartment="kidneys" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S49" compartment="kidneys" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S50" compartment="heart" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S51" compartment="heart" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S52" compartment="heart" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S53" compartment="bone_marrow" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S54" compartment="bone_marrow" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S55" compartment="bone_marrow" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S56" compartment="gastrointestinal" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S57" compartment="gastrointestinal" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S58" compartment="cns" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S59" compartment="cns" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S60" compartment="thyroid" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S61" compartment="thyroid" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S62" compartment="skin" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S63" compartment="pancreas" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S64" compartment="adrenal" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+      <species id="S65" compartment="skeletal_muscle" initialAmount="0" substanceUnits="nanomole" hasOnlySubstanceUnits="true" boundaryCondition="false" constant="false" />
+    </listOfSpecies>
+  </model>
+</sbml>

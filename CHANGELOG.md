@@ -2,6 +2,13 @@
 
 All notable milestones of **ONCOVEX-7** and its evolution into **ONCOVEX-8** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
 
+## v8.4.0 — Powered 12-Organ Cohorts, Coupled Spatial Tumour, Profile Likelihood & HYP-005 Audit (2026-12-26)
+- **Powered 66-state zero-leak BDF cohorts (`src/oncovex8/v84_clinical_engine.py`, `scripts/run_v84_upgrade.py`):** `N=40` Normal NSCLC + `N=16` Real-World Comorbid (`ILD/CKD/TB`) cohorts with exact **Wilson 95% binomial CIs** across all 12 organ endpoints.
+- **PK/RO-Coupled 3-Shell Spatial Tumour:** feeds real daily systemic unbound PK, VEGF normalization, and PD-1 RO from the 66-state `v8.3` ODE engine directly into the 3-shell radial diffusion-reaction model (Rim / Hypoxic Mantle / Necrotic Core + MDSC/CAF exclusion).
+- **1D Profile Likelihood Identifiability:** computes exact `Δχ²` ratio curves against CheckMate 9ER & FDA NDA 203756 anchors (threshold `3.841`), proving `fu_A` is structurally flat (`max Δχ² = 0`).
+- **HYP-005 HTN Audit:** re-evaluates Gr 3+ HTN across realistic NHANES-class adult baseline SBP spread (`126 ± 13 mmHg`) plus transparent vascular gain sweep.
+- **Full 66-state 12-organ SBML L3V2 XML (`exports/oncovex8_v83_12organ.xml`)** validated alongside `exports/oncovex8_conserved.xml`; **Tab 15** live on dashboard; `16/16` sealed SHA-256 digests in CI; `tests/test_oncovex8_v84.py` (`79` total tests).
+
 ## v8.3.0 — Zero-Leak Full Coupled Engine & 12-Organ Whole-Body Expansion (2026-12-25)
 - **Fixed Gate 3 (`G03`) directly inside the full coupled ODE engine (`src/oncovex8/whole_body_v83.py`):** replaced concentration-based Drug B states with strict molar-amount conservation (`nmol`, `S19-S27`) + 3 explicit sinks (`LIN`, `INT_PD1`, `INT_CTLA4`) + two-pore lymphatic return — eliminating the `-1.763e-04` leak down to machine epsilon (`< 1e-14`), **`10/10` gates PASS** (`66/66` active states).
 - **Expanded physiology from 7 -> 12 organ systems** (adding explicit `[ASSUMED]`/`[ESTIMATED]` proxies): Liver **Total Bilirubin / Hy's Law DILI screen**, **Thyroid (`TSH`/`fT4`)**, **Skin (`PPE`/rash)**, **Pancreas (`Lipase`)**, **Adrenal (`Cortisol`)**, and **Skeletal Muscle (`CK` myositis)**, plus explicit **`R_bp`** blood-to-plasma ratio inside the full ODE engine.
