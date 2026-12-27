@@ -6,7 +6,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Version](https://img.shields.io/badge/ONCOVEX--9-v9.2.0%20Ultra%201.1-black)
 ![ODE States](https://img.shields.io/badge/ODE%20states-66%2F66%20ZERO--LEAK-white)
-![Tests](https://img.shields.io/badge/pytest-102%20tests%20(46%20OX7%20%2B%2043%20OX8%20%2B%2013%20OX9)-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-104%20tests%20(46%20OX7%20%2B%2045%20OX8%20%2B%2013%20OX9)-brightgreen)
 ![Quantum Sim](https://img.shields.io/badge/QAOA%208q-CPU%20SIM%20(NOT%20REAL%20QPU)-lightgrey)
 ![Lab Validation](https://img.shields.io/badge/experimental%20validation-NOT%20COMPLETED-red)
 

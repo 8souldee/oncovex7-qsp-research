@@ -1,0 +1,53 @@
+{
+  "protocol_id": "ONCOVEX8-TIER-C-PREREG-V88",
+  "status": "PRE_REGISTERED_NOT_EXECUTED_IN_LAB",
+  "purpose": "Convert highest-EIG IN_SILICO assumptions (fu_A, R_bp, fm_3A4, IC50_MET, EC50_ALT) into wet-lab measurements.",
+  "required_assays": [
+    {
+      "id": "LAB-01",
+      "assay": "Equilibrium dialysis fu_A + blood/plasma R_bp",
+      "n": 6,
+      "qc_gate": "NSB recovery 80-120%",
+      "stop_go": "Re-parameterize Rowland-Tozer hepatic extraction if R_bp outside [0.7, 1.4]"
+    },
+    {
+      "id": "LAB-02",
+      "assay": "Human hepatocyte CL_int +/- ketoconazole (1 uM)",
+      "n": 3,
+      "qc_gate": "Log-linear depletion R^2 >= 0.95",
+      "stop_go": "Flag strong CYP3A4 DDI liability if fm_3A4 >= 0.50"
+    },
+    {
+      "id": "LAB-03",
+      "assay": "3D NSCLC/aRCC spheroid 4PL viability (8 conc)",
+      "n": 3,
+      "qc_gate": "Z'-factor >= 0.50",
+      "stop_go": "Re-evaluate efficacy ceiling if IC50_MET > 100 nM"
+    },
+    {
+      "id": "LAB-04",
+      "assay": "Primary human hepatocyte ATP/ALT stress (7 conc)",
+      "n": 3,
+      "qc_gate": "Donor CV <= 35%",
+      "stop_go": "Halt advancement if TI (EC50_hep / IC50_MET) < 10x"
+    },
+    {
+      "id": "LAB-05",
+      "assay": "hERG automated patch-clamp (ICH S7B)",
+      "n": 4,
+      "qc_gate": "Positive control E-4031 IC50 within 3x",
+      "stop_go": "Cardiotox escalation if hERG / C_u,max < 30x"
+    }
+  ],
+  "v88_baseline_verification": {
+    "t1_homeostasis_status": "PASS",
+    "t1_max_drift_30d": 0.00963,
+    "bayesian_kl_bits": 9.14,
+    "pareto_optimal_schedules": [
+      "QD_80_Continuous",
+      "QD_120_MTD_Stress",
+      "QD_40_Metronomic"
+    ]
+  },
+  "disclaimer": "Hypothesis-generation research protocol only. No human administration implied."
+}

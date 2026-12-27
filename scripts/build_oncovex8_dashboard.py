@@ -256,6 +256,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="v85" type="button">16. v8.5 Safety Sandbox</button>
     <button class="tab" data-tab="v86" type="button">17. v8.6 Math &amp; Causal Lab</button>
     <button class="tab" data-tab="v87" type="button">18. v8.7 Virtual Lab &amp; Trials</button>
+    <button class="tab" data-tab="v88" type="button">19. v8.8 Bayes &amp; Schedules</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -294,9 +295,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-v86" class="panel"></section>
   <!-- 18. V8.7 VIRTUAL PRECLINICAL LABORATORY & VIRTUAL CLINICAL TRIALS -->
   <section id="tab-v87" class="panel"></section>
+  <!-- 19. V8.8 EXPOSURE-GATED HOMEOSTASIS, BAYESIAN SIR & SCHEDULE PARETO -->
+  <section id="tab-v88" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.7 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.8 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -316,6 +319,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script id="oncovex8-v85-data" type="application/json">__V85_JSON__</script>
 <script id="oncovex8-v86-data" type="application/json">__V86_JSON__</script>
 <script id="oncovex8-v87-data" type="application/json">__V87_JSON__</script>
+<script id="oncovex8-v88-data" type="application/json">__V88_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -1853,6 +1857,76 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
   }
   ["p3-pc","p3-pt","p3-do"].forEach(id => document.getElementById(id).addEventListener("input", updateP3));
   updateP3();
+
+  // ---------------- 19. V8.8 EXPOSURE-GATED HOMEOSTASIS, BAYESIAN SIR & SCHEDULE PARETO ----------------
+  const V88 = JSON.parse(document.getElementById("oncovex8-v88-data").textContent);
+  const hm88 = V88.homeostasis_and_conservation, by88 = V88.bayesian_assimilation, sc88 = V88.schedule_pareto;
+
+  function densitySvg(param) {
+    const w = 360, h = 140, pad = { l: 34, r: 10, t: 12, b: 24 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const hObj = param.hist;
+    const maxD = Math.max(1e-6, ...hObj.prior_density, ...hObj.post_density);
+    const x0 = hObj.centers[0], x1 = hObj.centers[hObj.centers.length - 1];
+    const sx = x => pad.l + ((x - x0) / Math.max(1e-6, x1 - x0)) * iw;
+    const sy = y => pad.t + ih - (y / maxD) * ih;
+    const mkP = arr => `<path d="${arr.map((v,i)=>`${i===0?'M':'L'}${sx(hObj.centers[i]).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')}" fill="none" stroke-width="2" `;
+    const tks = [0, 0.5, 1].map(f => {
+      const xv = x0 + (x1 - x0) * f;
+      return `<text x="${sx(xv).toFixed(1)}" y="${h-6}" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="var(--mono)">${xv<1?xv.toFixed(2):xv.toFixed(0)}</text>`;
+    }).join('');
+    return `<div class="chart-box"><div style="font-size:11px;font-weight:600;margin-bottom:2px;">${esc(param.name)} <span class="pill ok" style="font-size:9.5px;">&minus;${param.ci_width_shrink_pct}% CI</span></div><svg viewBox="0 0 ${w} ${h}" role="img">${mkP(hObj.prior_density)}stroke="#94a3b8" stroke-dasharray="4,3"/>${mkP(hObj.post_density)}stroke="#38bdf8"/>${tks}</svg><div class="legend"><span><i class="swatch" style="background:#94a3b8"></i>Prior [${param.prior_95ci[0]}, ${param.prior_95ci[1]}]</span><span><i class="swatch" style="background:#38bdf8"></i>Post [${param.post_95ci[0]}, ${param.post_95ci[1]}]</span></div></div>`;
+  }
+
+  function paretoSvg(list) {
+    const w = 620, h = 230, pad = { l: 54, r: 22, t: 18, b: 34 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const xs = list.map(s => s.composite_tox_index), ys = list.map(s => -s.end_dD_pct);
+    const xmin = Math.min(...xs) * 0.9, xmax = Math.max(...xs) * 1.08;
+    const ymin = Math.min(...ys) * 0.85, ymax = Math.max(...ys) * 1.1;
+    const sx = x => pad.l + ((x - xmin) / Math.max(1e-6, xmax - xmin)) * iw;
+    const sy = y => pad.t + ih - ((y - ymin) / Math.max(1e-6, ymax - ymin)) * ih;
+    const pts = list.filter(s => s.is_pareto_optimal).sort((a,b) => a.composite_tox_index - b.composite_tox_index);
+    const front = `<path d="${pts.map((p,i)=>`${i===0?'M':'L'}${sx(p.composite_tox_index).toFixed(1)},${sy(-p.end_dD_pct).toFixed(1)}`).join(' ')}" fill="none" stroke="#10b981" stroke-dasharray="4,3" stroke-width="1.6"/>`;
+    const dots = list.map(s => {
+      const cx = sx(s.composite_tox_index), cy = sy(-s.end_dD_pct);
+      const col = s.is_pareto_optimal ? "#10b981" : "#f59e0b";
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="${col}" stroke="#0f172a" stroke-width="1.2"/><text x="${(cx+8).toFixed(1)}" y="${(cy+3).toFixed(1)}" font-size="9.5" fill="var(--text,#e2e8f0)" font-family="var(--mono)">${esc(s.schedule.split(' ')[0])}</text>`;
+    }).join('');
+    const xl = `<text x="${pad.l+iw/2}" y="${h-6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">Composite Peak Organ Burden Index (lower = safer)</text>`;
+    const yl = `<text x="12" y="${pad.t+ih/2}" transform="rotate(-90 12 ${pad.t+ih/2})" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">Shrinkage -ΔD% (higher = better)</text>`;
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}" role="img">${front}${dots}${xl}${yl}</svg><div class="legend"><span><i class="swatch" style="background:#10b981"></i>Pareto-Optimal Frontier</span><span><i class="swatch" style="background:#f59e0b"></i>Dominated Schedule</span></div></div>`;
+  }
+
+  const scRows88 = sc88.schedules.map(s => `
+    <tr><td class="mono" style="font-size:11px;font-weight:600;">${esc(s.schedule)}</td><td class="num">${s.cycle_21d_mg} mg</td><td class="num">${s.end_dD_pct}%</td><td class="num">${s.end_T_R_cm3}</td><td class="num">${s.peak_ALT} / ${s.peak_SBP} / ${s.peak_QTcF}</td><td class="num">${s.composite_tox_index}</td><td>${statusPill(s.is_pareto_optimal,"PARETO","DOMINATED")}</td></tr>`).join("");
+
+  document.getElementById("tab-v88").innerHTML = `
+    <div class="callout warn">${esc(V88.disclaimer)}</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">T1 Homeostasis (v8.6 &rarr; v8.8)</div><div class="kpi-val ok-t">${hm88.t1_before_v86_raw_drift} &rarr; ${hm88.t1_after_v88_max_drift}</div><div class="kpi-sub">S57 GI zero-dose leak FIXED (${hm88.t1_status})</div></div>
+      <div class="kpi"><div class="kpi-label">72h Zero-Leak Conservation</div><div class="kpi-val ok-t">${hm88.drug_b_drift_72h.toExponential(1)}</div><div class="kpi-sub">Drug A ${hm88.drug_a_drift_72h.toExponential(1)} · Drug B &lt; 1e-11</div></div>
+      <div class="kpi"><div class="kpi-label">Bayesian SIR Info Gain (D<sub>KL</sub>)</div><div class="kpi-val accent-t">${by88.kl_divergence_bits} bits</div><div class="kpi-sub">ESS = ${by88.effective_sample_size_ess} (${by88.n_particles.toLocaleString()} particles)</div></div>
+      <div class="kpi"><div class="kpi-label">Pareto-Optimal Schedules</div><div class="kpi-val ok-t">${sc88.pareto_optimal_count} / ${sc88.n_schedules}</div><div class="kpi-sub">Non-dominated efficacy vs toxicity</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Closed-Loop Bayesian SIR Data Assimilation (v8.7 Synthetic Lab &rarr; Posterior)</h2>
+      <p class="muted" style="font-size:11px;margin-top:0;">${esc(by88.note)}</p>
+      <div class="grid g3">${Object.values(by88.parameters).map(densitySvg).join('')}</div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>6-Schedule Iso-Dose Pareto Optimization (Exposure-Gated 66-State ODE, 168 d)</h2>
+      ${paretoSvg(sc88.schedules)}
+      <div class="table-wrap" style="margin-top:10px;"><table><tr><th>Schedule</th><th class="num">21d Dose</th><th class="num">End ΔD%</th><th class="num">T<sub>R</sub> (cm&sup3;)</th><th class="num">ALT / SBP / QTcF</th><th class="num">Tox Idx</th><th>Frontier</th></tr>${scRows88}</table></div>
+    </div>
+
+    <div class="card">
+      <h2>Tier C Wet-Lab Pre-Registration Protocol</h2>
+      <p class="muted" style="font-size:11.5px;margin-top:0;">Machine-readable protocol bundle saved at <code>${esc(V88.preregistration_export)}</code> specifying <code>LAB-01..LAB-05</code> assays, replicate counts, QC gates, and stop/go criteria for independent physical wet-lab validation.</p>
+      <a class="pill accent" href="https://github.com/8souldee/oncovex7-qsp-research/blob/main/${esc(V88.preregistration_export)}" target="_blank" rel="noopener">View Pre-Registration JSON on GitHub &rarr;</a>
+    </div>`;
 })();
 </script>
 </body>
@@ -1870,7 +1944,8 @@ def main() -> None:
     v85_path = ROOT / "results" / "oncovex8_v85_safety_sandbox.json"
     v86_path = ROOT / "results" / "oncovex8_v86_math_reasoning.json"
     v87_path = ROOT / "results" / "oncovex8_v87_virtual_trials.json"
-    for p in (audit_path, v82_path, v83_path, v84_path, v85_path, v86_path, v87_path):
+    v88_path = ROOT / "results" / "oncovex8_v88_homeostatic_lab.json"
+    for p in (audit_path, v82_path, v83_path, v84_path, v85_path, v86_path, v87_path, v88_path):
         if not p.exists():
             raise FileNotFoundError(f"Required JSON missing: {p}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
@@ -1881,6 +1956,7 @@ def main() -> None:
     v85_raw = json.dumps(json.loads(v85_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v86_raw = json.dumps(json.loads(v86_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v87_raw = json.dumps(json.loads(v87_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    v88_raw = json.dumps(json.loads(v88_path.read_text(encoding="utf-8")), separators=(",", ":"))
     html = (
         HTML_TEMPLATE
         .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
@@ -1891,6 +1967,7 @@ def main() -> None:
         .replace("__V85_JSON__", v85_raw.replace("</script>", "<\\/script>"))
         .replace("__V86_JSON__", v86_raw.replace("</script>", "<\\/script>"))
         .replace("__V87_JSON__", v87_raw.replace("</script>", "<\\/script>"))
+        .replace("__V88_JSON__", v88_raw.replace("</script>", "<\\/script>"))
     )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")
