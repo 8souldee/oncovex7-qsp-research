@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use ONCOVEX-8 (or its preserved ONCOVEX-7 QSP-PBPK core) in research, teaching, or conference work, please cite it as below."
-title: "ONCOVEX-8: Adaptive Multi-Omics Cancer Digital Twin & Scientific Discovery Platform"
+message: "If you use ONCOVEX-9 (or its preserved ONCOVEX-7/8 QSP-PBPK cores) in research, teaching, or conference work, please cite it as below."
+title: "ONCOVEX-9: Zero-Leak, Quantum-Inspired & Multi-Sandbox Cancer Digital Twin Platform"
 type: software
-version: "8.0.0"
-date-released: "2026-12-23"
+version: "9.0.0"
+date-released: "2026-12-27"
 license: MIT
 repository-code: "https://github.com/8souldee/oncovex7-qsp-research"
 url: "https://8souldee.github.io/oncovex7-qsp-research/"

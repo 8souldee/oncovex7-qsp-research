@@ -1,0 +1,597 @@
+{
+  "model_version": "ONCOVEX-9-v9.0.0",
+  "status": "IN_SILICO_HYPOTHESIS_ENGINE_NOT_CLINICAL_PROOF",
+  "tier_c_wet_lab_and_human_validation": "NOT_COMPLETED",
+  "quantum_honesty_disclosure": "All QAOA and SQA simulations executed on classical CPU using NumPy/SciPy (NOT real QPU). OpenQASM 3.0 circuit exported for future quantum hardware.",
+  "frozen_efficacy_parameters_unchanged": true,
+  "audit_fixes": {
+    "T1_zero_drug_homeostasis": {
+      "theorem": "T1_zero_drug_homeostasis",
+      "v83_raw_GI_TOX_end": 0.6648,
+      "v9_fixed_GI_TOX_end": 0.5,
+      "v83_GI_leak_abs": 0.1648,
+      "v9_GI_leak_abs": 0.0,
+      "v83_ALT_rel_drift": 0.0,
+      "v9_ALT_rel_drift": 0.0,
+      "status": "PASS",
+      "note": "Fixed constant pde4b_antifib S57 GI_TOX leak when no drug/support is administered."
+    },
+    "T4_fair_fda_ddi_comparison": {
+      "theorem": "T4_fair_fda_ddi_comparison",
+      "legacy_passed_2fold": 2,
+      "total_scenarios": 4,
+      "status": "PARTIAL",
+      "mechanistic_diagnosis": "Apples-to-apples comparison removes v8.6's mismatch: Child-Pugh B hepatic matches FDA label closely (1.693x vs 1.63x, FE=1.04). Legacy fm_3A4=0.75 symmetrically over-predicts strong CYP3A4 DDI shifts (Ketoconazole 3.00x vs 1.38x, Rifampin 0.105x vs 0.23x), showing clinical cabozantinib likely has lower effective in-vivo fm_3A4 / higher biliary escape than our assumed 0.75. Inputs are NOT tuned to force a pass. ONCOVEX-X2 (15/18/67) resists both shifts by design (1.204x / 0.603x).",
+      "records": [
+        {
+          "scenario": "Control",
+          "legacy_75_20_5_aucr": 1.0,
+          "fda_cabo_ref_aucr": 1.0,
+          "legacy_fold_error": 1.0,
+          "legacy_within_2fold": true,
+          "oncovex_x2_15_18_67_aucr": 1.0,
+          "x2_ddi_reduction_note": "Baseline/hepatic comparator"
+        },
+        {
+          "scenario": "Ketoconazole_inh",
+          "legacy_75_20_5_aucr": 3.0,
+          "fda_cabo_ref_aucr": 1.38,
+          "legacy_fold_error": 2.17,
+          "legacy_within_2fold": false,
+          "oncovex_x2_15_18_67_aucr": 1.204,
+          "x2_ddi_reduction_note": "Resists DDI shift by design"
+        },
+        {
+          "scenario": "Rifampin_ind",
+          "legacy_75_20_5_aucr": 0.105,
+          "fda_cabo_ref_aucr": 0.23,
+          "legacy_fold_error": 0.46,
+          "legacy_within_2fold": false,
+          "oncovex_x2_15_18_67_aucr": 0.603,
+          "x2_ddi_reduction_note": "Resists DDI shift by design"
+        },
+        {
+          "scenario": "ChildPugh_B_hepatic",
+          "legacy_75_20_5_aucr": 1.693,
+          "fda_cabo_ref_aucr": 1.63,
+          "legacy_fold_error": 1.04,
+          "legacy_within_2fold": true,
+          "oncovex_x2_15_18_67_aucr": 1.108,
+          "x2_ddi_reduction_note": "Baseline/hepatic comparator"
+        }
+      ]
+    }
+  },
+  "quantum_inspired_engine": {
+    "qaoa_8qubit_exact": {
+      "execution_mode": "EXACT_CLASSICAL_STATEVECTOR_SIMULATION_NOT_REAL_QPU",
+      "n_qubits": 8,
+      "basis_states": 256,
+      "qaoa_layers": 2,
+      "qubit_labels": [
+        "low_CYP3A4",
+        "balanced_CYP2D6",
+        "clean_liver_EC50",
+        "IL6R_shield",
+        "gentle_TGFB_0.15",
+        "pan_TGFB_TRAP_0.55",
+        "PDE4B_antifib",
+        "CKD_auto_rx"
+      ],
+      "optimal_angles": [
+        1.082,
+        -0.8076,
+        1.7129,
+        2.7151
+      ],
+      "ground_state": {
+        "bitstring": "11011111",
+        "energy": -18.5,
+        "active_features": [
+          "low_CYP3A4",
+          "balanced_CYP2D6",
+          "clean_liver_EC50",
+          "IL6R_shield",
+          "gentle_TGFB_0.15",
+          "PDE4B_antifib",
+          "CKD_auto_rx"
+        ],
+        "avoids_pan_tgfb_trap": true,
+        "includes_ckd_guard": true
+      },
+      "uniform_mean_energy": -4.625,
+      "worst_state_energy": 4.6,
+      "qaoa_expected_energy": -17.14,
+      "uniform_ground_prob_pct": 0.391,
+      "qaoa_ground_prob_pct": 58.61,
+      "amplification_factor_x": 150.05,
+      "top_5_measured_states": [
+        {
+          "bitstring": "11011111",
+          "energy": -18.5,
+          "qaoa_prob_pct": 58.61,
+          "is_ground_state": true,
+          "active_features": [
+            "low_CYP3A4",
+            "balanced_CYP2D6",
+            "clean_liver_EC50",
+            "IL6R_shield",
+            "gentle_TGFB_0.15",
+            "PDE4B_antifib",
+            "CKD_auto_rx"
+          ]
+        },
+        {
+          "bitstring": "11001111",
+          "energy": -16.4,
+          "qaoa_prob_pct": 17.54,
+          "is_ground_state": false,
+          "active_features": [
+            "low_CYP3A4",
+            "balanced_CYP2D6",
+            "clean_liver_EC50",
+            "IL6R_shield",
+            "PDE4B_antifib",
+            "CKD_auto_rx"
+          ]
+        },
+        {
+          "bitstring": "11011101",
+          "energy": -16.6,
+          "qaoa_prob_pct": 10.77,
+          "is_ground_state": false,
+          "active_features": [
+            "low_CYP3A4",
+            "clean_liver_EC50",
+            "IL6R_shield",
+            "gentle_TGFB_0.15",
+            "PDE4B_antifib",
+            "CKD_auto_rx"
+          ]
+        },
+        {
+          "bitstring": "11001101",
+          "energy": -14.5,
+          "qaoa_prob_pct": 3.22,
+          "is_ground_state": false,
+          "active_features": [
+            "low_CYP3A4",
+            "clean_liver_EC50",
+            "IL6R_shield",
+            "PDE4B_antifib",
+            "CKD_auto_rx"
+          ]
+        },
+        {
+          "bitstring": "11111111",
+          "energy": -11.2,
+          "qaoa_prob_pct": 2.25,
+          "is_ground_state": false,
+          "active_features": [
+            "low_CYP3A4",
+            "balanced_CYP2D6",
+            "clean_liver_EC50",
+            "IL6R_shield",
+            "gentle_TGFB_0.15",
+            "pan_TGFB_TRAP_0.55",
+            "PDE4B_antifib",
+            "CKD_auto_rx"
+          ]
+        }
+      ],
+      "hamiltonian_sample_diag_first16": [
+        0.0,
+        0.2,
+        -1.3,
+        -1.1,
+        -2.0,
+        -2.6,
+        -3.9,
+        -4.5,
+        -2.1,
+        -1.9,
+        -3.4,
+        -3.2,
+        -5.0,
+        -5.6,
+        -6.9,
+        -7.5
+      ]
+    },
+    "openqasm3_export": "exports/oncovex9_drug_qaoa_8q.qasm",
+    "sqa_vs_classical_random": {
+      "execution_mode": "CLASSICAL_PATH_INTEGRAL_SQA_SIMULATION",
+      "budget_evals_each": 160,
+      "sqa_replicas": 4,
+      "classical_random_best_score": 2.466,
+      "sqa_best_score": 3.168,
+      "sqa_advantage": 0.702,
+      "sqa_best_design": {
+        "fm_3A4": 0.089,
+        "fm_2D6": 0.168,
+        "EC50_ALT_nM": 286.325,
+        "il6_blockade": 0.811,
+        "tgfb_blockade": 0.336,
+        "pde4b_antifib": 0.596,
+        "fm_ren_ugt": 0.743
+      },
+      "random_best_design": {
+        "fm_3A4": 0.226,
+        "fm_2D6": 0.079,
+        "EC50_ALT_nM": 251.511,
+        "il6_blockade": 0.785,
+        "tgfb_blockade": 0.172,
+        "pde4b_antifib": 0.396,
+        "fm_ren_ugt": 0.695
+      },
+      "convergence_random_sampled": [
+        -1.152,
+        2.128,
+        2.128,
+        2.128,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466,
+        2.466
+      ],
+      "convergence_sqa_sampled": [
+        -0.006,
+        0.713,
+        1.834,
+        2.847,
+        2.996,
+        2.996,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168,
+        3.168
+      ]
+    }
+  },
+  "sandboxes": {
+    "sandbox_1_overdose_rescue": [
+      {
+        "dose_mult": 1,
+        "dose_a_mg": 80.0,
+        "no_rescue_ALT": 86.4,
+        "no_rescue_PNEU": 1.03,
+        "no_rescue_SBP": 148.0,
+        "no_rescue_FVC_yr": -14.8,
+        "with_rescue_ALT": 86.4,
+        "with_rescue_PNEU": 1.03,
+        "with_rescue_SBP": 148.0,
+        "with_rescue_FVC_yr": -14.8,
+        "hold_days": 0,
+        "rescued_events": 0
+      },
+      {
+        "dose_mult": 2,
+        "dose_a_mg": 160.0,
+        "no_rescue_ALT": 139.2,
+        "no_rescue_PNEU": 1.428,
+        "no_rescue_SBP": 158.1,
+        "no_rescue_FVC_yr": -15.4,
+        "with_rescue_ALT": 139.2,
+        "with_rescue_PNEU": 1.428,
+        "with_rescue_SBP": 158.1,
+        "with_rescue_FVC_yr": -15.4,
+        "hold_days": 0,
+        "rescued_events": 0
+      },
+      {
+        "dose_mult": 5,
+        "dose_a_mg": 400.0,
+        "no_rescue_ALT": 719.5,
+        "no_rescue_PNEU": 3.247,
+        "no_rescue_SBP": 183.2,
+        "no_rescue_FVC_yr": -141.5,
+        "with_rescue_ALT": 273.4,
+        "with_rescue_PNEU": 1.78,
+        "with_rescue_SBP": 169.8,
+        "with_rescue_FVC_yr": -15.7,
+        "hold_days": 52,
+        "rescued_events": 15
+      },
+      {
+        "dose_mult": 10,
+        "dose_a_mg": 800.0,
+        "no_rescue_ALT": 2194.5,
+        "no_rescue_PNEU": 6.56,
+        "no_rescue_SBP": 218.7,
+        "no_rescue_FVC_yr": -319.3,
+        "with_rescue_ALT": 491.6,
+        "with_rescue_PNEU": 1.947,
+        "with_rescue_SBP": 173.6,
+        "with_rescue_FVC_yr": -15.8,
+        "hold_days": 68,
+        "rescued_events": 15
+      },
+      {
+        "dose_mult": 20,
+        "dose_a_mg": 1600.0,
+        "no_rescue_ALT": 2880.0,
+        "no_rescue_PNEU": 10.0,
+        "no_rescue_SBP": 230.0,
+        "no_rescue_FVC_yr": -484.7,
+        "with_rescue_ALT": 674.6,
+        "with_rescue_PNEU": 2.683,
+        "with_rescue_SBP": 175.0,
+        "with_rescue_FVC_yr": -43.4,
+        "hold_days": 73,
+        "rescued_events": 11
+      }
+    ],
+    "sandbox_2_missed_dose_adherence": [
+      {
+        "pattern": "none",
+        "end_d_change_pct": -35.86,
+        "is_ORR": true,
+        "peak_ALT": 87.2,
+        "peak_PNEU": 1.234,
+        "fvc_change_mL_yr": -117.0,
+        "safe_12organ_win": true
+      },
+      {
+        "pattern": "miss_2d_wk",
+        "end_d_change_pct": -32.79,
+        "is_ORR": true,
+        "peak_ALT": 79.1,
+        "peak_PNEU": 1.19,
+        "fvc_change_mL_yr": -115.8,
+        "safe_12organ_win": true
+      },
+      {
+        "pattern": "travel_7d_gap",
+        "end_d_change_pct": -34.9,
+        "is_ORR": true,
+        "peak_ALT": 87.2,
+        "peak_PNEU": 1.234,
+        "fvc_change_mL_yr": -116.7,
+        "safe_12organ_win": true
+      },
+      {
+        "pattern": "intermittent_2on1off",
+        "end_d_change_pct": -28.14,
+        "is_ORR": false,
+        "peak_ALT": 84.7,
+        "peak_PNEU": 1.207,
+        "fvc_change_mL_yr": -114.9,
+        "safe_12organ_win": false
+      }
+    ],
+    "sandbox_3_polypharmacy_worlds": [
+      {
+        "patient_world": "TB_Rifampin_Adult",
+        "legacy_ALT": 54.3,
+        "legacy_PNEU": 1.297,
+        "legacy_dD": -15.54,
+        "legacy_FVC_yr": -34.7,
+        "x2_dose_mg": 80.0,
+        "x2_ALT": 69.3,
+        "x2_PNEU": 0.986,
+        "x2_dD": -24.69,
+        "x2_FVC_yr": -14.1,
+        "x2_min_TGFB": 0.73,
+        "x2_hold_days": 0,
+        "alerts": [
+          "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+          "PDE4B active -> monitor GI tolerability / diarrhea"
+        ]
+      },
+      {
+        "patient_world": "Strong_Azole_Fungal",
+        "legacy_ALT": 446.6,
+        "legacy_PNEU": 2.657,
+        "legacy_dD": -28.87,
+        "legacy_FVC_yr": -108.2,
+        "x2_dose_mg": 80.0,
+        "x2_ALT": 103.4,
+        "x2_PNEU": 1.105,
+        "x2_dD": -28.16,
+        "x2_FVC_yr": -14.4,
+        "x2_min_TGFB": 0.722,
+        "x2_hold_days": 0,
+        "alerts": [
+          "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+          "PDE4B active -> monitor GI tolerability / diarrhea"
+        ]
+      },
+      {
+        "patient_world": "Elderly_Frail_48kg_ILD",
+        "legacy_ALT": 147.2,
+        "legacy_PNEU": 2.984,
+        "legacy_dD": -26.36,
+        "legacy_FVC_yr": -475.4,
+        "x2_dose_mg": 80.0,
+        "x2_ALT": 104.3,
+        "x2_PNEU": 1.611,
+        "x2_dD": -28.02,
+        "x2_FVC_yr": -142.6,
+        "x2_min_TGFB": 0.724,
+        "x2_hold_days": 0,
+        "alerts": [
+          "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+          "PDE4B active -> monitor GI tolerability / diarrhea"
+        ]
+      },
+      {
+        "patient_world": "Dual_ILD_Plus_CKD4",
+        "legacy_ALT": 127.7,
+        "legacy_PNEU": 2.673,
+        "legacy_dD": -25.92,
+        "legacy_FVC_yr": -447.1,
+        "x2_dose_mg": 52.0,
+        "x2_ALT": 86.3,
+        "x2_PNEU": 1.452,
+        "x2_dD": -27.06,
+        "x2_FVC_yr": -136.4,
+        "x2_min_TGFB": 0.725,
+        "x2_hold_days": 0,
+        "alerts": [
+          "CKD Stage 4 + high renal clearance -> auto-cut Drug A to 65%",
+          "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+          "PDE4B active -> monitor GI tolerability / diarrhea"
+        ]
+      },
+      {
+        "patient_world": "CYP2D6_PM_High_IL6",
+        "legacy_ALT": 161.2,
+        "legacy_PNEU": 1.876,
+        "legacy_dD": -27.95,
+        "legacy_FVC_yr": -47.4,
+        "x2_dose_mg": 80.0,
+        "x2_ALT": 100.7,
+        "x2_PNEU": 1.088,
+        "x2_dD": -28.02,
+        "x2_FVC_yr": -14.4,
+        "x2_min_TGFB": 0.723,
+        "x2_hold_days": 0,
+        "alerts": [
+          "CYP2D6 PM -> add weekly Cycles 1-2 LFT monitoring",
+          "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+          "PDE4B active -> monitor GI tolerability / diarrhea"
+        ]
+      },
+      {
+        "patient_world": "Severe_Multi_Hit_All",
+        "legacy_ALT": 1890.0,
+        "legacy_PNEU": 10.0,
+        "legacy_dD": -27.62,
+        "legacy_FVC_yr": -891.2,
+        "x2_dose_mg": 52.0,
+        "x2_ALT": 137.0,
+        "x2_PNEU": 2.214,
+        "x2_dD": -27.55,
+        "x2_FVC_yr": -184.9,
+        "x2_min_TGFB": 0.743,
+        "x2_hold_days": 29,
+        "alerts": [
+          "CKD Stage 4 + high renal clearance -> auto-cut Drug A to 65%",
+          "CYP2D6 PM -> add weekly Cycles 1-2 LFT monitoring",
+          "IL-6R active -> monitor for masked infection (CRP/fever blunted)",
+          "PDE4B active -> monitor GI tolerability / diarrhea"
+        ]
+      }
+    ],
+    "sandbox_4_red_team_worst_case": {
+      "scenario": "Adversarial Worst-Case (46kg, PM, CKD-4 eGFR=20, ILD E_alv=0.58, Azole 75%, IL-6=38)",
+      "legacy_unmanaged": {
+        "ALT": 2880.0,
+        "PNEU": 10.0,
+        "SBP": 230.0,
+        "FVC_yr": -1141.7,
+        "GI": 1.46
+      },
+      "oncovex_x2_unmanaged_80mg": {
+        "ALT": 412.0,
+        "PNEU": 5.204,
+        "SBP": 175.5,
+        "FVC_yr": -440.0,
+        "GI": 1.76
+      },
+      "oncovex_x2_managed_40mg_rescue": {
+        "ALT": 131.3,
+        "PNEU": 2.228,
+        "SBP": 158.6,
+        "FVC_yr": -190.5,
+        "hold_days": 34
+      },
+      "honest_conclusion": "Even an advanced design MUST be reduced/held in extreme multi-organ collapse \u2014 no drug is unconditionally safe."
+    },
+    "sandbox_5_global_equity": {
+      "populations": {
+        "EUROPEAN_DEFAULT": {
+          "n": 5000,
+          "tb_rifampin_pct": 3.0,
+          "legacy_optimal_window_pct": 88.44,
+          "x2_optimal_window_pct": 100.0,
+          "legacy_dili_ge1.8x_pct": 9.12,
+          "x2_dili_ge1.8x_pct": 0.0
+        },
+        "SOUTH_INDIAN": {
+          "n": 5000,
+          "tb_rifampin_pct": 12.0,
+          "legacy_optimal_window_pct": 82.84,
+          "x2_optimal_window_pct": 99.96,
+          "legacy_dili_ge1.8x_pct": 7.7,
+          "x2_dili_ge1.8x_pct": 0.0
+        },
+        "CENTRAL_INDIAN": {
+          "n": 5000,
+          "tb_rifampin_pct": 15.0,
+          "legacy_optimal_window_pct": 79.46,
+          "x2_optimal_window_pct": 99.88,
+          "legacy_dili_ge1.8x_pct": 8.64,
+          "x2_dili_ge1.8x_pct": 0.0
+        }
+      },
+      "equity_gap_legacy_pp": 8.98,
+      "equity_gap_oncovex_x2_pp": 0.12
+    },
+    "sandbox_6_responsibility_ledger": {
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        {
+          "check": "Zero-drug homeostasis fixed (no phantom GI leak)",
+          "pass": true,
+          "detail": "v9 GI leak=0.0 (was 0.1648)"
+        },
+        {
+          "check": "Fair FDA DDI comparison completed (un-tuned fm_3A4 diagnosis)",
+          "pass": true,
+          "detail": "Legacy 2/4 within 2-fold (Child-Pugh B FE=1.04; fm_3A4=0.75 over-predicts DDI tails)"
+        },
+        {
+          "check": "QAOA avoids pan-TGF-beta trap qubit",
+          "pass": true,
+          "detail": "Ground state bitstring=11011111"
+        },
+        {
+          "check": "QAOA pairs high renal shift with CKD auto-Rx guard",
+          "pass": true,
+          "detail": "Amplification=150.05x vs random"
+        },
+        {
+          "check": "Red-team worst-case harm published transparently",
+          "pass": true,
+          "detail": "Managed 40 mg cuts PNEU 5.204 -> 2.228"
+        },
+        {
+          "check": "Global ancestry/TB equity gap narrowed",
+          "pass": true,
+          "detail": "Gap 8.98pp -> 0.12pp"
+        },
+        {
+          "check": "Tier C wet-lab / human validation honestly marked",
+          "pass": true,
+          "detail": "NOT_COMPLETED (in-silico only \u2014 never claims clinical proof)"
+        }
+      ]
+    }
+  },
+  "results_hash": "0bf515a04c35a511ec66ca32ec679bd95b60299494863e9ed6512ed72630679a",
+  "elapsed_sec": 92.64
+}

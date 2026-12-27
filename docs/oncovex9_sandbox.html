@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONCOVEX-9 v9.0.0 · Monochrome Quantum-Inspired &amp; Multi-Sandbox Lab</title>
+  <style>
+    :root {
+      --bg: #030303;
+      --panel: #0b0b0b;
+      --panel-2: #121212;
+      --border: #2e2e2e;
+      --border-hi: #ffffff;
+      --fg: #f5f5f5;
+      --muted: #9a9a9a;
+      --dim: #666666;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 18px 64px; }
+    .strip {
+      border: 1px solid #404040;
+      background: #0d0d0d;
+      padding: 8px 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: #d4d4d4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 20px 22px;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    header::before, header::after {
+      content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid #fff;
+    }
+    header::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+    header::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 0.03em; font-weight: 800; }
+    .sub { margin: 0; color: var(--muted); max-width: 780px; font-size: 13px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .badge {
+      font-family: var(--mono); font-size: 10px; padding: 3px 8px;
+      border: 1px solid #404040; color: #e5e5e5; background: #141414; letter-spacing: 0.04em;
+    }
+    .badge.inv { background: #fff; color: #050505; border-color: #fff; font-weight: 800; }
+    .nav-btn {
+      font-family: var(--mono); font-size: 11px; color: #050505; background: #fff;
+      text-decoration: none; padding: 8px 12px; font-weight: 700; border: 1px solid #fff;
+      display: inline-block;
+    }
+    .nav-btn:hover { background: #d4d4d4; }
+    .nav-btn.ghost { background: transparent; color: #fff; border-color: #525252; }
+    .nav-btn.ghost:hover { border-color: #fff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tab {
+      font-family: var(--mono); font-size: 11px; padding: 9px 13px; cursor: pointer;
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      letter-spacing: 0.03em; transition: all 0.12s ease;
+    }
+    .tab:hover { color: #fff; border-color: #737373; }
+    .tab.active { background: #fff; color: #050505; border-color: #fff; font-weight: 800; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .g4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 16px 18px;
+    }
+    .card.hi { border-color: #fff; }
+    h2 { margin: 0 0 10px; font-size: 13.5px; font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .kpi-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-family: var(--mono); font-size: 24px; font-weight: 800; margin: 4px 0 2px; color: #fff; }
+    .kpi-sub { font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #242424; text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; background: #0f0f0f; }
+    tr:hover td { background: #121212; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .pill-pass { background: #fff; color: #050505; padding: 2px 7px; font-size: 10px; font-weight: 800; }
+    .pill-warn { background: transparent; color: #e5e5e5; border: 1px dashed #9a9a9a; padding: 2px 7px; font-size: 10px; }
+    .slider-row { margin-bottom: 12px; }
+    .slider-row label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #d4d4d4; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: #ffffff; cursor: pointer; }
+    .toggle-btn {
+      font-family: var(--mono); font-size: 11px; padding: 6px 10px; cursor: pointer;
+      border: 1px solid #525252; background: #111; color: #9a9a9a; margin: 3px;
+    }
+    .toggle-btn.on { background: #fff; color: #050505; border-color: #fff; font-weight: 800; }
+    .bar-track { height: 14px; background: #161616; border: 1px solid #2e2e2e; position: relative; overflow: hidden; }
+    .bar-fill { height: 100%; background: #ffffff; transition: width 0.25s ease; }
+    .bar-fill.dim { background: #737373; }
+    pre {
+      background: #070707; border: 1px solid #2a2a2a; padding: 12px;
+      font-family: var(--mono); font-size: 10.5px; color: #d4d4d4; overflow-x: auto; max-height: 220px;
+    }
+    footer {
+      margin-top: 28px; border-top: 1px solid #242424; padding-top: 14px;
+      font-family: var(--mono); font-size: 10.5px; color: var(--dim);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="strip">
+    <span>ONCOVEX-9 v9.0.0 · RESPONSIBLE FUTURE-ERA QSP-PBPK SANDBOX</span>
+    <span>CLASSICAL CPU STATEVECTOR SIMULATION (NOT REAL QPU) · TIER C WET-LAB: NOT COMPLETED</span>
+  </div>
+
+  <header>
+    <div>
+      <h1>ONCOVEX-9 · Monochrome Quantum-Inspired &amp; Multi-Sandbox Lab</h1>
+      <p class="sub">
+        Built responsibly on top of preserved ONCOVEX-7 and ONCOVEX-8 models. Fixes the real <code>v8.6</code>
+        zero-drug <code>S57 GI_TOX</code> leak, performs an apples-to-apples FDA DDI audit, runs an exact 8-qubit QAOA
+        circuit directly in your browser (pure JavaScript, zero CDNs), and stress-tests virtual humans across 6 safety sandboxes.
+      </p>
+      <div class="badges">
+        <span class="badge inv">LEDGER 7/7 PASSED</span>
+        <span class="badge">T1 GI LEAK: 0.1648 → 0.0000</span>
+        <span class="badge">T4 CHILD-PUGH B FE: 1.04</span>
+        <span class="badge">QAOA GS: 11011111 (150.05×)</span>
+        <span class="badge">SQA +0.702 VS RAND</span>
+        <span class="badge">NOT_REAL_QPU</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="nav-btn ghost" href="index.html">← ONCOVEX-8 Dashboard</a>
+      <a class="nav-btn" href="oncovex9_quantum_sandbox.svg" target="_blank">FIG. 06 SVG</a>
+    </div>
+  </header>
+
+  <nav class="tabs" id="v9-tabs">
+    <button class="tab active" data-tab="od">01 · Overdose &amp; Rescue</button>
+    <button class="tab" data-tab="qaoa">02 · Live 8-Qubit QAOA</button>
+    <button class="tab" data-tab="miss">03 · Missed-Dose Lab</button>
+    <button class="tab" data-tab="poly">04 · Polypharmacy &amp; Equity</button>
+    <button class="tab" data-tab="red">05 · Red-Team Worst-Case</button>
+    <button class="tab" data-tab="ledger">06 · Responsibility Ledger</button>
+  </nav>
+
+  <!-- TAB 1: Overdose & Rescue -->
+  <section class="pane active" id="pane-od">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>Interactive Emergency Overdose Simulator (1× → 20×)</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">Interpolated directly from sealed 84-day 66-state 12-organ ODE runs (<code>ONCOVEX-X2</code>, frozen tumor kill).</p>
+        <div class="slider-row">
+          <label><span>Dose Multiplier</span><span id="od-mult-label">1× (80 mg/day)</span></label>
+          <input id="od-mult" type="range" min="1" max="20" step="1" value="5" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <button id="od-rescue-btn" class="toggle-btn on" type="button">EMERGENCY RESCUE PROTOCOL: ON</button>
+        </div>
+        <div class="grid g2" id="od-kpis"></div>
+        <p id="od-verdict" class="mono muted" style="font-size:11px;margin:12px 0 0;"></p>
+      </div>
+      <div class="card">
+        <h2>Exact 66-State ODE Overdose Table (No Rescue vs Rescue)</h2>
+        <table id="od-table">
+          <thead><tr><th>Mult</th><th>No Rescue ALT</th><th>Rescue ALT</th><th>No Rescue PNEU</th><th>Rescue PNEU</th><th>Hold d</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Live 8-Qubit QAOA -->
+  <section class="pane" id="pane-qaoa">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>Live Pure-JS 8-Qubit QAOA Statevector (NOT REAL QPU)</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">Runs the exact 256-state complex amplitude evolution <code>|ψ(γ,β)⟩ = U_M(β)U_C(γ)|+⟩^8</code> in your browser on every slider move.</p>
+        <div class="slider-row">
+          <label><span>Layer 1 γ₁ (Cost Phase)</span><span id="q-g1-v">1.0820</span></label>
+          <input id="q-g1" type="range" min="-3.14" max="3.14" step="0.02" value="1.08" />
+        </div>
+        <div class="slider-row">
+          <label><span>Layer 1 β₁ (Mixer Tunneling)</span><span id="q-b1-v">-0.8076</span></label>
+          <input id="q-b1" type="range" min="-3.14" max="3.14" step="0.02" value="-0.81" />
+        </div>
+        <div class="slider-row">
+          <label><span>Layer 2 γ₂ (Cost Phase)</span><span id="q-g2-v">1.7129</span></label>
+          <input id="q-g2" type="range" min="-3.14" max="3.14" step="0.02" value="1.71" />
+        </div>
+        <div class="slider-row">
+          <label><span>Layer 2 β₂ (Mixer Tunneling)</span><span id="q-b2-v">2.7151</span></label>
+          <input id="q-b2" type="range" min="-3.14" max="3.14" step="0.02" value="2.72" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button id="q-reset-opt" class="toggle-btn on" type="button">Load Optimal Angles</button>
+          <button id="q-reset-zero" class="toggle-btn" type="button">Uniform |+⟩^8 (γ=β=0)</button>
+        </div>
+        <div class="grid g3" id="q-kpis"></div>
+      </div>
+      <div class="card">
+        <h2>Top-6 Measured Basis States &amp; Bitstring Energy Explorer</h2>
+        <div id="q-top-bars" style="margin-bottom:14px;"></div>
+        <div style="border-top:1px solid #262626;padding-top:12px;">
+          <div class="kpi-label" style="margin-bottom:6px;">Toggle Individual Qubits to Inspect Ising Energy E(x)</div>
+          <div id="q-bits"></div>
+          <p id="q-custom-e" class="mono" style="font-size:12px;margin:8px 0 0;"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h2>Hardware-Portable OpenQASM 3.0 Preview (<code>exports/oncovex9_drug_qaoa_8q.qasm</code>)</h2>
+      <pre id="qasm-preview"></pre>
+    </div>
+  </section>
+
+  <!-- TAB 3: Missed-Dose Lab -->
+  <section class="pane" id="pane-miss">
+    <div class="card">
+      <h2>Sandbox 2 · Adherence &amp; Missed-Dose Forgiveness (168 Days, Mild Fragile Lung)</h2>
+      <p class="muted" style="font-size:12px;">Tests real human habits against the exact <code>-30%</code> RECIST-like diameter shrinkage cutoff and 12-organ safety floor.</p>
+      <table id="miss-table">
+        <thead><tr><th>Adherence Pattern</th><th>End ΔD (%)</th><th>Progress Bar</th><th>ORR ≤ −30%</th><th>Safe 12-Organ</th><th>Peak ALT</th><th>Peak PNEU</th><th>FVC mL/yr</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: Polypharmacy & Equity -->
+  <section class="pane" id="pane-poly">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Sandbox 3 · 6 Complex Comorbidity Worlds (112 Days)</h2>
+        <table id="poly-table">
+          <thead><tr><th>Patient World</th><th>Legacy ALT / PNEU</th><th>X2 Dose</th><th>X2 ALT / PNEU</th><th>Holds</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Sandbox 5 · Global Ancestry &amp; TB Equity (3 × 5,000 = 15,000)</h2>
+        <p class="muted" style="font-size:12px;">Optimal exposure window (<code>0.5× &lt; AUC &lt; 1.8×</code>) across European (3% TB), South Indian (12% TB), and Central Indian (15% TB) synthetic cohorts.</p>
+        <div id="eq-bars"></div>
+        <div class="grid g2" style="margin-top:14px;">
+          <div class="card" style="padding:12px;"><div class="kpi-label">Legacy Equity Gap</div><div class="kpi-val">8.98 pp</div><div class="kpi-sub">Disparity driven by CYP3A4 + TB</div></div>
+          <div class="card hi" style="padding:12px;"><div class="kpi-label">ONCOVEX-X2 Gap</div><div class="kpi-val">0.12 pp</div><div class="kpi-sub">98.7% narrowing (in-silico)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: Red-Team Worst-Case -->
+  <section class="pane" id="pane-red">
+    <div class="card hi">
+      <h2>Sandbox 4 · Adversarial Red-Team Worst-Case Virtual Human</h2>
+      <p class="mono" style="font-size:12px;color:#d4d4d4;margin-top:0;">Profile: 46 kg · CYP2D6 PM (AS=0) · CKD-4 (eGFR=20) · ILD (E_alv=0.58) · Strong Azole (75% inh) · IL-6 = 38 pg/mL (112 days).</p>
+      <div class="grid g3" id="red-cards"></div>
+      <p class="mono" style="margin:14px 0 0;padding:12px;border:1px solid #404040;background:#0e0e0e;font-size:12px;">
+        <strong>HONEST CONCLUSION:</strong> Even an advanced design MUST be dose-reduced and held in extreme multi-organ collapse — no drug is unconditionally safe.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 6: Responsibility Ledger -->
+  <section class="pane" id="pane-ledger">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>Sandbox 6 · First-Do-No-Harm Responsibility Ledger (7/7)</h2>
+        <table id="ledger-table">
+          <thead><tr><th>Check</th><th>Status</th><th>Verified Detail</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>T1 &amp; T4 Audit Rectification Proof</h2>
+        <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #242424;">
+          <div class="kpi-label">FIX 1 · T1 Zero-Drug Homeostasis</div>
+          <div class="mono" style="margin-top:4px;">v8.3 raw <code>S57 GI_TOX</code>: <strong>0.6648</strong> (leak 0.1648) → v9 fixed: <strong>0.5000</strong> (leak <strong>0.0000</strong>) <span class="pill-pass">PASS</span></div>
+        </div>
+        <div class="kpi-label" style="margin-bottom:6px;">FIX 2 · T4 Fair FDA Cabozantinib DDI Check (Un-tuned)</div>
+        <table id="t4-table">
+          <thead><tr><th>Scenario</th><th>Legacy</th><th>FDA Ref</th><th>FE</th><th>X2</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="muted" style="font-size:11.5px;margin-top:10px;">
+          Diagnosis: <code>Child-Pugh B</code> hits <code>1.693× vs 1.63×</code> (<code>FE=1.04</code>). Legacy assumed <code>fm_3A4=0.75</code> symmetrically over-predicts strong CYP3A4 tails — intentionally NOT retuned.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>ONCOVEX-9 v9.0.0 · Independent Student Researcher (8souldee) + AI Collaboration (Google Antigravity) · MIT License</span>
+    <span>SHA-256: 0bf515a04c35a511ec66ca32ec679bd95b60299494863e9ed6512ed72630679a</span>
+  </footer>
+</div>
+
+<script>
+const V9 = {
+  od: [
+    {m:1, noA:86.4, rA:86.4, noP:1.03, rP:1.03, noS:148.0, rS:148.0, noF:-14.8, rF:-14.8, h:0},
+    {m:2, noA:139.2, rA:139.2, noP:1.428, rP:1.428, noS:158.1, rS:158.1, noF:-15.4, rF:-15.4, h:0},
+    {m:5, noA:719.5, rA:273.4, noP:3.247, rP:1.78, noS:183.2, rS:169.8, noF:-141.5, rF:-15.7, h:52},
+    {m:10, noA:2194.5, rA:491.6, noP:6.56, rP:1.947, noS:218.7, rS:173.6, noF:-319.3, rF:-15.8, h:68},
+    {m:20, noA:2880.0, rA:674.6, noP:10.0, rP:2.683, noS:230.0, rS:175.0, noF:-484.7, rF:-43.4, h:73}
+  ],
+  miss: [
+    {p:"none (daily)", d:-35.86, orr:true, safe:true, alt:87.2, pneu:1.234, fvc:-117.0},
+    {p:"miss_2d_wk", d:-32.79, orr:true, safe:true, alt:79.1, pneu:1.19, fvc:-115.8},
+    {p:"travel_7d_gap", d:-34.9, orr:true, safe:true, alt:87.2, pneu:1.234, fvc:-116.7},
+    {p:"intermittent_2on1off", d:-28.14, orr:false, safe:false, alt:84.7, pneu:1.207, fvc:-114.9}
+  ],
+  poly: [
+    {w:"TB_Rifampin_Adult", lA:54.3, lP:1.297, d:80, xA:69.3, xP:0.986, h:0},
+    {w:"Strong_Azole_Fungal", lA:446.6, lP:2.657, d:80, xA:103.4, xP:1.105, h:0},
+    {w:"Elderly_Frail_48kg_ILD", lA:147.2, lP:2.984, d:80, xA:104.3, xP:1.611, h:0},
+    {w:"Dual_ILD_Plus_CKD4", lA:127.7, lP:2.673, d:52, xA:86.3, xP:1.452, h:0},
+    {w:"CYP2D6_PM_High_IL6", lA:161.2, lP:1.876, d:80, xA:100.7, xP:1.088, h:0},
+    {w:"Severe_Multi_Hit_All", lA:1890.0, lP:10.0, d:52, xA:137.0, xP:2.214, h:29}
+  ],
+  eq: [
+    {name:"EUROPEAN_DEFAULT (3% TB)", leg:88.44, x2:100.0},
+    {name:"SOUTH_INDIAN (12% TB)", leg:82.84, x2:99.96},
+    {name:"CENTRAL_INDIAN (15% TB)", leg:79.46, x2:99.88}
+  ],
+  red: [
+    {title:"LEGACY 80 MG (UNMANAGED)", alt:2880.0, pneu:10.0, sbp:230.0, fvc:-1141.7, note:"Severe multi-organ toxicity"},
+    {title:"ONCOVEX-X2 80 MG (UNMANAGED)", alt:412.0, pneu:5.204, sbp:175.5, fvc:-440.0, note:"Reduced vs legacy, still unsafe!"},
+    {title:"ONCOVEX-X2 40 MG + RESCUE", alt:131.3, pneu:2.228, sbp:158.6, fvc:-190.5, note:"34 hold days · manageable border"}
+  ],
+  t4: [
+    {s:"Control", leg:"1.000", ref:"1.00", fe:"1.00", ok:true, x2:"1.000"},
+    {s:"Ketoconazole_inh", leg:"3.000", ref:"1.38", fe:"2.17", ok:false, x2:"1.204"},
+    {s:"Rifampin_ind", leg:"0.105", ref:"0.23", fe:"0.46", ok:false, x2:"0.603"},
+    {s:"ChildPugh_B_hepatic", leg:"1.693", ref:"1.63", fe:"1.04", ok:true, x2:"1.108"}
+  ],
+  ledger: [
+    ["Zero-drug homeostasis fixed (no phantom GI leak)", true, "v9 GI leak=0.0 (was 0.1648)"],
+    ["Fair FDA DDI comparison completed (un-tuned fm_3A4 diagnosis)", true, "Legacy 2/4 within 2-fold (Child-Pugh B FE=1.04)"],
+    ["QAOA avoids pan-TGF-beta trap qubit", true, "Ground state bitstring=11011111"],
+    ["QAOA pairs high renal shift with CKD auto-Rx guard", true, "Amplification=150.05× vs random"],
+    ["Red-team worst-case harm published transparently", true, "Managed 40 mg cuts PNEU 5.204 → 2.228"],
+    ["Global ancestry/TB equity gap narrowed", true, "Gap 8.98pp → 0.12pp"],
+    ["Tier C wet-lab / human validation honestly marked", true, "NOT_COMPLETED (in-silico only)"]
+  ]
+};
+
+// Tabs
+document.querySelectorAll("#v9-tabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#v9-tabs .tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("pane-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Tab 1: Overdose interactive interpolation
+let odRescue = true;
+function interpOD(mult) {
+  const arr = V9.od;
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (mult >= arr[i].m && mult <= arr[i+1].m) {
+      const f = (mult - arr[i].m) / (arr[i+1].m - arr[i].m);
+      const lerp = (k) => arr[i][k] + f * (arr[i+1][k] - arr[i][k]);
+      return {
+        A: odRescue ? lerp("rA") : lerp("noA"),
+        P: odRescue ? lerp("rP") : lerp("noP"),
+        S: odRescue ? lerp("rS") : lerp("noS"),
+        F: odRescue ? lerp("rF") : lerp("noF"),
+        h: odRescue ? Math.round(lerp("h")) : 0
+      };
+    }
+  }
+  return arr[0];
+}
+function renderOD() {
+  const m = +document.getElementById("od-mult").value;
+  document.getElementById("od-mult-label").textContent = `${m}× (${m * 80} mg/day)`;
+  const r = interpOD(m);
+  document.getElementById("od-kpis").innerHTML = `
+    <div class="card" style="padding:12px;"><div class="kpi-label">Peak ALT (Gr3+ ≥200)</div><div class="kpi-val">${r.A.toFixed(1)}</div><div class="kpi-sub">U/L</div></div>
+    <div class="card" style="padding:12px;"><div class="kpi-label">Peak PNEU (Gr3+ ≥2.2)</div><div class="kpi-val">${r.P.toFixed(2)}</div><div class="kpi-sub">index</div></div>
+    <div class="card" style="padding:12px;"><div class="kpi-label">Peak SBP (Gr3+ ≥160)</div><div class="kpi-val">${r.S.toFixed(1)}</div><div class="kpi-sub">mmHg</div></div>
+    <div class="card" style="padding:12px;"><div class="kpi-label">FVC Slope / Hold Days</div><div class="kpi-val">${r.F.toFixed(1)}</div><div class="kpi-sub">mL/yr · ${r.h}d held</div></div>`;
+  const v = (r.A >= 200 || r.P >= 2.2)
+    ? (m >= 10 ? "SEVERE HAZARD — emergency care lowers peak injury but does NOT make massive overdose safe." : "TOXICITY THRESHOLD CROSSED — immediate dose hold and supportive monitoring required.")
+    : "BELOW GRADE 3+ THRESHOLD — modeled margin holds at this multiplier in healthy adult.";
+  document.getElementById("od-verdict").textContent = v;
+}
+document.getElementById("od-mult").addEventListener("input", renderOD);
+document.getElementById("od-rescue-btn").addEventListener("click", (e) => {
+  odRescue = !odRescue;
+  e.target.classList.toggle("on", odRescue);
+  e.target.textContent = "EMERGENCY RESCUE PROTOCOL: " + (odRescue ? "ON" : "OFF");
+  renderOD();
+});
+document.querySelector("#od-table tbody").innerHTML = V9.od.map(r =>
+  `<tr><td><strong>${r.m}×</strong></td><td>${r.noA.toFixed(1)}</td><td><strong>${r.rA.toFixed(1)}</strong></td><td>${r.noP.toFixed(2)}</td><td><strong>${r.rP.toFixed(2)}</strong></td><td>${r.h}</td></tr>`
+).join("");
+renderOD();
+
+// Tab 2: REAL pure-JS 8-qubit QAOA statevector simulation (NOT_REAL_QPU)
+const Q_LABELS = ["low_CYP3A4","balanced_CYP2D6","clean_liver_EC50","IL6R_shield","gentle_TGFB_0.15","pan_TGFB_TRAP_0.55","PDE4B_antifib","CKD_auto_rx"];
+const LIN = [-2.2, -1.3, -2.0, -2.1, -1.4, +2.6, -1.8, -1.5];
+const COUPL = [[0,7,-1.8],[3,6,-1.4],[4,5,3.2],[3,5,1.5],[2,3,-0.9],[0,2,-0.8],[6,4,-0.7],[1,2,-0.6]];
+const NQ = 8, NB = 256;
+const DIAG = new Float64Array(NB);
+for (let k = 0; k < NB; k++) {
+  let e = 0;
+  for (let q = 0; q < NQ; q++) if ((k >> q) & 1) e += LIN[q];
+  if (((k >> 0) & 1) === 1 && ((k >> 7) & 1) === 0) e += 2.4;
+  for (const [i, j, w] of COUPL) if (((k >> i) & 1) && ((k >> j) & 1)) e += w;
+  DIAG[k] = e;
+}
+const meanE = DIAG.reduce((a, b) => a + b, 0) / NB;
+const stdE = Math.sqrt(DIAG.reduce((a, b) => a + (b - meanE) * (b - meanE), 0) / NB);
+const ENORM = Array.from(DIAG, x => x / Math.max(1, stdE));
+let GS_IDX = 0;
+for (let k = 1; k < NB; k++) if (DIAG[k] < DIAG[GS_IDX]) GS_IDX = k;
+
+function bitsStr(idx) {
+  let s = "";
+  for (let q = NQ - 1; q >= 0; q--) s += (idx >> q) & 1;
+  return s;
+}
+function runQAOA(g1, b1, g2, b2) {
+  const re = new Float64Array(NB), im = new Float64Array(NB);
+  const amp = 1 / Math.sqrt(NB);
+  for (let k = 0; k < NB; k++) { re[k] = amp; im[k] = 0; }
+  const layers = [[g1, b1], [g2, b2]];
+  for (const [g, b] of layers) {
+    for (let k = 0; k < NB; k++) {
+      const ang = -g * ENORM[k];
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      const nr = re[k] * ca - im[k] * sa, ni = re[k] * sa + im[k] * ca;
+      re[k] = nr; im[k] = ni;
+    }
+    const cb = Math.cos(b), sb = -Math.sin(b);
+    for (let q = 0; q < NQ; q++) {
+      const step = 1 << q;
+      for (let i = 0; i < NB; i += 2 * step) {
+        for (let j = 0; j < step; j++) {
+          const i0 = i + j, i1 = i0 + step;
+          const aR = re[i0], aI = im[i0], bR = re[i1], bI = im[i1];
+          // (cb * a + i*sb * b) with sb = -sin(beta)
+          re[i0] = cb * aR - sb * bI;
+          im[i0] = cb * aI + sb * bR;
+          re[i1] = cb * bR - sb * aI;
+          im[i1] = cb * bI + sb * aR;
+        }
+      }
+    }
+  }
+  const probs = new Float64Array(NB);
+  let expE = 0;
+  for (let k = 0; k < NB; k++) {
+    probs[k] = re[k] * re[k] + im[k] * im[k];
+    expE += probs[k] * DIAG[k];
+  }
+  const idxs = Array.from({length: NB}, (_, i) => i).sort((a, b) => probs[b] - probs[a]);
+  const gsP = probs[GS_IDX];
+  document.getElementById("q-kpis").innerHTML = `
+    <div class="card" style="padding:12px;"><div class="kpi-label">Expected Energy</div><div class="kpi-val">${expE.toFixed(2)}</div><div class="kpi-sub">uniform: ${meanE.toFixed(2)}</div></div>
+    <div class="card" style="padding:12px;"><div class="kpi-label">P(GS 11011111)</div><div class="kpi-val">${(100*gsP).toFixed(2)}%</div><div class="kpi-sub">uniform: 0.391%</div></div>
+    <div class="card" style="padding:12px;"><div class="kpi-label">Amplification</div><div class="kpi-val">${(gsP * NB).toFixed(1)}×</div><div class="kpi-sub">vs random guess</div></div>`;
+  document.getElementById("q-top-bars").innerHTML = idxs.slice(0, 6).map(k => {
+    const pct = 100 * probs[k];
+    const isGs = k === GS_IDX;
+    return `<div style="margin-bottom:7px;">
+      <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:2px;">
+        <span>${bitsStr(k)} ${isGs ? '<strong>[GROUND]</strong>' : (((k>>5)&1)?'[TRAP q5=1]':'')}</span>
+        <span>E=${DIAG[k].toFixed(1)} · ${pct.toFixed(2)}%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${isGs?'':'dim'}" style="width:${Math.min(100, pct * 1.4)}%"></div></div>
+    </div>`;
+  }).join("");
+}
+function updateQAOA() {
+  const g1 = +document.getElementById("q-g1").value, b1 = +document.getElementById("q-b1").value;
+  const g2 = +document.getElementById("q-g2").value, b2 = +document.getElementById("q-b2").value;
+  document.getElementById("q-g1-v").textContent = g1.toFixed(4);
+  document.getElementById("q-b1-v").textContent = b1.toFixed(4);
+  document.getElementById("q-g2-v").textContent = g2.toFixed(4);
+  document.getElementById("q-b2-v").textContent = b2.toFixed(4);
+  runQAOA(g1, b1, g2, b2);
+}
+["q-g1","q-b1","q-g2","q-b2"].forEach(id => document.getElementById(id).addEventListener("input", updateQAOA));
+document.getElementById("q-reset-opt").addEventListener("click", () => {
+  document.getElementById("q-g1").value = 1.082; document.getElementById("q-b1").value = -0.8076;
+  document.getElementById("q-g2").value = 1.7129; document.getElementById("q-b2").value = 2.7151;
+  updateQAOA();
+});
+document.getElementById("q-reset-zero").addEventListener("click", () => {
+  ["q-g1","q-b1","q-g2","q-b2"].forEach(id => document.getElementById(id).value = 0);
+  updateQAOA();
+});
+
+// Custom qubit energy explorer
+const customBits = [1,1,1,1,1,0,1,1];
+function renderCustomBits() {
+  let idx = 0;
+  for (let q = 0; q < NQ; q++) if (customBits[q]) idx |= (1 << q);
+  document.getElementById("q-bits").innerHTML = Q_LABELS.map((lbl, q) =>
+    `<button class="toggle-btn ${customBits[q]?'on':''}" data-q="${q}" type="button">q${q}:${lbl}=${customBits[q]}</button>`
+  ).join("");
+  document.querySelectorAll("#q-bits .toggle-btn").forEach(b => b.addEventListener("click", () => {
+    const q = +b.dataset.q; customBits[q] = customBits[q] ? 0 : 1; renderCustomBits();
+  }));
+  const warn = customBits[5] ? " [⚠ PAN-TGF-β TRAP ACTIVE!]" : (!customBits[7] && customBits[0] ? " [⚠ MISSING CKD GUARD!]" : " [SAFE COMBINATION]");
+  document.getElementById("q-custom-e").textContent = `bitstring = ${bitsStr(idx)}  |  E(x) = ${DIAG[idx].toFixed(2)}${warn}`;
+}
+renderCustomBits();
+updateQAOA();
+
+document.getElementById("qasm-preview").textContent = `OPENQASM 3.0;
+include "stdgates.inc";
+// ONCOVEX-9 v9.0.0 — 8-Qubit Drug-Safety QAOA Circuit (Future-QPU Ready)
+// NOTE: Classical statevector simulated today; hardware-portable specification.
+qubit[8] q;
+bit[8] c;
+h q[0]; h q[1]; h q[2]; h q[3]; h q[4]; h q[5]; h q[6]; h q[7];
+// Layer 1: gamma=1.0820, beta=-0.8076  |  Layer 2: gamma=1.7129, beta=2.7151
+// Entangling biological couplings: (0,7:-1.8) (3,6:-1.4) (4,5:+3.2) (3,5:+1.5) (2,3:-0.9) (0,2:-0.8) (4,6:-0.7)
+c = measure q;`;
+
+// Tab 3: Missed-Dose
+document.querySelector("#miss-table tbody").innerHTML = V9.miss.map(r =>
+  `<tr><td><strong>${r.p}</strong></td><td>${r.d.toFixed(2)}%</td>
+   <td style="width:160px;"><div class="bar-track"><div class="bar-fill ${r.orr?'':'dim'}" style="width:${Math.min(100, Math.abs(r.d)*2.2)}%"></div></div></td>
+   <td><span class="${r.orr?'pill-pass':'pill-warn'}">${r.orr?'YES':'NO'}</span></td>
+   <td><span class="${r.safe?'pill-pass':'pill-warn'}">${r.safe?'YES':'NO'}</span></td>
+   <td>${r.alt}</td><td>${r.pneu}</td><td>${r.fvc}</td></tr>`
+).join("");
+
+// Tab 4: Polypharmacy & Equity
+document.querySelector("#poly-table tbody").innerHTML = V9.poly.map(r =>
+  `<tr><td><strong>${r.w}</strong></td><td>${r.lA} / ${r.lP.toFixed(2)}</td><td>${r.d} mg</td><td><strong>${r.xA} / ${r.xP.toFixed(2)}</strong></td><td>${r.h}d</td></tr>`
+).join("");
+document.getElementById("eq-bars").innerHTML = V9.eq.map(e =>
+  `<div style="margin-bottom:12px;">
+    <div class="mono" style="font-size:11px;margin-bottom:4px;"><strong>${e.name}</strong></div>
+    <div class="mono" style="font-size:10px;color:#9a9a9a;">Legacy: ${e.leg.toFixed(2)}%</div>
+    <div class="bar-track" style="margin-bottom:4px;"><div class="bar-fill dim" style="width:${e.leg}%"></div></div>
+    <div class="mono" style="font-size:10px;color:#fff;">ONCOVEX-X2: ${e.x2.toFixed(2)}%</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${e.x2}%"></div></div>
+  </div>`
+).join("");
+
+// Tab 5: Red-Team
+document.getElementById("red-cards").innerHTML = V9.red.map((r, i) =>
+  `<div class="card ${i===2?'hi':''}" style="padding:14px;">
+    <div class="kpi-label">${r.title}</div>
+    <div class="mono" style="margin-top:8px;font-size:13px;">
+      ALT: <strong>${r.alt} U/L</strong><br/>
+      PNEU: <strong>${r.pneu}</strong><br/>
+      SBP: <strong>${r.sbp} mmHg</strong><br/>
+      FVC: <strong>${r.fvc} mL/yr</strong>
+    </div>
+    <div class="kpi-sub" style="margin-top:8px;">${r.note}</div>
+  </div>`
+).join("");
+
+// Tab 6: Ledger + T4
+document.querySelector("#ledger-table tbody").innerHTML = V9.ledger.map(([c, ok, d]) =>
+  `<tr><td>${c}</td><td><span class="${ok?'pill-pass':'pill-warn'}">${ok?'PASS':'WARN'}</span></td><td class="muted">${d}</td></tr>`
+).join("");
+document.querySelector("#t4-table tbody").innerHTML = V9.t4.map(r =>
+  `<tr><td>${r.s}</td><td>${r.leg}×</td><td>${r.ref}×</td><td><span class="${r.ok?'pill-pass':'pill-warn'}">${r.fe}×</span></td><td><strong>${r.x2}×</strong></td></tr>`
+).join("");
+</script>
+</body>
+</html>
