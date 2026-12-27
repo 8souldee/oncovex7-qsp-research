@@ -255,6 +255,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="v84" type="button">15. v8.4 Cohort &amp; Profile Lik.</button>
     <button class="tab" data-tab="v85" type="button">16. v8.5 Safety Sandbox</button>
     <button class="tab" data-tab="v86" type="button">17. v8.6 Math &amp; Causal Lab</button>
+    <button class="tab" data-tab="v87" type="button">18. v8.7 Virtual Lab &amp; Trials</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -291,9 +292,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-v85" class="panel"></section>
   <!-- 17. V8.6 MATHEMATICAL REASONING, CAUSAL PHYSICS & TRI-TRIAL SHOWDOWN -->
   <section id="tab-v86" class="panel"></section>
+  <!-- 18. V8.7 VIRTUAL PRECLINICAL LABORATORY & VIRTUAL CLINICAL TRIALS -->
+  <section id="tab-v87" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.6 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.7 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -312,6 +315,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script id="oncovex8-v84-data" type="application/json">__V84_JSON__</script>
 <script id="oncovex8-v85-data" type="application/json">__V85_JSON__</script>
 <script id="oncovex8-v86-data" type="application/json">__V86_JSON__</script>
+<script id="oncovex8-v87-data" type="application/json">__V87_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -1704,6 +1708,151 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
   }
   ["gc-d", "gc-mu", "gc-db"].forEach(id => document.getElementById(id).addEventListener("input", updateGC));
   updateGC();
+
+  // ---------------- 18. V8.7 VIRTUAL PRECLINICAL LABORATORY & VIRTUAL CLINICAL TRIALS ----------------
+  const V87 = JSON.parse(document.getElementById("oncovex8-v87-data").textContent);
+  const lab87 = V87.virtual_laboratory, tr87 = V87.virtual_clinical_trials;
+  const p1 = tr87.phase1_3plus3, p2 = tr87.phase2_rct, p3 = tr87.phase3_power;
+  const fmtW87 = w => `${w.rate_pct}% [${w.ci95_low_pct}, ${w.ci95_high_pct}%]`;
+
+  const labRows = lab87.assays.map(a => {
+    const tStr = Object.entries(a.true_input).map(([k, v]) => `${k}=${v}`).join(", ");
+    const mStr = Object.entries(a.measured_mean).map(([k, v]) => `${k}=${Array.isArray(v)?'['+v.join(',')+']':v}`).join(", ");
+    return `<tr><td class="mono" style="font-weight:600;">${esc(a.id)}</td><td>${esc(a.assay)}</td><td class="mono" style="font-size:10.5px;">${esc(tStr)}</td><td class="mono" style="font-size:10.5px;">${esc(mStr)}</td><td class="muted" style="font-size:11px;">${esc(a.qc_metric)}</td><td>${statusPill(a.qc_pass,"QC PASS","QC FLAG")}</td></tr>`;
+  }).join("");
+
+  // 4PL Dose-response SVG (LAB-03 vs LAB-04)
+  function doseRespSvg(c3, c4) {
+    const w = 600, h = 210, pad = { l: 44, r: 16, t: 14, b: 30 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const xMin = Math.log10(0.3), xMax = Math.log10(10000);
+    const sx = c => pad.l + ((Math.log10(c) - xMin) / (xMax - xMin)) * iw;
+    const sy = y => pad.t + ih - (Math.max(0, Math.min(115, y)) / 115) * ih;
+    const mkPath = (cs, ys, col) => `<path d="${cs.map((c,i)=>`${i===0?'M':'L'}${sx(c).toFixed(1)},${sy(ys[i]).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2"/>`;
+    const mkPts = (cs, ys, col) => cs.map((c,i)=>`<circle cx="${sx(c).toFixed(1)}" cy="${sy(ys[i]).toFixed(1)}" r="2.8" fill="${col}"/>`).join('');
+    const ticks = [1, 10, 100, 1000, 10000].map(c => `<text x="${sx(c).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${c>=1000?(c/1000)+'µM':c+'nM'}</text>`).join('');
+    const ic50Line = `<line x1="${pad.l}" y1="${sy(50).toFixed(1)}" x2="${w-pad.r}" y2="${sy(50).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1"/><text x="${w-pad.r-4}" y="${sy(50)-4}" text-anchor="end" font-size="9.5" fill="var(--muted)" font-family="var(--mono)">50% viability</text>`;
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}" role="img">${ic50Line}${mkPath(c3.conc_nM,c3.viability_pct_fit,"#38bdf8")}${mkPts(c3.conc_nM,c3.viability_pct_obs,"#38bdf8")}${mkPath(c4.conc_nM,c4.viability_pct_fit,"#ef4444")}${mkPts(c4.conc_nM,c4.viability_pct_obs,"#ef4444")}${ticks}</svg><div class="legend"><span><i class="swatch" style="background:#38bdf8"></i>LAB-03 3D Spheroid (IC50_MET)</span><span><i class="swatch" style="background:#ef4444"></i>LAB-04 Hepatocyte DILI (EC50_ALT)</span></div></div>`;
+  }
+
+  // Step Kaplan-Meier PFS proxy SVG
+  function kmSvg(km) {
+    const w = 600, h = 210, pad = { l: 42, r: 16, t: 14, b: 28 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const sx = d => pad.l + (d / 168) * iw;
+    const sy = s => pad.t + ih - s * ih;
+    const stepPath = (ds, ss, col) => {
+      let dStr = `M${sx(ds[0]).toFixed(1)},${sy(ss[0]).toFixed(1)}`;
+      for (let i = 1; i < ds.length; i++) {
+        dStr += ` L${sx(ds[i]).toFixed(1)},${sy(ss[i-1]).toFixed(1)} L${sx(ds[i]).toFixed(1)},${sy(ss[i]).toFixed(1)}`;
+      }
+      return `<path d="${dStr}" fill="none" stroke="${col}" stroke-width="2.2"/>`;
+    };
+    const grid = [0,0.25,0.5,0.75,1.0].map(v => `<line x1="${pad.l}" y1="${sy(v)}" x2="${w-pad.r}" y2="${sy(v)}" stroke="currentColor" stroke-opacity="0.12"/><text x="${pad.l-6}" y="${sy(v)+3}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">${Math.round(v*100)}%</text>`).join('');
+    const xTicks = [0,42,84,126,168].map(d => `<text x="${sx(d)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${d}d</text>`).join('');
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}" role="img">${grid}${stepPath(km.combo_days,km.combo_surv,"#10b981")}${stepPath(km.control_days,km.control_surv,"#f59e0b")}${xTicks}</svg><div class="legend"><span><i class="swatch" style="background:#10b981"></i>OX-X2 Combo (${km.events_combo} events)</span><span><i class="swatch" style="background:#f59e0b"></i>TKI Mono Control (${km.events_control} events)</span><span class="mono">Log-rank p = ${km.logrank_p}</span></div></div>`;
+  }
+
+  // Waterfall best %ΔD SVG
+  function wfSvg(valsC, valsT) {
+    const w = 600, h = 210, pad = { l: 42, r: 12, t: 14, b: 22 };
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const all = valsC.map(v => ({ v, col: "#10b981" })).concat(valsT.map(v => ({ v, col: "#f59e0b" }))).sort((a,b) => b.v - a.v);
+    const yMin = -70, yMax = 35;
+    const sy = y => pad.t + ih - ((Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * ih;
+    const bw = iw / all.length;
+    const bars = all.map((p, i) => {
+      const y0 = sy(0), y1 = sy(p.v);
+      return `<rect x="${(pad.l + i*bw + 0.8).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${Math.max(2, bw-1.6).toFixed(1)}" height="${Math.max(1, Math.abs(y1-y0)).toFixed(1)}" fill="${p.col}" fill-opacity="0.85"/>`;
+    }).join('');
+    const lPr = `<line x1="${pad.l}" y1="${sy(-30)}" x2="${w-pad.r}" y2="${sy(-30)}" stroke="#38bdf8" stroke-dasharray="4,3"/><text x="${pad.l+4}" y="${sy(-30)-3}" font-size="9.5" fill="#38bdf8" font-family="var(--mono)">PR -30%</text>`;
+    const lPd = `<line x1="${pad.l}" y1="${sy(20)}" x2="${w-pad.r}" y2="${sy(20)}" stroke="#ef4444" stroke-dasharray="4,3"/><text x="${w-pad.r-4}" y="${sy(20)-3}" text-anchor="end" font-size="9.5" fill="#ef4444" font-family="var(--mono)">PD +20%</text>`;
+    const l0 = `<line x1="${pad.l}" y1="${sy(0)}" x2="${w-pad.r}" y2="${sy(0)}" stroke="currentColor" stroke-opacity="0.4"/>`;
+    return `<div class="chart-box"><svg viewBox="0 0 ${w} ${h}" role="img">${l0}${lPr}${lPd}${bars}</svg><div class="legend"><span><i class="swatch" style="background:#10b981"></i>OX-X2 Combo (n=20)</span><span><i class="swatch" style="background:#f59e0b"></i>TKI Mono Control (n=20)</span></div></div>`;
+  }
+
+  const p1Rows = p1.cohorts.map(c => `
+    <tr><td class="num">${c.dose_a_mg} mg</td><td class="num">${c.n_dlt} / ${c.n_evaluated} (${c.dlt_rate_pct}%)</td><td class="num">${c.mean_peak_ALT}</td><td class="num">${c.mean_peak_SBP}</td><td class="num">${c.mean_peak_QTcF} ms</td><td class="muted" style="font-size:11px;">${c.dlt_reasons.length?esc(c.dlt_reasons.join(', ')):'—'}</td><td><span class="pill ${c.decision.includes('STOP')?'bad':'ok'}">${esc(c.decision)}</span></td></tr>`).join("");
+
+  const cA = p2.combo_arm, tA = p2.control_tki_mono_arm;
+  const p2Rows = [
+    ["ORR (RECIST ΔD ≤ -30%)", fmtW87(cA.ORR), fmtW87(tA.ORR), `Fisher p = ${p2.fisher_exact_orr_p}`],
+    ["DCR (ΔD ≤ +20%)", fmtW87(cA.DCR), fmtW87(tA.DCR), "—"],
+    ["Median ΔD% (End)", `${cA.median_dD_pct}%`, `${tA.median_dD_pct}%`, "—"],
+    ["Mean Drug A RDI", `${cA.mean_rdi_a_pct}%`, `${tA.mean_rdi_a_pct}%`, "CTCAE v5 holds"],
+    ["Any Dose Hold", fmtW87(cA.any_hold), fmtW87(tA.any_hold), "—"],
+    ["Gr 3+ HTN (≥160)", fmtW87(cA.Gr3_HTN), fmtW87(tA.Gr3_HTN), "Partial CCB -14"],
+    ["Gr 3+ ALT (≥200)", fmtW87(cA.Gr3_ALT), fmtW87(tA.Gr3_ALT), "—"],
+    ["Gr 3+ GI / PPE / PNEU", `${cA.Gr3_GI.rate_pct}% / ${cA.Gr3_PPE.rate_pct}% / ${cA.Gr3_PNEU.rate_pct}%`, `${tA.Gr3_GI.rate_pct}% / ${tA.Gr3_PPE.rate_pct}% / ${tA.Gr3_PNEU.rate_pct}%`, "—"],
+    ["ΔQTcF ≥ 20 ms", fmtW87(cA.QTcF_20ms), fmtW87(tA.QTcF_20ms), "—"],
+  ].map(r => `<tr><td style="font-weight:600;">${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="muted" style="font-size:11px;">${r[3]}</td></tr>`).join("");
+
+  document.getElementById("tab-v87").innerHTML = `
+    <div class="callout warn">${esc(V87.disclaimer)}</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">Synthetic Lab QC Gate</div><div class="kpi-val ok-t">${lab87.n_qc_pass} / ${lab87.n_assays} PASS</div><div class="kpi-sub">All labeled SYNTHETIC_ASSAY</div></div>
+      <div class="kpi"><div class="kpi-label">Phase I 3+3 Declared MTD</div><div class="kpi-val accent-t">${p1.declared_mtd_mg} mg/d</div><div class="kpi-sub">RP2D hypothesis ${p1.rp2d_hypothesis_mg} mg/d</div></div>
+      <div class="kpi"><div class="kpi-label">Phase II ORR (Combo vs Ctrl)</div><div class="kpi-val ok-t">${cA.ORR.rate_pct}% vs ${tA.ORR.rate_pct}%</div><div class="kpi-sub">Fisher p = ${p2.fisher_exact_orr_p} · Log-rank p = ${p2.km_pfs_proxy.logrank_p}</div></div>
+      <div class="kpi"><div class="kpi-label">Phase III N/arm (90% Power)</div><div class="kpi-val">${p3.n_per_arm_90pct_power}</div><div class="kpi-sub">80%: ${p3.n_per_arm_80pct_power} · +20% dropout · maxDriftB ${tr87.max_drug_b_drift_all_trials.toExponential(1)}</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Virtual Preclinical Laboratory Bench (5 Synthetic In-Vitro Assay Emulators)</h2>
+      <div class="table-wrap" style="margin-bottom:10px;"><table><tr><th>ID</th><th>Assay Emulator</th><th>True Input</th><th>Recovered Estimate</th><th>QC Gate</th><th>Status</th></tr>${labRows}</table></div>
+      ${doseRespSvg(lab87.assays[2].curve, lab87.assays[3].curve)}
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>TRIAL-01: Synthetic Phase I 3+3 Dose-Escalation Ladder (Cycle-1 28d DLT Window)</h2>
+      <div class="table-wrap"><table><tr><th class="num">Dose A</th><th class="num">DLTs</th><th class="num">Mean ALT</th><th class="num">Mean SBP</th><th class="num">Mean ΔQTcF</th><th>DLT Triggers</th><th>Decision</th></tr>${p1Rows}</table></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>TRIAL-02: Phase II Kaplan-Meier PFS Proxy (n=20/arm)</h2>
+        ${kmSvg(p2.km_pfs_proxy)}
+      </div>
+      <div class="card">
+        <h2>TRIAL-02: Best Tumour Response Waterfall (%ΔD)</h2>
+        ${wfSvg(cA.waterfall_dD_pct, tA.waterfall_dD_pct)}
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h2>Phase II Efficacy &amp; 12-Organ Safety (Wilson 95% CIs)</h2>
+        <div class="table-wrap"><table><tr><th>Endpoint</th><th class="num">OX-X2 Combo (n=20)</th><th class="num">TKI Mono (n=20)</th><th>Note</th></tr>${p2Rows}</table></div>
+      </div>
+      <div class="card">
+        <h2>TRIAL-03: Interactive Phase III Sample-Size &amp; Power Calculator</h2>
+        <p class="muted" style="font-size:11px;margin-top:0;">Two-proportion z-test (&alpha;=0.05 two-sided) adjusted for trial dropout/DLT attrition.</p>
+        <label class="muted" style="font-size:11px;">Control ORR (%): <strong id="p3-pc-val" class="mono">${Math.round(p3.p_control*100)}</strong><input id="p3-pc" type="range" min="10" max="60" step="1" value="${Math.round(p3.p_control*100)}" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Combo ORR (%): <strong id="p3-pt-val" class="mono">${Math.round(p3.p_combo*100)}</strong><input id="p3-pt" type="range" min="20" max="85" step="1" value="${Math.round(p3.p_combo*100)}" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Dropout / Attrition (%): <strong id="p3-do-val" class="mono">${Math.round(p3.dropout_pct)}</strong><input id="p3-do" type="range" min="0" max="40" step="2" value="${Math.round(p3.dropout_pct)}" style="width:100%;"></label>
+        <div id="p3-live-out" class="grid g2" style="margin-top:10px;"></div>
+      </div>
+    </div>`;
+
+  function updateP3() {
+    const pc = +document.getElementById("p3-pc").value / 100;
+    const pt = +document.getElementById("p3-pt").value / 100;
+    const dr = +document.getElementById("p3-do").value / 100;
+    document.getElementById("p3-pc-val").textContent = Math.round(pc*100);
+    document.getElementById("p3-pt-val").textContent = Math.round(pt*100);
+    document.getElementById("p3-do-val").textContent = Math.round(dr*100);
+    const diff = Math.abs(pt - pc);
+    const pb = 0.5 * (pc + pt);
+    const need = zb => {
+      if (diff < 0.01) return "∞";
+      const num = Math.pow(1.96 * Math.sqrt(2*pb*(1-pb)) + zb * Math.sqrt(pc*(1-pc) + pt*(1-pt)), 2);
+      return Math.ceil((num / (diff * diff)) / Math.max(0.1, 1 - dr));
+    };
+    document.getElementById("p3-live-out").innerHTML = `
+      <div class="kpi"><div class="kpi-label">N / Arm for 80% Power</div><div class="kpi-val ok-t">${need(0.8416)}</div><div class="kpi-sub">ΔORR = ${(diff*100).toFixed(0)} pct pts</div></div>
+      <div class="kpi"><div class="kpi-label">N / Arm for 90% Power</div><div class="kpi-val accent-t">${need(1.2816)}</div><div class="kpi-sub">Incl. ${Math.round(dr*100)}% dropout</div></div>`;
+  }
+  ["p3-pc","p3-pt","p3-do"].forEach(id => document.getElementById(id).addEventListener("input", updateP3));
+  updateP3();
 })();
 </script>
 </body>
@@ -1720,7 +1869,8 @@ def main() -> None:
     v84_path = ROOT / "results" / "oncovex8_v84_clinical.json"
     v85_path = ROOT / "results" / "oncovex8_v85_safety_sandbox.json"
     v86_path = ROOT / "results" / "oncovex8_v86_math_reasoning.json"
-    for p in (audit_path, v82_path, v83_path, v84_path, v85_path, v86_path):
+    v87_path = ROOT / "results" / "oncovex8_v87_virtual_trials.json"
+    for p in (audit_path, v82_path, v83_path, v84_path, v85_path, v86_path, v87_path):
         if not p.exists():
             raise FileNotFoundError(f"Required JSON missing: {p}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
@@ -1730,6 +1880,7 @@ def main() -> None:
     v84_raw = json.dumps(json.loads(v84_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v85_raw = json.dumps(json.loads(v85_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v86_raw = json.dumps(json.loads(v86_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    v87_raw = json.dumps(json.loads(v87_path.read_text(encoding="utf-8")), separators=(",", ":"))
     html = (
         HTML_TEMPLATE
         .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
@@ -1739,6 +1890,7 @@ def main() -> None:
         .replace("__V84_JSON__", v84_raw.replace("</script>", "<\\/script>"))
         .replace("__V85_JSON__", v85_raw.replace("</script>", "<\\/script>"))
         .replace("__V86_JSON__", v86_raw.replace("</script>", "<\\/script>"))
+        .replace("__V87_JSON__", v87_raw.replace("</script>", "<\\/script>"))
     )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")

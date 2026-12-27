@@ -2,6 +2,14 @@
 
 All notable milestones of **ONCOVEX-7** and its evolution into **ONCOVEX-8** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
 
+## v8.7.0 — Virtual Preclinical Laboratory & Virtual Clinical Trials (2026-12-26)
+- **Virtual Preclinical Laboratory (`src/oncovex8/v87_virtual_trials.py`):** 5 synthetic *in-vitro* assay emulators (`LAB-01` equilibrium dialysis `fu_A`/`R_bp` with NSB recovery QC, `LAB-02` hepatocyte `CL_int ± ketoconazole` `fm_3A4` depletion fit, `LAB-03` 3D spheroid 4PL `IC50_MET` with `Z′-factor`, `LAB-04` primary human hepatocyte DILI `EC50_ALT` & TI ratio, `LAB-05` hERG patch-clamp `ICH S7B` cardiac margin). Explicitly stamped `SYNTHETIC_ASSAY_EMULATION_NOT_WET_LAB_DATA`.
+- **Virtual Clinical Trial Suite (70 zero-leak 66-state ODE runs across 4 cores):**
+  - `TRIAL-01`: Authentic **Phase I `3+3` dose-escalation** (`40 → 80 → 120 → 160 → 240 mg`, Cycle-1 28-day DLT rules, automated MTD/RP2D hypothesis declaration).
+  - `TRIAL-02`: **Randomized Phase II Trial** (`N=20/arm`, `OX-X2 Combo` vs `TKI Monotherapy`, stratified paired randomization, CTCAE v5 supportive care, exact Fisher ORR p-value, Kaplan-Meier PFS proxy curves + Mantel-Haenszel log-rank test, waterfall `%ΔD` plot, 12-organ Wilson 95% CIs).
+  - `TRIAL-03`: **Phase III Power & Sample-Size Calculator** (two-proportion z-test adjusted for protocol dropout).
+- **Tab 18 (`18. v8.7 Virtual Lab & Trials`):** synthetic lab QC & 4PL dose-response curves, Phase I `3+3` escalation ladder, Phase II KM survival & waterfall SVGs, and interactive live Phase III sample-size calculator; `19/19` sealed SHA-256 digests in CI; `tests/test_oncovex8_v87.py` (`89` total tests).
+
 ## v8.6.0 — Mathematical Reasoning, Causal Physics & Tri-Trial Real-World Validation (2026-12-26)
 - **5 First-Principles Theorems inside the 66-state ODE (`src/oncovex8/v86_math_reasoning.py`):** zero-drug homeostatic equilibrium, West-Brown-Enquist allometric scaling (`BW^0.75 / BW^1.0`), Rowland & Tozer hepatic extraction (`E_H` ODE vs closed-form theory), **direct 66-state ODE DDI & Child-Pugh B `AUCR` validation** vs published **CABOMETYX FDA USPI / EMA EPAR** (`Ketoconazole 1.38×`, `Rifampin 0.23×`, `Child-Pugh B 1.63×`) plus Hill-saturation elasticity diagnosis, and **Goldie-Coldman / Iwasa-Michor-Nowak** branching-process pre-existing resistance `P(R ≥ 1)`.
 - **Pearl's Causal `do()` Interventional Engine:** 7 counterfactual 168-day 66-state interventions decomposing direct `TKI` mono vs `ICI` mono vs `VEGF→TME` synergy vs **Bliss Independence**, `IL-6→CYP3A4` phenoconversion feedback, and `R_bp` blood-to-plasma partitioning shift.
