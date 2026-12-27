@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 392" width="980" height="392" role="img" aria-label="FIG. 08 ONCOVEX-9 Phase 2.1 monochrome diagram showing matched 3-arm randomized Project Optimus trial comparing X2 40mg, X2 80mg, and U11 80mg across 36 full 168-day 66-state ODE runs, subgroup safety, and Phase 3 power sizing">
+  <defs>
+    <linearGradient id="p21Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020202"/><stop offset="55%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#030303"/>
+    </linearGradient>
+    <linearGradient id="p21Scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.065"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="p21Grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#181818" stroke-width="0.6"/>
+    </pattern>
+    <clipPath id="p21Clip"><rect x="0" y="0" width="980" height="392" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#p21Clip)">
+    <rect width="980" height="392" fill="url(#p21Bg)"/>
+    <rect width="980" height="392" fill="url(#p21Grid)"/>
+    <rect x="-200" y="0" width="200" height="392" fill="url(#p21Scan)">
+      <animate attributeName="x" values="-200;1000" dur="8.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="978.5" height="390.5" rx="14" fill="none" stroke="#424242" stroke-width="1.2"/>
+  <g stroke="#ffffff" stroke-width="1.4" fill="none" opacity="0.85">
+    <path d="M 14 28 L 14 14 L 28 14"/><path d="M 952 14 L 966 14 L 966 28"/>
+    <path d="M 14 364 L 14 378 L 28 378"/><path d="M 952 378 L 966 378 L 966 364"/>
+  </g>
+
+  <text x="32" y="36" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="0.04em">FIG. 08 — ONCOVEX-9 PHASE 2.1 (v9.3.0) · RANDOMIZED 3-ARM OPTIMIZATION TRIAL</text>
+  <text x="32" y="55" fill="#9a9a9a" font-family="ui-monospace, monospace" font-size="9.8">36 × 168 d 66-STATE ZERO-LEAK ODE · MATCHED COHORT · FULL 3.0 mg/kg IgG1 · DRIFT A 6.77e-10 · TIER C: NOT COMPLETED</text>
+
+  <rect x="780" y="20" width="168" height="24" rx="2" fill="#ffffff"/>
+  <text x="864" y="36" text-anchor="middle" fill="#050505" font-family="ui-monospace, monospace" font-size="9.4" font-weight="800" letter-spacing="0.05em">WINNER: X2 80 mg (83.3%)</text>
+
+  <!-- Panel 1: 3-Arm Safe-Win & Toxicity -->
+  <g transform="translate(32,78)">
+    <rect width="310" height="238" rx="4" fill="#0b0b0b" stroke="#525252" stroke-width="1"/>
+    <rect width="310" height="25" rx="4" fill="#161616"/>
+    <text x="12" y="16" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">01 · WEEK 24 SAFE-WIN (ORR ≤ −30% + 12 ORG)</text>
+
+    <g font-family="ui-monospace, monospace" font-size="9.2">
+      <text x="14" y="52" fill="#a3a3a3">ARM A · X2 40 mg (0.25× MTD)</text>
+      <rect x="14" y="58" width="215" height="14" fill="#191919"/><rect x="14" y="58" width="143.4" height="14" fill="#6e6e6e"/>
+      <text x="236" y="69" fill="#d4d4d4">66.7% (8/12)</text>
+      <text x="14" y="83" fill="#737373" font-size="8.2">ALT 65.5 · PNEU 1.066 · TGF-β 0.710 · CI [39,86]</text>
+
+      <text x="14" y="109" fill="#ffffff" font-weight="700">ARM B · X2 80 mg (0.50× MTD) ★</text>
+      <rect x="14" y="115" width="215" height="14" fill="#191919"/><rect x="14" y="115" width="179.1" height="14" fill="#ffffff"/>
+      <text x="236" y="126" fill="#ffffff" font-weight="700">83.3% (10/12)</text>
+      <text x="14" y="140" fill="#a3a3a3" font-size="8.2">ALT 93.6 · PNEU 1.193 · TGF-β 0.704 · CI [55,95]</text>
+
+      <text x="14" y="166" fill="#d4d4d4">ARM C · U11 80 mg (SQA-proposed)</text>
+      <rect x="14" y="172" width="215" height="14" fill="#191919"/><rect x="14" y="172" width="161.2" height="14" fill="#b0b0b0"/>
+      <text x="236" y="183" fill="#e5e5e5">75.0% (9/12)</text>
+      <text x="14" y="197" fill="#a3a3a3" font-size="8.2">ALT 78.2 · PNEU 1.073 · TGF-β 0.551 · CI [47,91]</text>
+
+      <line x1="14" y1="208" x2="296" y2="208" stroke="#2a2a2a" stroke-width="0.9"/>
+      <text x="14" y="224" fill="#d4d4d4" font-size="8.3">Fisher U11 vs X2 80: p=1.00 (NS · 1 pt diff!)</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: Biomarker Subgroups & P07 Insight -->
+  <g transform="translate(356,78)">
+    <rect width="310" height="238" rx="4" fill="#0b0b0b" stroke="#525252" stroke-width="1"/>
+    <rect width="310" height="25" rx="4" fill="#161616"/>
+    <text x="12" y="16" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">02 · SUBGROUPS &amp; THE P07 BORDERLINE FINDING</text>
+
+    <g font-family="ui-monospace, monospace" font-size="8.9">
+      <text x="14" y="48" fill="#ffffff" font-weight="700">SUBGROUP          X2 80    U11 80   ΔALT</text>
+      <line x1="14" y1="54" x2="296" y2="54" stroke="#333333" stroke-width="0.8"/>
+
+      <text x="14" y="72" fill="#d4d4d4">Fragile ILD (n=4)</text><text x="122" y="72" fill="#fff">100.0%</text><text x="180" y="72" fill="#fff">100.0%</text><text x="242" y="72" fill="#a3a3a3">-17.7</text>
+      <text x="14" y="92" fill="#d4d4d4">High IL-6 ≥15 (6)</text><text x="122" y="92" fill="#fff">83.3%</text><text x="180" y="92" fill="#fff">83.3%</text><text x="242" y="92" fill="#a3a3a3">-17.3</text>
+      <text x="14" y="112" fill="#d4d4d4">CYP2D6 PM/IM (4)</text><text x="122" y="112" fill="#fff">75.0%</text><text x="180" y="112" fill="#fff">75.0%</text><text x="242" y="112" fill="#a3a3a3">-18.9</text>
+      <text x="14" y="132" fill="#a3a3a3">Normal Lung (8)</text><text x="122" y="132" fill="#d4d4d4">75.0%</text><text x="180" y="132" fill="#a3a3a3">62.5%</text><text x="242" y="132" fill="#a3a3a3">-14.3</text>
+
+      <rect x="14" y="148" width="282" height="76" rx="2" fill="#121212" stroke="#ffffff" stroke-width="0.9"/>
+      <text x="24" y="166" fill="#ffffff" font-weight="700">WHY ONLY 10/12 vs 9/12? (P07_ADA_Susceptible)</text>
+      <text x="24" y="183" fill="#d4d4d4">X2 80 mg: ΔD = −30.62%  (RECIST YES) · ALT 84.7</text>
+      <text x="24" y="199" fill="#a3a3a3">U11 80mg: ΔD = −29.64%  (0.36% shy!) · ALT 71.8</text>
+      <text x="24" y="215" fill="#737373" font-size="8.0">Honest trial insight: U11 stays gentler on organs!</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: Interim, Simon & Phase 3 Power -->
+  <g transform="translate(680,78)">
+    <rect width="268" height="238" rx="4" fill="#0b0b0b" stroke="#ffffff" stroke-width="1.1"/>
+    <rect width="268" height="25" rx="4" fill="#ffffff"/>
+    <text x="12" y="16" fill="#050505" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800">03 · GATES &amp; PHASE 3 POWER</text>
+
+    <g font-family="ui-monospace, monospace" font-size="9.0">
+      <text x="14" y="48" fill="#9a9a9a">O'BRIEN-FLEMING INTERIM (50%)</text>
+      <text x="14" y="65" fill="#ffffff" font-weight="700">z = 0.667 &lt; 2.963 boundary</text>
+      <text x="14" y="80" fill="#a3a3a3" font-size="8.4">Action: CONTINUE_TO_FINAL</text>
+
+      <line x1="14" y1="92" x2="254" y2="92" stroke="#2c2c2c" stroke-width="0.9"/>
+      <text x="14" y="110" fill="#9a9a9a">SIMON STAGE 1 (p0=0.25, ≥4/12)</text>
+      <text x="14" y="126" fill="#d4d4d4">X2 40: 8/12 ✓  ·  X2 80: 10/12 ✓</text>
+      <text x="14" y="142" fill="#d4d4d4">U11 80: 9/12 ✓  (all 3 pass)</text>
+
+      <line x1="14" y1="154" x2="254" y2="154" stroke="#2c2c2c" stroke-width="0.9"/>
+      <text x="14" y="172" fill="#ffffff" font-weight="700">PHASE 3 SAMPLE SIZE (15% drop)</text>
+      <text x="14" y="191" fill="#d4d4d4">80% power: <tspan fill="#ffffff" font-weight="700">125 / arm</tspan> (250 tot)</text>
+      <text x="14" y="208" fill="#d4d4d4">90% power: <tspan fill="#ffffff" font-weight="700">166 / arm</tspan> (332 tot)</text>
+      <text x="14" y="226" fill="#737373" font-size="8.0">X2 80 vs X2 40 · in-silico projection</text>
+    </g>
+  </g>
+
+  <!-- Animated pulse on bottom provenance rail -->
+  <rect x="32" y="332" width="916" height="36" rx="3" fill="#0d0d0d" stroke="#333333" stroke-width="0.9"/>
+  <circle r="2.8" fill="#ffffff">
+    <animateMotion path="M 38 350 L 942 350" dur="6.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="46" y="354" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="9">SHA-256: <tspan fill="#ffffff">0bb15ef7ab6b79f0d67df75512917f6ee20e2e54af44e3815f758d2cdcc3122d</tspan>  ·  23/23 digests ·  9/9 SVGs ·  105 pytest</text>
+</svg>

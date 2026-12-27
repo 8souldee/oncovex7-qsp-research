@@ -171,6 +171,7 @@
     <button class="tab" data-tab="ledger">06 · Responsibility Ledger</button>
     <button class="tab" data-tab="p05">07 · Phase 0.5 Bridge</button>
     <button class="tab" data-tab="u11">08 · Ultra 1.1</button>
+    <button class="tab" data-tab="p21">09 · Phase 2.1</button>
   </nav>
 
   <!-- TAB 1: Overdose & Rescue -->
@@ -384,9 +385,41 @@
     </div>
   </section>
 
+  <!-- TAB 9: Phase 2.1 -->
+  <section class="pane" id="pane-p21">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>Phase 2.1 · Randomized 3-Arm Trial (36 × 168 d ODE)</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">Matched Project Optimus cohort comparing <code>X2 40 mg</code>, <code>X2 80 mg</code>, and <code>U11 80 mg</code> (full 3.0 mg/kg IgG1, frozen kill, drift A <code>6.77e-10</code>).</p>
+        <p class="mono" style="font-size:11px;padding:8px 10px;border:1px solid #fff;background:#111;margin-top:0;">
+          WINNER: <strong>X2 80 mg (83.3% · 10/12)</strong> · Fisher U11 vs X2 80: <strong>p = 1.000</strong> (NS · 1 pt diff: <code>P07</code> −29.64% vs −30.62%)
+        </p>
+        <table id="p21-arms-table" style="margin-bottom:14px;">
+          <thead><tr><th>Arm</th><th>Safe-Win</th><th>95% CI</th><th>ALT</th><th>PNEU</th><th>TGF-β</th><th>Simon</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="grid g3">
+          <div class="card" style="padding:10px;"><div class="kpi-label">O'Brien-Fleming</div><div class="kpi-val">0.667</div><div class="kpi-sub">z &lt; 2.963 · Continue</div></div>
+          <div class="card" style="padding:10px;"><div class="kpi-label">Phase 3 (80%)</div><div class="kpi-val">125</div><div class="kpi-sub">per arm (15% drop)</div></div>
+          <div class="card" style="padding:10px;"><div class="kpi-label">Phase 3 (90%)</div><div class="kpi-val">166</div><div class="kpi-sub">per arm (15% drop)</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Biomarker &amp; Equity Subgroup Breakdown</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;"><code>U11</code> matches <code>X2 80 mg</code> Safe-Win across every high-risk subgroup while lowering liver &amp; lung stress (<code>ALT −17 to −19 U/L</code>).</p>
+        <table id="p21-sg-table" style="margin-bottom:14px;">
+          <thead><tr><th>Subgroup (n)</th><th>X2 40</th><th>X2 80</th><th>U11 80</th><th>ΔALT (U11−X2)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="kpi-label" style="margin-bottom:6px;">Honest Takeaway for Future Wet-Lab / Phase 3</div>
+        <p class="mono muted" style="font-size:11px;margin:0;">Small <code>N=12/arm</code> trials cannot separate <code>83.3%</code> vs <code>75.0%</code> statistically. Phase 3 sizing (<code>125–166/arm</code>) is mandatory — and Tier C lab/human proof remains <code>NOT_COMPLETED</code>.</p>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <span>ONCOVEX-9 v9.2.0 (Ultra 1.1) · Independent Student Researcher (8souldee) + AI (Google Antigravity) · MIT</span>
-    <span>u1.1: a10e697f…36fd · p0.5: b8d9a8dc…b5bf · v9.0: 0bf515a0…679a</span>
+    <span>ONCOVEX-9 v9.3.0 (Phase 2.1) · Independent Student Researcher (8souldee) + AI (Google Antigravity) · MIT</span>
+    <span>p2.1: 0bb15ef7…122d · u1.1: a10e697f…36fd · p0.5: b8d9a8dc…b5bf</span>
   </footer>
 </div>
 
@@ -724,6 +757,24 @@ document.querySelector("#u11-boin-table tbody").innerHTML = U11_BOIN.map(r =>
 ).join("");
 document.querySelector("#u11-ada-table tbody").innerHTML = U11_ADA.map(r =>
   `<tr><td>${r.s}</td><td>${r.p}</td><td><strong>${r.ro}</strong></td><td>${r.dd}</td><td><span class="pill-pass">${r.orr}</span></td><td>${r.dr}</td></tr>`
+).join("");
+// Tab 9: Phase 2.1 (exact sealed v9.3.0 values)
+const P21_ARMS = [
+  {a:"Arm A · X2 40 mg", win:"66.7% (8/12)", ci:"[39.1, 86.2]", alt:"65.5", pneu:"1.066", tg:"0.710", sim:"8/12 PASS"},
+  {a:"Arm B · X2 80 mg ★", win:"83.3% (10/12)", ci:"[55.2, 95.3]", alt:"93.6", pneu:"1.193", tg:"0.704", sim:"10/12 PASS"},
+  {a:"Arm C · U11 80 mg", win:"75.0% (9/12)", ci:"[46.8, 91.1]", alt:"78.2", pneu:"1.073", tg:"0.551", sim:"9/12 PASS"}
+];
+const P21_SG = [
+  {g:"Fragile ILD (n=4)", a:"75.0%", b:"100.0%", c:"100.0%", da:"−17.7 U/L"},
+  {g:"High IL-6 ≥15 (n=6)", a:"66.7%", b:"83.3%", c:"83.3%", da:"−17.3 U/L"},
+  {g:"CYP2D6 PM/IM (n=4)", a:"75.0%", b:"75.0%", c:"75.0%", da:"−18.9 U/L"},
+  {g:"Normal Lung (n=8)", a:"62.5%", b:"75.0%", c:"62.5%", da:"−14.3 U/L"}
+];
+document.querySelector("#p21-arms-table tbody").innerHTML = P21_ARMS.map((r, i) =>
+  `<tr><td>${i===1?'<strong>'+r.a+'</strong>':r.a}</td><td><strong>${r.win}</strong></td><td>${r.ci}</td><td>${r.alt}</td><td>${r.pneu}</td><td>${r.tg}</td><td><span class="pill-pass">${r.sim}</span></td></tr>`
+).join("");
+document.querySelector("#p21-sg-table tbody").innerHTML = P21_SG.map(r =>
+  `<tr><td>${r.g}</td><td>${r.a}</td><td><strong>${r.b}</strong></td><td>${r.c}</td><td>${r.da}</td></tr>`
 ).join("");
 </script>
 </body>
