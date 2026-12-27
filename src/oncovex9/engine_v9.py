@@ -82,15 +82,22 @@ def rhs_ode_v9(
     """
     support_on = cov.get("support_active", 1.0)
     cu_ent_nM = 1000.0 * drug.fu_A * max(0.0, y[S_A_GI_ENT]) / (vols["GI_ent"] * 1.8)
-    # Effective drug profile: turns off PDE4B GI leak when zero drug/support is active!
-    if support_on < 0.5 and cu_ent_nM < 1e-6:
+    # Effective drug profile:
+    #   - At zero dose & support_active == 0: exact zero co-drug terms (T1 PASS).
+    #   - At sub-therapeutic microdose & support_active == 0: smooth Hill exposure
+    #     scaling replaces the unphysical binary 1e-6 nM jump caught by Phase 0.5!
+    #   - At full companion regimen (support_active >= 0.5): unchanged v9.0 behavior.
+    if support_on < 0.5:
+        f_supp = 0.0 if cu_ent_nM <= 0.0 else (cu_ent_nM / (15.0 + cu_ent_nM))
         eff_drug = v31.DrugCandidateProfile(
             name=drug.name, description=drug.description,
             MW_A=drug.MW_A, fu_A=drug.fu_A,
             fm_3A4=drug.fm_3A4, fm_2D6=drug.fm_2D6, fm_ren_ugt=drug.fm_ren_ugt,
             CL_tot_NM_int=drug.CL_tot_NM_int, E_gut_base=drug.E_gut_base,
             EC50_ALT_nM=drug.EC50_ALT_nM,
-            il6_blockade=0.0, tgfb_blockade=0.0, pde4b_antifib=0.0,
+            il6_blockade=drug.il6_blockade * f_supp,
+            tgfb_blockade=drug.tgfb_blockade * f_supp,
+            pde4b_antifib=drug.pde4b_antifib * f_supp,
             k_kill_tki_d=drug.k_kill_tki_d, k_kill_imm_d=drug.k_kill_imm_d,
             syn_tki_imm=drug.syn_tki_imm, IC50_VEGFR2_nM=drug.IC50_VEGFR2_nM,
             IC50_MET_nM=drug.IC50_MET_nM, MW_B=drug.MW_B,

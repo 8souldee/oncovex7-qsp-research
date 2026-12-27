@@ -169,6 +169,7 @@
     <button class="tab" data-tab="poly">04 · Polypharmacy &amp; Equity</button>
     <button class="tab" data-tab="red">05 · Red-Team Worst-Case</button>
     <button class="tab" data-tab="ledger">06 · Responsibility Ledger</button>
+    <button class="tab" data-tab="p05">07 · Phase 0.5 Bridge</button>
   </nav>
 
   <!-- TAB 1: Overdose & Rescue -->
@@ -315,9 +316,44 @@
     </div>
   </section>
 
+  <!-- TAB 7: Phase 0.5 Bridge -->
+  <section class="pane" id="pane-p05">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>Phase 0.5 · Microdose &amp; Sentinel Ramp (0.1 → 80 mg)</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">ICH M3(R2) Exploratory IND bridge (72 h single-dose zero-leak 66-state ODE). Smooth Hill exposure scaling fixed an unphysical <code>1e-6 nM</code> step jump caught at <code>0.1 mg</code>.</p>
+        <div class="grid g3" style="margin-bottom:12px;">
+          <div class="card" style="padding:10px;"><div class="kpi-label">PK Linearity</div><div class="kpi-val">1.000×</div><div class="kpi-sub">0.1 → 80 mg AUC/Dose</div></div>
+          <div class="card" style="padding:10px;"><div class="kpi-label">Azole 0.1 mg</div><div class="kpi-val">1.149×</div><div class="kpi-sub">vs Legacy 1.988×</div></div>
+          <div class="card" style="padding:10px;"><div class="kpi-label">Assay Noise</div><div class="kpi-val">1.01×</div><div class="kpi-sub">LAB-01/02 robust</div></div>
+        </div>
+        <table id="p05-ramp-table">
+          <thead><tr><th>Dose</th><th>Cmax (nM)</th><th>RO VEGFR2</th><th>ALT</th><th>SBP</th><th>GI</th><th>min TGF-β</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>6/6 Go-to-Virtual-Phase-1 Readiness Gate</h2>
+        <p class="mono" style="font-size:11px;padding:8px 10px;border:1px solid #fff;background:#111;margin-top:0;">
+          IN-SILICO: <strong>GO_TO_VIRTUAL_PHASE_1 (6/6)</strong><br/>
+          REAL HUMANS: <strong>BLOCKED_UNTIL_TIER_C_WET_LAB_AND_IRB_APPROVAL</strong>
+        </p>
+        <table id="p05-gate-table" style="margin-bottom:14px;">
+          <thead><tr><th>Criterion</th><th>Status</th><th>Detail</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="kpi-label" style="margin-bottom:6px;">Phase 0 (100 µg) Sentinel Cohort — 6/6 Zero Injury</div>
+        <table id="p05-micro-table">
+          <thead><tr><th>Sentinel</th><th>Cmax (nM)</th><th>AUC</th><th>GI</th><th>TGF-β</th><th>OK</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <span>ONCOVEX-9 v9.0.0 · Independent Student Researcher (8souldee) + AI Collaboration (Google Antigravity) · MIT License</span>
-    <span>SHA-256: 0bf515a04c35a511ec66ca32ec679bd95b60299494863e9ed6512ed72630679a</span>
+    <span>ONCOVEX-9 v9.1.0 (Phase 0.5) · Independent Student Researcher (8souldee) + AI Collaboration (Google Antigravity) · MIT License</span>
+    <span>v9.0: 0bf515a0…679a · p0.5: b8d9a8dc…b5bf</span>
   </footer>
 </div>
 
@@ -593,6 +629,40 @@ document.querySelector("#ledger-table tbody").innerHTML = V9.ledger.map(([c, ok,
 ).join("");
 document.querySelector("#t4-table tbody").innerHTML = V9.t4.map(r =>
   `<tr><td>${r.s}</td><td>${r.leg}×</td><td>${r.ref}×</td><td><span class="${r.ok?'pill-pass':'pill-warn'}">${r.fe}×</span></td><td><strong>${r.x2}×</strong></td></tr>`
+).join("");
+// Tab 7: Phase 0.5 Bridge (exact sealed v9.1.0 values)
+const P05_RAMP = [
+  {d:"0.1 mg", c:"0.0981", ro:"0.70%", alt:"24.00", sbp:"122.03", gi:"0.500", tg:"0.976"},
+  {d:"0.8 mg", c:"0.7847", ro:"5.31%", alt:"24.00", sbp:"122.24", gi:"0.503", tg:"0.974"},
+  {d:"8.0 mg", c:"7.8472", ro:"35.92%", alt:"24.03", sbp:"124.14", gi:"0.583", tg:"0.858"},
+  {d:"20.0 mg", c:"19.6180", ro:"58.36%", alt:"24.21", sbp:"126.67", gi:"0.589", tg:"0.854"},
+  {d:"40.0 mg", c:"39.2360", ro:"73.70%", alt:"24.83", sbp:"129.76", gi:"0.597", tg:"0.850"},
+  {d:"80.0 mg", c:"78.4719", ro:"84.86%", alt:"27.10", sbp:"133.76", gi:"0.611", tg:"0.847"}
+];
+const P05_MICRO = [
+  {s:"Healthy_NM_70kg", c:"0.0981", auc:"2.9263", gi:"0.500", tg:"0.976"},
+  {s:"CYP2D6_PM_70kg", c:"0.1002", auc:"3.4022", gi:"0.500", tg:"0.976"},
+  {s:"High_IL6_Inflam", c:"0.0981", auc:"2.9557", gi:"0.500", tg:"0.976"},
+  {s:"Frail_48kg_ILD", c:"0.1401", auc:"3.9961", gi:"0.500", tg:"1.000"},
+  {s:"CKD4_eGFR24", c:"0.1005", auc:"3.7880", gi:"0.500", tg:"0.976"},
+  {s:"Strong_Azole_Inh", c:"0.1042", auc:"3.3627", gi:"0.500", tg:"0.976"}
+];
+const P05_GATE = [
+  ["ICH M3(R2) 100 µg microdose zero injury", "6/6 X2 sentinels within baseline"],
+  ["PK dose-linearity (0.1 → 80 mg ≤ 1.50×)", "X2 1.000× (Legacy 1.000×)"],
+  ["Closed-system molar mass balance (< 1e-6)", "Max drift 5.58e-08"],
+  ["TGF-β homeostasis floor (min ≥ 0.40)", "X2 min_TGFB = 0.847"],
+  ["Strong-azole microdose DDI AUCR < 1.50×", "X2 1.149× (Legacy 1.988×)"],
+  ["LAB-01/02 assay noise robustness (≤ 1.50×)", "Ctrl 1.01× · Azole 0.976×"]
+];
+document.querySelector("#p05-ramp-table tbody").innerHTML = P05_RAMP.map(r =>
+  `<tr><td><strong>${r.d}</strong></td><td>${r.c}</td><td>${r.ro}</td><td>${r.alt}</td><td>${r.sbp}</td><td>${r.gi}</td><td>${r.tg}</td></tr>`
+).join("");
+document.querySelector("#p05-micro-table tbody").innerHTML = P05_MICRO.map(r =>
+  `<tr><td>${r.s}</td><td>${r.c}</td><td>${r.auc}</td><td>${r.gi}</td><td>${r.tg}</td><td><span class="pill-pass">YES</span></td></tr>`
+).join("");
+document.querySelector("#p05-gate-table tbody").innerHTML = P05_GATE.map(([c, d]) =>
+  `<tr><td>${c}</td><td><span class="pill-pass">PASS</span></td><td class="muted">${d}</td></tr>`
 ).join("");
 </script>
 </body>

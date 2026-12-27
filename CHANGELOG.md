@@ -2,6 +2,12 @@
 
 All notable milestones of **ONCOVEX-7**, **ONCOVEX-8**, and **ONCOVEX-9** are recorded here chronologically. Historical sealed JSON outputs are intentionally preserved untouched as an honest audit trail.
 
+## v9.1.0 — Phase 0.5 Exploratory Microdose (ICH M3(R2)) & Pre-IND Translation Bridge (2026-12-27)
+- **Bug Fixed by Phase 0.5 ([`src/oncovex9/engine_v9.py`](src/oncovex9/engine_v9.py)):** Phase 0 microdose testing caught an unphysical binary `1e-6 nM` jump in `rhs_ode_v9` that applied `100%` `PDE4B`/`TGF-β` blockade at `0.1 mg` (`GI 0.579`, `TGF-β 0.863`). Replaced with smooth Hill exposure scaling (`cu_ent_nM / (15.0 + cu_ent_nM)`) when `support_active < 0.5`, restoring exact zero-injury microdosing (`GI 0.500`, `TGF-β 0.976`).
+- **Phase 0 Microdose & Phase 0.5 Ramp ([`src/oncovex9/phase05_bridge.py`](src/oncovex9/phase05_bridge.py)):** `0.1 mg` (`100 µg`) ICH M3(R2) single-dose across `6` sentinel virtual humans (`6/6` zero injury, Azole `AUCR 1.149×` vs Legacy `1.988×`) + `0.1 → 80 mg` dose-linearity ramp (`1.000×`, max molar drift `5.584e-8`, `min_TGFB 0.847`).
+- **`v8.7` Assay-Noise Bridge:** Propagated synthetic `LAB-01` (`fu_A 0.0816`) & `LAB-02` (`fm_3A4 0.095`) noise into microdose PK (`Ctrl 1.01×`, `Azole 0.976×` — robust within `1.50×`).
+- **Automated Gate & Sealing:** `GO_TO_VIRTUAL_PHASE_1 (6/6)` in `1.55 s` (real human clearance strictly `BLOCKED_UNTIL_TIER_C_WET_LAB_AND_IRB_APPROVAL`), sealed in [`results/oncovex9_phase05_results.json`](results/oncovex9_phase05_results.json) (`SHA-256: b8d9a8dcb7883bc18fea3a293539e4e9e0e9b68899e851b168780c28814cb5bf`), Tab `07 · Phase 0.5 Bridge` added to [`docs/oncovex9_sandbox.html`](docs/oncovex9_sandbox.html), and [`tests/test_phase05.py`](tests/test_phase05.py) (`99` total tests).
+
 ## v9.0.0 — Zero-Leak Engine, Quantum-Inspired QAOA/SQA & 6-Sandbox Responsibility Crucible (2026-12-27)
 - **FIX 1 (`T1` Zero-Drug Homeostasis, [`src/oncovex9/engine_v9.py`](src/oncovex9/engine_v9.py)):** Wraps `whole_body_v83.rhs_ode_v83` without mutating historical `v8` files, disabling constant `pde4b_antifib` co-drug terms at zero exposure. Eliminates phantom `S57 GI_TOX` drift (`0.6648 → 0.5000`, leak `0.1648 → 0.0000`, **`PASS`**).
 - **FIX 2 (`T4` Fair FDA DDI Check):** Replaces `v8.6`'s apples-to-oranges comparison with Legacy `75/20/5` vs **CABOMETYX FDA label** (`Child-Pugh B = 1.693× vs 1.63×`, `FE = 1.04`), transparently reporting **`PARTIAL 2/4`** with an un-tuned `fm_3A4 = 0.75` diagnosis while showing `ONCOVEX-X2` resists both Ketoconazole (`1.204×`) and Rifampin (`0.603×`).

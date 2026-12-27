@@ -4,9 +4,9 @@
 
 [![CI Verification](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml/badge.svg)](https://github.com/8souldee/oncovex7-qsp-research/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![Version](https://img.shields.io/badge/ONCOVEX--9-v9.0.0-black)
+![Version](https://img.shields.io/badge/ONCOVEX--9-v9.1.0%20Phase%200.5-black)
 ![ODE States](https://img.shields.io/badge/ODE%20states-66%2F66%20ZERO--LEAK-white)
-![Tests](https://img.shields.io/badge/pytest-96%20tests%20(46%20OX7%20%2B%2043%20OX8%20%2B%207%20OX9)-brightgreen)
+![Tests](https://img.shields.io/badge/pytest-99%20tests%20(46%20OX7%20%2B%2043%20OX8%20%2B%2010%20OX9)-brightgreen)
 ![Quantum Sim](https://img.shields.io/badge/QAOA%208q-CPU%20SIM%20(NOT%20REAL%20QPU)-lightgrey)
 ![Lab Validation](https://img.shields.io/badge/experimental%20validation-NOT%20COMPLETED-red)
 
@@ -14,9 +14,9 @@
   <img src="docs/oncovex9_quantum_sandbox.svg" alt="FIG. 06 — ONCOVEX-9 v9.0.0 Monochrome Quantum-Inspired Zero-Leak Sandbox Architecture" width="100%" />
 </p>
 
-> **Live Monochrome Sandbox Lab (Zero-CDN Pure JS 8-Qubit QAOA + 6 Stress Sandboxes):** **[Open `docs/oncovex9_sandbox.html`](https://8souldee.github.io/oncovex7-qsp-research/oncovex9_sandbox.html)** &middot; **[`ONCOVEX9_MANIFESTO.md`](ONCOVEX9_MANIFESTO.md)** &middot; **[`exports/oncovex9_drug_qaoa_8q.qasm`](exports/oncovex9_drug_qaoa_8q.qasm)** &middot; **[`run_oncovex9.py`](run_oncovex9.py)**
+> **Live Monochrome Sandbox Lab (Zero-CDN Pure JS 8-Qubit QAOA + 6 Sandboxes + Phase 0.5 Bridge):** **[Open `docs/oncovex9_sandbox.html`](https://8souldee.github.io/oncovex7-qsp-research/oncovex9_sandbox.html)** &middot; **[`ONCOVEX9_MANIFESTO.md`](ONCOVEX9_MANIFESTO.md)** &middot; **[`exports/oncovex9_drug_qaoa_8q.qasm`](exports/oncovex9_drug_qaoa_8q.qasm)** &middot; **[`run_oncovex9.py`](run_oncovex9.py)**
 >
-> **ONCOVEX-9 Quick Start:** `python3 run_oncovex9.py --status` &middot; `python3 run_oncovex9.py --verify` &middot; `python3 run_oncovex9.py --qaoa` &middot; `python3 run_oncovex9.py --run-all`
+> **ONCOVEX-9 Quick Start:** `python3 run_oncovex9.py --status` &middot; `python3 run_oncovex9.py --phase05` &middot; `python3 run_oncovex9.py --verify` &middot; `python3 run_oncovex9.py --qaoa` &middot; `python3 run_oncovex9.py --run-all`
 >
 > **Honest Disclosures:** Quantum modules (`8`-qubit exact QAOA statevector & Path-Integral SQA) run strictly on **classical CPU** (`NOT_REAL_QPU`) and export OpenQASM 3.0 for future real hardware. All outputs remain **`IN_SILICO_HYPOTHESIS`** — Tier C wet-lab and human validation is **`NOT_COMPLETED`**. Developed by independent student researcher (`8souldee`) in collaboration with AI (**Google Antigravity**).
 

@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 def main() -> None:
     parser = argparse.ArgumentParser(description="ONCOVEX-9 v9.0.0 Responsible QSP + Quantum-Inspired Sandbox CLI")
     parser.add_argument("--run-all", action="store_true", help="Run full ONCOVEX-9 verification, QAOA/SQA & 6 sandboxes")
+    parser.add_argument("--phase05", action="store_true", help="Run Phase 0.5 ICH M3(R2) microdose & Pre-IND bridge")
     parser.add_argument("--verify", action="store_true", help="Run T1 zero-drug homeostasis & T4 fair FDA DDI checks")
     parser.add_argument("--qaoa", action="store_true", help="Run exact 8-qubit QAOA statevector simulation (CPU)")
     parser.add_argument("--status", action="store_true", help="Print sealed ONCOVEX-9 v9.0.0 summary")
@@ -34,6 +35,8 @@ def main() -> None:
 
     if args.run_all:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "run_oncovex9.py")], check=True)
+    elif args.phase05:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "run_phase05.py")], check=True)
     elif args.verify:
         from oncovex9.engine_v9 import verify_t1_zero_drug_homeostasis, verify_t4_fair_fda_ddi
         print(json.dumps({"T1": verify_t1_zero_drug_homeostasis(), "T4": verify_t4_fair_fda_ddi()}, indent=2))
