@@ -285,7 +285,7 @@ def simulate_patient_v9(
             holds += 1
 
         if dose_b_mg_kg > 0.0 and (day % 21 == 0) and not held:
-            y[S_B_A_CEN] += dose_b_nmol / drug.V_c_B
+            y[S_B_A_CEN] += dose_b_nmol
             cum_b += dose_b_nmol
 
         sol = solve_ivp(rhs_ode_v9, (day * 24.0, (day + 1) * 24.0), y, args=(drug, eff_cov, flows, vols), method="BDF", rtol=1e-4, atol=1e-7, max_step=24.0)

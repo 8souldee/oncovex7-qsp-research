@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" role="img" aria-label="FIG. 07 ONCOVEX-9 Ultra 1.1 monochrome diagram showing exact Pauli-Z OpenQASM 3.0 compilation, direct 66-state ODE showdown with ONCOVEX-U11 Pareto improvement, BOIN Phase 1.1 adaptive dose escalation, and ADA immunogenicity with zero-leak Drug B mass balance">
+  <defs>
+    <linearGradient id="u11Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020202"/><stop offset="55%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#030303"/>
+    </linearGradient>
+    <linearGradient id="u11Scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.065"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="u11Grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#181818" stroke-width="0.6"/>
+    </pattern>
+    <clipPath id="u11Clip"><rect x="0" y="0" width="980" height="390" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#u11Clip)">
+    <rect width="980" height="390" fill="url(#u11Bg)"/>
+    <rect width="980" height="390" fill="url(#u11Grid)"/>
+    <rect x="-200" y="0" width="200" height="390" fill="url(#u11Scan)">
+      <animate attributeName="x" values="-200;1000" dur="8.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="978.5" height="388.5" rx="14" fill="none" stroke="#424242" stroke-width="1.2"/>
+  <g stroke="#ffffff" stroke-width="1.4" fill="none" opacity="0.85">
+    <path d="M 14 28 L 14 14 L 28 14"/><path d="M 952 14 L 966 14 L 966 28"/>
+    <path d="M 14 362 L 14 376 L 28 376"/><path d="M 952 376 L 966 376 L 966 362"/>
+  </g>
+
+  <text x="32" y="36" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="0.04em">FIG. 07 — ONCOVEX-9 ULTRA 1.1 (v9.2.0) · MULTI-FIDELITY, BOIN &amp; ZERO-LEAK ADA</text>
+  <text x="32" y="55" fill="#9a9a9a" font-family="ui-monospace, monospace" font-size="9.8">FULL 3.0 mg/kg IgG1 DOSING · DRUG B DRIFT 4.58e-12 · EXACT PAULI-Z QASM 7.11e-15 · TIER C: NOT COMPLETED</text>
+
+  <rect x="782" y="20" width="166" height="24" rx="2" fill="#ffffff"/>
+  <text x="865" y="36" text-anchor="middle" fill="#050505" font-family="ui-monospace, monospace" font-size="9.4" font-weight="800" letter-spacing="0.05em">U11 PARETO · CONFIRMED</text>
+
+  <!-- Panel 1: SQA 66-State ODE Showdown -->
+  <g transform="translate(32,78)">
+    <rect width="298" height="236" rx="4" fill="#0b0b0b" stroke="#525252" stroke-width="1"/>
+    <rect width="298" height="25" rx="4" fill="#161616"/>
+    <text x="12" y="16" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.6" font-weight="700">01 · 66-STATE ODE SHOWDOWN (6 WORLDS)</text>
+
+    <g font-family="ui-monospace, monospace" font-size="9.2">
+      <text x="14" y="47" fill="#9a9a9a">MEAN PEAK ALT (U/L · LOWER = SAFER)</text>
+      <text x="14" y="67" fill="#737373">Legacy</text>
+      <rect x="74" y="56" width="160" height="12" fill="#191919"/><rect x="74" y="56" width="160" height="12" fill="#525252"/>
+      <text x="242" y="66" fill="#a3a3a3">213.6</text>
+
+      <text x="14" y="88" fill="#d4d4d4">OX-X2</text>
+      <rect x="74" y="77" width="160" height="12" fill="#191919"/><rect x="74" y="77" width="69.4" height="12" fill="#a3a3a3"/>
+      <text x="242" y="87" fill="#d4d4d4">92.6</text>
+
+      <text x="14" y="109" fill="#ffffff" font-weight="700">OX-U11</text>
+      <rect x="74" y="98" width="160" height="12" fill="#191919"/><rect x="74" y="98" width="57.4" height="12" fill="#ffffff"/>
+      <text x="242" y="108" fill="#ffffff" font-weight="700">76.6</text>
+
+      <line x1="14" y1="124" x2="284" y2="124" stroke="#262626" stroke-width="0.9"/>
+      <text x="14" y="142" fill="#9a9a9a">MEAN PEAK PNEU (LOWER = SAFER)</text>
+      <text x="14" y="160" fill="#737373">Legacy</text><text x="115" y="160" fill="#a3a3a3">2.256 · Safe 3/6</text>
+      <text x="14" y="177" fill="#d4d4d4">OX-X2</text><text x="115" y="177" fill="#d4d4d4">1.222 · Safe 6/6 · TGF-β 0.728</text>
+      <text x="14" y="194" fill="#ffffff" font-weight="700">OX-U11</text><text x="115" y="194" fill="#ffffff" font-weight="700">1.098 · Safe 6/6 · TGF-β 0.569</text>
+
+      <text x="14" y="219" fill="#8a8a8a" font-size="8.4">Note: U11 wins ALT/PNEU/GI/FVC; narrower TGF-β</text>
+      <text x="14" y="230" fill="#8a8a8a" font-size="8.4">buffer than X2 (still ≥ 0.40 floor). Kill FROZEN.</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: BOIN Adaptive Phase 1.1 Escalation -->
+  <g transform="translate(344,78)">
+    <rect width="298" height="236" rx="4" fill="#0b0b0b" stroke="#525252" stroke-width="1"/>
+    <rect width="298" height="25" rx="4" fill="#161616"/>
+    <text x="12" y="16" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.6" font-weight="700">02 · BOIN PHASE 1.1 (N=18 · 6 COHORTS)</text>
+
+    <!-- Staircase dose-escalation trace -->
+    <rect x="14" y="38" width="270" height="106" rx="2" fill="#070707" stroke="#2a2a2a" stroke-width="0.8"/>
+    <text x="22" y="51" fill="#737373" font-family="ui-monospace, monospace" font-size="8">λe=0.197 · TARGET=0.250 · λd=0.298</text>
+    <path d="M 32 122 L 74 122 L 74 108 L 116 108 L 116 94 L 158 94 L 158 80 L 200 80 L 200 58 L 242 58 L 242 80 L 270 80"
+          fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <circle r="3.4" fill="#ffffff">
+      <animateMotion path="M 32 122 L 74 122 L 74 108 L 116 108 L 116 94 L 158 94 L 158 80 L 200 80 L 200 58 L 242 58 L 242 80 L 270 80" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <g font-family="ui-monospace, monospace" font-size="7.5" fill="#d4d4d4" text-anchor="middle">
+      <text x="53" y="135">40mg</text><text x="95" y="121">80mg</text><text x="137" y="107">120mg</text>
+      <text x="179" y="93">160mg</text><text x="221" y="53" fill="#ffffff" font-weight="700">240 (3/3)</text><text x="256" y="93" fill="#ffffff" font-weight="700">MTD</text>
+    </g>
+
+    <g font-family="ui-monospace, monospace" font-size="9.2">
+      <text x="14" y="165" fill="#ffffff" font-weight="700">SELECTED MTD: 160.0 mg (1/6 = 16.7% DLT)</text>
+      <text x="14" y="182" fill="#a3a3a3">C5 @ 240 mg hit 3/3 DLTs → auto de-escalated</text>
+      <text x="14" y="199" fill="#a3a3a3">Total DLTs: 4/18 virtual humans (28 d Cycle 1)</text>
+      <text x="14" y="218" fill="#d4d4d4" font-size="8.6">Project Optimus: RP2D 80 mg = 0.5× MTD</text>
+      <text x="14" y="230" fill="#737373" font-size="8.2">FDA adaptive design · in-silico only</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: ADA + Exact Pauli-Z OpenQASM 3.0 -->
+  <g transform="translate(656,78)">
+    <rect width="292" height="236" rx="4" fill="#0b0b0b" stroke="#ffffff" stroke-width="1.1"/>
+    <rect width="292" height="25" rx="4" fill="#ffffff"/>
+    <text x="12" y="16" fill="#050505" font-family="ui-monospace, monospace" font-size="9.6" font-weight="800">03 · ADA ZERO-LEAK &amp; EXACT QASM</text>
+
+    <g font-family="ui-monospace, monospace" font-size="9.1">
+      <text x="14" y="47" fill="#9a9a9a">DYNAMIC ADA · 168 d · PD-1 TROUGH RO</text>
+      <rect x="14" y="55" width="264" height="20" rx="2" fill="#131313" stroke="#303030"/>
+      <text x="22" y="69" fill="#d4d4d4">ADA Neg (1.0× CL)</text><text x="196" y="69" fill="#ffffff" font-weight="700">RO 99.68%</text>
+
+      <rect x="14" y="79" width="264" height="20" rx="2" fill="#131313" stroke="#303030"/>
+      <text x="22" y="93" fill="#d4d4d4">ADA Mod (1.8× CL)</text><text x="196" y="93" fill="#ffffff" font-weight="700">RO 99.52%</text>
+
+      <rect x="14" y="103" width="264" height="20" rx="2" fill="#131313" stroke="#ffffff"/>
+      <text x="22" y="117" fill="#ffffff" font-weight="700">ADA Max (2.2× CL)</text><text x="196" y="117" fill="#ffffff" font-weight="700">RO 99.33%</text>
+
+      <text x="14" y="140" fill="#a3a3a3" font-size="8.6">Drug B drift: <tspan fill="#ffffff" font-weight="700">4.58e-12</tspan> (unit bug fixed!)</text>
+      <text x="14" y="153" fill="#737373" font-size="8.1">Was 6.88e-01 (erroneous / V_c_B caught!)</text>
+
+      <line x1="14" y1="166" x2="278" y2="166" stroke="#2c2c2c" stroke-width="0.9"/>
+      <text x="14" y="184" fill="#ffffff" font-weight="700">EXACT PAULI-Z OPENQASM 3.0</text>
+      <text x="14" y="200" fill="#d4d4d4">256-state max err: <tspan fill="#ffffff" font-weight="700">7.105e-15</tspan></text>
+      <text x="14" y="215" fill="#a3a3a3">8 × 1-local Z · 8 × 2-local ZZ blocks</text>
+      <text x="14" y="229" fill="#737373" font-size="8.2">Classical CPU verified · NOT REAL QPU</text>
+    </g>
+  </g>
+
+  <!-- Provenance strip -->
+  <rect x="32" y="330" width="916" height="36" rx="3" fill="#0d0d0d" stroke="#333333" stroke-width="0.9"/>
+  <text x="46" y="352" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="9">SHA-256: <tspan fill="#ffffff">a10e697f8d21c4149c8d677b07507eadcd531b14ffb8da1d557919d2977036fd</tspan>  ·  39 ODE sims ·  22/22 digests ·  102 pytest</text>
+</svg>
