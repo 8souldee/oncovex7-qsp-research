@@ -254,6 +254,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="tab" data-tab="v83" type="button">14. v8.3 12-Organ &amp; Zero-Leak</button>
     <button class="tab" data-tab="v84" type="button">15. v8.4 Cohort &amp; Profile Lik.</button>
     <button class="tab" data-tab="v85" type="button">16. v8.5 Safety Sandbox</button>
+    <button class="tab" data-tab="v86" type="button">17. v8.6 Math &amp; Causal Lab</button>
   </nav>
 
   <!-- 1. OVERVIEW -->
@@ -288,9 +289,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section id="tab-v84" class="panel"></section>
   <!-- 16. V8.5 VIRTUAL HUMAN SAFETY SANDBOX & 10K POPULATION STRESS -->
   <section id="tab-v85" class="panel"></section>
+  <!-- 17. V8.6 MATHEMATICAL REASONING, CAUSAL PHYSICS & TRI-TRIAL SHOWDOWN -->
+  <section id="tab-v86" class="panel"></section>
 
   <footer>
-    <span id="footer-meta">ONCOVEX-8 v8.5 &middot; Built on preserved ONCOVEX-7 core</span>
+    <span id="footer-meta">ONCOVEX-8 v8.6 &middot; Built on preserved ONCOVEX-7 core</span>
     <span>
       Docs:
       <a href="PHYSICS_AND_MATH_SPEC.md">Math Spec</a> &middot;
@@ -308,6 +311,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <script id="oncovex8-v83-data" type="application/json">__V83_JSON__</script>
 <script id="oncovex8-v84-data" type="application/json">__V84_JSON__</script>
 <script id="oncovex8-v85-data" type="application/json">__V85_JSON__</script>
+<script id="oncovex8-v86-data" type="application/json">__V86_JSON__</script>
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById("oncovex8-data").textContent);
@@ -1590,6 +1594,116 @@ EXT-002,MUT,150,8.1,bad_val</textarea>
   document.getElementById("v85-arch-sel").addEventListener("change", renderArch);
   document.getElementById("v85-arm-sel").addEventListener("change", renderArch);
   renderArch();
+
+  // ---------------- 17. V8.6 MATHEMATICAL REASONING, CAUSAL PHYSICS & TRI-TRIAL SHOWDOWN ----------------
+  const V86 = JSON.parse(document.getElementById("oncovex8-v86-data").textContent);
+  const th86 = V86.theorems_and_ddi, pc86 = V86.pearl_causal_do, tt86 = V86.tritrial_showdown, eig86 = V86.experiment_eig;
+
+  const thRows = th86.theorems.map(t => {
+    const cls = t.status === "PASS" ? "ok" : (t.status === "COMPUTED" ? "accent" : "warn");
+    return `<tr><td class="mono" style="font-size:11px;font-weight:600;">${esc(t.id)}</td><td><span class="pill ${cls}">${esc(t.status)}</span></td><td class="mono" style="font-size:11px;">${esc(t.measured)}</td><td class="muted" style="font-size:11px;">${esc(t.meaning)}</td></tr>`;
+  }).join("");
+
+  const ddiRows = th86.ddi_aucr_validation.map(r => `
+    <tr><td class="mono" style="font-size:11px;">${esc(r.scenario)}</td><td class="num">${r.ode_aucr}&times;</td><td class="num">${r.fda_cabo_aucr}&times;</td><td class="num">${r.fold_error}&times;</td><td class="num">${r.e_h_ode} vs ${r.e_h_theory}</td><td>${statusPill(r.within_2fold, "PASS 2x", "FLAG")}</td></tr>`).join("");
+
+  const pcMax = Math.max(10, ...pc86.interventions.map(r => Math.abs(r.dD_pct)), Math.abs(pc86.bliss_independence_pct));
+  const pcBars = pc86.interventions.concat([{ intervention: "Bliss Independence (predicted)", dD_pct: pc86.bliss_independence_pct }]).map(r => {
+    const pctW = Math.min(100, (Math.abs(r.dD_pct) / pcMax) * 100);
+    const col = r.intervention.includes("Bliss") ? "#f59e0b" : (r.intervention.includes("Factual") ? "#10b981" : "#38bdf8");
+    return `<div style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;font-size:11px;"><span class="mono">${esc(r.intervention)}</span><span class="mono">${r.dD_pct}%</span></div><div style="background:rgba(148,163,184,.18);height:10px;border-radius:4px;overflow:hidden;"><div style="width:${pctW.toFixed(1)}%;background:${col};height:10px;"></div></div></div>`;
+  }).join("");
+
+  const mNames = Object.keys(tt86.predictions);
+  const ttPredRows = ["ORR", "Gr3_HTN", "Gr3_GI", "Gr3_ALT", "Gr3_PPE"].map(ep => {
+    const oCm = tt86.trials.CheckMate_9ER[ep] !== undefined ? tt86.trials.CheckMate_9ER[ep] + "%" : "—";
+    const oKn = tt86.trials.KEYNOTE_426[ep] !== undefined ? tt86.trials.KEYNOTE_426[ep] + "%" : "—";
+    const oCl = tt86.trials.CLEAR[ep] !== undefined ? tt86.trials.CLEAR[ep] + "%" : "—";
+    return `<tr><td style="font-weight:600;">${ep}</td><td class="num">${oCm}</td><td class="num">${oKn}</td><td class="num">${oCl}</td><td class="num">${tt86.predictions.M0_homogeneous_v85[ep]}%</td><td class="num">${tt86.predictions.M1_prior_IIV_no_fit[ep]}%</td><td class="num">${tt86.predictions.M2_CM9ER_calibrated_OOS[ep]}%</td></tr>`;
+  }).join("");
+
+  const scRows = mNames.map(m => {
+    const s = tt86.proper_scoring_rules[m];
+    const isWin = m === tt86.blind_oos_winner;
+    return `<tr><td class="mono" style="font-size:11px;">${esc(m)} ${isWin ? '<span class="pill ok">OOS WINNER</span>' : ''}</td><td class="num">${s.CheckMate_9ER_train.cross_entropy_logloss}</td><td class="num">${s.KEYNOTE_426_OOS.cross_entropy_logloss}</td><td class="num">${s.CLEAR_OOS.cross_entropy_logloss}</td><td class="num">${tt86.mean_oos_logloss[m]}</td><td class="num">${s.KEYNOTE_426_OOS.expected_brier}</td></tr>`;
+  }).join("");
+
+  const maxEig = Math.max(0.1, ...eig86.ranking.map(r => r.eig_bits));
+  const eigBars = eig86.ranking.map(r => `
+    <div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;"><strong>${esc(r.assay)}</strong><span class="mono">${r.eig_bits} bits (${esc(r.cost_tier)})</span></div>
+      <div style="background:rgba(148,163,184,.18);height:11px;border-radius:4px;overflow:hidden;margin:2px 0;"><div style="width:${(100*r.eig_bits/maxEig).toFixed(1)}%;background:#a855f7;height:11px;"></div></div>
+      <div class="muted" style="font-size:10.5px;">Resolves: ${esc(r.resolves_parameters)} &middot; ~${r.variance_reduction_pct}% subspace var. reduction</div>
+    </div>`).join("");
+
+  document.getElementById("tab-v86").innerHTML = `
+    <div class="callout warn">${esc(V86.disclaimer)}</div>
+    <div class="grid g4" style="margin-bottom:12px;">
+      <div class="kpi"><div class="kpi-label">Allometry / Flow Closure</div><div class="kpi-val ok-t">BW<sup>0.750</sup> / BW<sup>1.000</sup></div><div class="kpi-sub">Rowland-Tozer ΔE<sub>H</sub> = ${th86.ddi_aucr_validation[0].e_h_abs_diff}</div></div>
+      <div class="kpi"><div class="kpi-label">FDA USPI DDI AUCR (ODE)</div><div class="kpi-val warn-t">${th86.ddi_aucr_validation.filter(r=>r.within_2fold).length} / 4 &le; 2&times;</div><div class="kpi-sub">Rifampin 0.497 vs 0.23 flagged</div></div>
+      <div class="kpi"><div class="kpi-label">Blind OOS Winner (Log-Loss)</div><div class="kpi-val ok-t" style="font-size:14px;">${esc(tt86.blind_oos_winner)}</div><div class="kpi-sub">Mean OOS LL = ${tt86.mean_oos_logloss[tt86.blind_oos_winner]}</div></div>
+      <div class="kpi"><div class="kpi-label">#1 Next Lab Assay (EIG)</div><div class="kpi-val accent-t" style="font-size:13px;">${esc(eig86.ranking[0].eig_bits)} bits</div><div class="kpi-sub">Equilibrium dialysis fu<sub>A</sub> + R<sub>bp</sub></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>5 First-Principles Mathematical Theorems (Direct 66-State ODE Audits)</h2>
+      <div class="table-wrap"><table><tr><th>Theorem</th><th>Status</th><th>Measured Result</th><th>Scientific Meaning</th></tr>${thRows}</table></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:12px;">
+      <div class="card">
+        <h2>66-State ODE DDI &amp; Child-Pugh B AUCR vs FDA USPI</h2>
+        <div class="table-wrap"><table><tr><th>Scenario</th><th class="num">ODE AUCR</th><th class="num">FDA Cabo</th><th class="num">FE</th><th class="num">E<sub>H</sub> ODE vs Th.</th><th>2&times;</th></tr>${ddiRows}</table></div>
+        <p class="muted" style="font-size:11px;margin:8px 0 0;"><strong>Hill Saturation Diagnosis:</strong> ${esc(th86.hill_saturation_diagnosis.explanation)}</p>
+      </div>
+      <div class="card">
+        <h2>Pearl's Causal do() Attribution &amp; Bliss Synergy</h2>
+        ${pcBars}
+        <p class="muted" style="font-size:11px;margin:6px 0 0;">${esc(pc86.interpretation)}</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h2>Tri-Trial Out-of-Sample Showdown (CheckMate 9ER &rarr; Blind KEYNOTE-426 &amp; CLEAR, N=5,000)</h2>
+      <p class="muted" style="font-size:11px;margin-top:0;">${esc(tt86.scientific_insight)}</p>
+      <div class="table-wrap" style="margin-bottom:10px;"><table><tr><th>Endpoint</th><th class="num">CM-9ER (Train)</th><th class="num">KN-426 (OOS)</th><th class="num">CLEAR (OOS)</th><th class="num">M0 (Homog.)</th><th class="num">M1 (Prior IIV)</th><th class="num">M2 (Calib.)</th></tr>${ttPredRows}</table></div>
+      <div class="table-wrap"><table><tr><th>Hypothesis</th><th class="num">CM-9ER LL</th><th class="num">KN-426 LL</th><th class="num">CLEAR LL</th><th class="num">Mean OOS LL</th><th class="num">KN-426 Brier</th></tr>${scRows}</table></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h2>Fisher D-Optimal EIG: Which Lab Experiment Next?</h2>
+        <p class="muted" style="font-size:11px;margin-top:0;">${esc(eig86.note)}</p>
+        ${eigBars}
+      </div>
+      <div class="card">
+        <h2>Interactive Goldie-Coldman Resistance Emergence Calculator</h2>
+        <p class="muted" style="font-size:11px;margin-top:0;">Exact branching process: <code>P(R &ge; 1) = 1 - exp(-N &middot; &mu; / (1 - d/b))</code>. Explains mathematically why single-agent therapy selects pre-existing clones in solid lesions.</p>
+        <label class="muted" style="font-size:11px;">Tumour Diameter (cm): <strong id="gc-d-val" class="mono">4.0</strong><input id="gc-d" type="range" min="0.1" max="8.0" step="0.1" value="4.0" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Mutation Rate log<sub>10</sub>(&mu; / div): <strong id="gc-mu-val" class="mono">-7.0</strong><input id="gc-mu" type="range" min="-10.0" max="-6.0" step="0.2" value="-7.0" style="width:100%;"></label>
+        <label class="muted" style="font-size:11px;">Turnover ratio d/b: <strong id="gc-db-val" class="mono">0.50</strong><input id="gc-db" type="range" min="0.0" max="0.90" step="0.05" value="0.50" style="width:100%;"></label>
+        <div id="gc-out" class="grid g2" style="margin-top:10px;"></div>
+      </div>
+    </div>`;
+
+  function updateGC() {
+    const d = +document.getElementById("gc-d").value;
+    const logMu = +document.getElementById("gc-mu").value;
+    const db = +document.getElementById("gc-db").value;
+    document.getElementById("gc-d-val").textContent = d.toFixed(1);
+    document.getElementById("gc-mu-val").textContent = logMu.toFixed(1);
+    document.getElementById("gc-db-val").textContent = db.toFixed(2);
+    const vol = (Math.PI / 6) * d * d * d;
+    const cells = vol * 1e9;
+    const mu = Math.pow(10, logMu);
+    const lam = cells * mu / Math.max(1e-6, 1 - db);
+    const pRes = 1 - Math.exp(-Math.min(700, lam));
+    document.getElementById("gc-out").innerHTML = `
+      <div class="kpi"><div class="kpi-label">Tumour Volume / Cells</div><div class="kpi-val">${vol.toFixed(1)} cm&sup3;</div><div class="kpi-sub">${cells.toExponential(2)} cells</div></div>
+      <div class="kpi"><div class="kpi-label">P(Pre-existing Resistant &ge; 1)</div><div class="kpi-val ${pRes>0.9?'bad-t':(pRes>0.3?'warn-t':'ok-t')}">${(100*pRes).toFixed(2)}%</div><div class="kpi-sub">E[clones] = ${lam < 1000 ? lam.toFixed(2) : lam.toExponential(1)}</div></div>`;
+  }
+  ["gc-d", "gc-mu", "gc-db"].forEach(id => document.getElementById(id).addEventListener("input", updateGC));
+  updateGC();
 })();
 </script>
 </body>
@@ -1605,7 +1719,8 @@ def main() -> None:
     v83_path = ROOT / "results" / "oncovex8_v83_whole_body.json"
     v84_path = ROOT / "results" / "oncovex8_v84_clinical.json"
     v85_path = ROOT / "results" / "oncovex8_v85_safety_sandbox.json"
-    for p in (audit_path, v82_path, v83_path, v84_path, v85_path):
+    v86_path = ROOT / "results" / "oncovex8_v86_math_reasoning.json"
+    for p in (audit_path, v82_path, v83_path, v84_path, v85_path, v86_path):
         if not p.exists():
             raise FileNotFoundError(f"Required JSON missing: {p}")
     snap_raw = json.dumps(json.loads(SNAP_PATH.read_text(encoding="utf-8")), separators=(",", ":"))
@@ -1614,6 +1729,7 @@ def main() -> None:
     v83_raw = json.dumps(json.loads(v83_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v84_raw = json.dumps(json.loads(v84_path.read_text(encoding="utf-8")), separators=(",", ":"))
     v85_raw = json.dumps(json.loads(v85_path.read_text(encoding="utf-8")), separators=(",", ":"))
+    v86_raw = json.dumps(json.loads(v86_path.read_text(encoding="utf-8")), separators=(",", ":"))
     html = (
         HTML_TEMPLATE
         .replace("__SNAPSHOT_JSON__", snap_raw.replace("</script>", "<\\/script>"))
@@ -1622,6 +1738,7 @@ def main() -> None:
         .replace("__V83_JSON__", v83_raw.replace("</script>", "<\\/script>"))
         .replace("__V84_JSON__", v84_raw.replace("</script>", "<\\/script>"))
         .replace("__V85_JSON__", v85_raw.replace("</script>", "<\\/script>"))
+        .replace("__V86_JSON__", v86_raw.replace("</script>", "<\\/script>"))
     )
     OUT_INDEX.write_text(html, encoding="utf-8")
     OUT_DASH.write_text(html, encoding="utf-8")

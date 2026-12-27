@@ -1,0 +1,391 @@
+{
+  "version": "8.6.0",
+  "drug_candidate": "ONCOVEX-X2 (Cloud-Evolved v3.3)",
+  "engine": "ONCOVEX-8 v8.6 Mathematical Reasoning, Causal Physics & Real-World Validation",
+  "elapsed_sec": 70.91,
+  "disclaimer": "IN-SILICO MATHEMATICAL REASONING & RESEARCH ENGINE ONLY: Tri-trial benchmarks use published aggregate statistics for hypothesis checking (not individual patient data). Independent wet-lab/clinical validation (Tier C) remains NOT_COMPLETED.",
+  "theorems_and_ddi": {
+    "theorems": [
+      {
+        "id": "T1_homeostasis",
+        "name": "Zero-Drug Homeostatic Equilibrium",
+        "status": "WARN",
+        "measured": "raw OX-X2=0.165 (S57 GI leak) | drug-free=0.0096",
+        "meaning": "Honest audit finding: constant pde4b_antifib drives S57 GI_TOX 0.50\u21920.66 even at zero dose; true drug-free state stays exact."
+      },
+      {
+        "id": "T2_allometry",
+        "name": "West-Brown-Enquist Allometric Scaling",
+        "status": "PASS",
+        "measured": "Q_CO~BW^0.750, V~BW^1.000, closure=0.0e+00 L/h",
+        "meaning": "Matches physiological scaling laws across 45\u2013130 kg adults identically."
+      },
+      {
+        "id": "T3_rowland_tozer",
+        "name": "Rowland & Tozer Hepatic Extraction (ODE vs Theory)",
+        "status": "PASS",
+        "measured": "Control E_H ODE=0.0129 vs theory=0.0151 (\u0394=0.0022)",
+        "meaning": "First-pass liver ODE matches closed-form well-stirred clearance physics."
+      },
+      {
+        "id": "T4_fda_ddi_aucr",
+        "name": "66-State ODE DDI & Child-Pugh B AUCR vs FDA USPI",
+        "status": "FLAG",
+        "measured": "3/4 scenarios within 2x FDA label",
+        "meaning": "Direct ODE validation against published Ketoconazole, Rifampin, and Child-Pugh B shifts."
+      },
+      {
+        "id": "T5_goldie_coldman",
+        "name": "Branching-Process Pre-Existing Resistance P(R \u2265 1)",
+        "status": "COMPUTED",
+        "measured": "4 cm tumour (mu=1e-7, d/b=0.5): P(R\u22651) = 1.0000",
+        "meaning": "Analytically shows why monotherapy inevitably selects pre-existing clones in large lesions."
+      }
+    ],
+    "ddi_aucr_validation": [
+      {
+        "scenario": "Control",
+        "ode_aucr": 1.0,
+        "fda_cabo_aucr": 1.0,
+        "fold_error": 1.0,
+        "within_2fold": true,
+        "e_h_ode": 0.0129,
+        "e_h_theory": 0.0151,
+        "e_h_abs_diff": 0.0022
+      },
+      {
+        "scenario": "Ketoconazole_inh",
+        "ode_aucr": 1.22,
+        "fda_cabo_aucr": 1.38,
+        "fold_error": 1.13,
+        "within_2fold": true,
+        "e_h_ode": 0.0074,
+        "e_h_theory": 0.0093,
+        "e_h_abs_diff": 0.0019
+      },
+      {
+        "scenario": "Rifampin_ind",
+        "ode_aucr": 0.497,
+        "fda_cabo_aucr": 0.23,
+        "fold_error": 2.16,
+        "within_2fold": false,
+        "e_h_ode": 0.0349,
+        "e_h_theory": 0.0383,
+        "e_h_abs_diff": 0.0034
+      },
+      {
+        "scenario": "ChildPugh_B_hepatic",
+        "ode_aucr": 1.135,
+        "fda_cabo_aucr": 1.63,
+        "fold_error": 1.44,
+        "within_2fold": true,
+        "e_h_ode": 0.0094,
+        "e_h_theory": 0.0114,
+        "e_h_abs_diff": 0.002
+      }
+    ],
+    "goldie_coldman_curve": [
+      {
+        "diameter_cm": 0.5,
+        "volume_cm3": 0.07,
+        "estimated_cells": 65450000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 13.09,
+        "p_preexisting_resistance": 1.0
+      },
+      {
+        "diameter_cm": 1.0,
+        "volume_cm3": 0.52,
+        "estimated_cells": 523600000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 104.72,
+        "p_preexisting_resistance": 1.0
+      },
+      {
+        "diameter_cm": 2.0,
+        "volume_cm3": 4.19,
+        "estimated_cells": 4189000000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 837.758,
+        "p_preexisting_resistance": 1.0
+      },
+      {
+        "diameter_cm": 3.0,
+        "volume_cm3": 14.14,
+        "estimated_cells": 14140000000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 2827.433,
+        "p_preexisting_resistance": 1.0
+      },
+      {
+        "diameter_cm": 4.0,
+        "volume_cm3": 33.51,
+        "estimated_cells": 33510000000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 6702.064,
+        "p_preexisting_resistance": 1.0
+      },
+      {
+        "diameter_cm": 6.0,
+        "volume_cm3": 113.1,
+        "estimated_cells": 113100000000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 22619.467,
+        "p_preexisting_resistance": 1.0
+      },
+      {
+        "diameter_cm": 8.0,
+        "volume_cm3": 268.08,
+        "estimated_cells": 268100000000.0,
+        "mu_per_division": 1e-07,
+        "death_to_birth": 0.5,
+        "expected_resistant_clones": 53616.515,
+        "p_preexisting_resistance": 1.0
+      }
+    ],
+    "hill_saturation_diagnosis": {
+      "cu_nominal_nM": 90.0,
+      "IC50_MET_nM": 22.0,
+      "EC50_ALT_nM": 245.0,
+      "MET_fractional_occupancy": 0.804,
+      "MET_local_elasticity": 0.196,
+      "ALT_fractional_effect": 0.119,
+      "ALT_local_elasticity": 1.762,
+      "explanation": "At cu~90 nM vs IC50_MET=22.0 nM, MET occupancy is already 80.4% (elasticity=0.20). This mathematically explains why CYP3A4 DDI exposure swings produce smaller-than-expected shifts in tumour \u0394D% on the flat top of the Hill curve!"
+    }
+  },
+  "pearl_causal_do": {
+    "interventions": [
+      {
+        "intervention": "Factual OX-X2 Combo (80 mg + 3 mg/kg)",
+        "dD_pct": -36.4,
+        "ALT_U_L": 87.6,
+        "SBP_mmHg": 152.0,
+        "causal_delta_pct": 0.0
+      },
+      {
+        "intervention": "do(Drug B = 0)  [TKI mono]",
+        "dD_pct": 4.59,
+        "ALT_U_L": 53.9,
+        "SBP_mmHg": 151.4,
+        "causal_delta_pct": 40.99
+      },
+      {
+        "intervention": "do(Drug A = 0)  [ICI mono]",
+        "dD_pct": 8.32,
+        "ALT_U_L": 39.1,
+        "SBP_mmHg": 126.0,
+        "causal_delta_pct": 44.72
+      },
+      {
+        "intervention": "do(syn_tki_imm = 0)  [No TME synergy]",
+        "dD_pct": -31.71,
+        "ALT_U_L": 87.5,
+        "SBP_mmHg": 152.0,
+        "causal_delta_pct": 4.69
+      },
+      {
+        "intervention": "do(IL6_feedback = 0)  [No phenoconv.]",
+        "dD_pct": -36.19,
+        "ALT_U_L": 85.5,
+        "SBP_mmHg": 151.6,
+        "causal_delta_pct": 0.21
+      },
+      {
+        "intervention": "do(R_bp = 0.70)  [Low blood/plasma]",
+        "dD_pct": -36.28,
+        "ALT_U_L": 88.1,
+        "SBP_mmHg": 151.9,
+        "causal_delta_pct": 0.12
+      },
+      {
+        "intervention": "do(R_bp = 1.40)  [High blood/plasma]",
+        "dD_pct": -36.43,
+        "ALT_U_L": 87.3,
+        "SBP_mmHg": 152.0,
+        "causal_delta_pct": -0.03
+      }
+    ],
+    "bliss_independence_pct": -0.0,
+    "actual_combo_pct": -36.4,
+    "bliss_excess_synergy_pct_pts": 36.4,
+    "direct_synergy_term_pct_pts": 4.69,
+    "interpretation": "Bliss Independence predicts -0.0% shrinkage vs actual -36.4% (excess synergy +36.40 pct pts; explicit VEGF->TME term contributes +4.69 pct pts). Note: sub-additive Bliss can occur when both arms compete for the same sensitive clone pool."
+  },
+  "tritrial_showdown": {
+    "n_virtual_humans": 5000,
+    "trials": {
+      "CheckMate_9ER": {
+        "source": "PMC9169675 (Choueiri et al., cabo+nivo)",
+        "role": "Calibration / Reference",
+        "ORR": 55.7,
+        "Gr3_HTN": 12.5,
+        "Gr3_GI": 6.9,
+        "Gr3_ALT": 5.3
+      },
+      "KEYNOTE_426": {
+        "source": "PMC7164329 / PMC10114990 (Rini et al., axi+pembro)",
+        "role": "Blind Out-of-Sample Test 1",
+        "ORR": 59.3,
+        "Gr3_HTN": 22.1,
+        "Gr3_GI": 9.1,
+        "Gr3_ALT": 13.3,
+        "Gr3_PPE": 5.1
+      },
+      "CLEAR": {
+        "source": "NCT02811861 (lenvatinib+pembro)",
+        "role": "Blind Out-of-Sample Test 2",
+        "ORR": 71.0,
+        "Gr3_HTN": 27.6
+      }
+    },
+    "predictions": {
+      "M0_homogeneous_v85": {
+        "ORR": 58.08,
+        "Gr3_HTN": 3.34,
+        "Gr3_ALT": 0.0,
+        "Gr3_GI": 0.0,
+        "Gr3_PPE": 0.0
+      },
+      "M1_prior_IIV_no_fit": {
+        "ORR": 58.08,
+        "Gr3_HTN": 9.62,
+        "Gr3_ALT": 3.44,
+        "Gr3_GI": 4.22,
+        "Gr3_PPE": 4.92
+      },
+      "M2_CM9ER_calibrated_OOS": {
+        "ORR": 58.08,
+        "Gr3_HTN": 12.6,
+        "Gr3_ALT": 4.82,
+        "Gr3_GI": 7.08,
+        "Gr3_PPE": 4.92
+      }
+    },
+    "proper_scoring_rules": {
+      "M0_homogeneous_v85": {
+        "CheckMate_9ER_train": {
+          "expected_brier": 0.1218,
+          "cross_entropy_logloss": 0.707,
+          "mae_pct_pts": 5.93
+        },
+        "KEYNOTE_426_OOS": {
+          "expected_brier": 0.1448,
+          "cross_entropy_logloss": 1.0506,
+          "mae_pct_pts": 9.5
+        },
+        "CLEAR_OOS": {
+          "expected_brier": 0.2406,
+          "cross_entropy_logloss": 0.8003,
+          "mae_pct_pts": 18.59
+        }
+      },
+      "M1_prior_IIV_no_fit": {
+        "CheckMate_9ER_train": {
+          "expected_brier": 0.1183,
+          "cross_entropy_logloss": 0.3848,
+          "mae_pct_pts": 2.45
+        },
+        "KEYNOTE_426_OOS": {
+          "expected_brier": 0.1376,
+          "cross_entropy_logloss": 0.4559,
+          "mae_pct_pts": 5.72
+        },
+        "CLEAR_OOS": {
+          "expected_brier": 0.2274,
+          "cross_entropy_logloss": 0.6787,
+          "mae_pct_pts": 15.45
+        }
+      },
+      "M2_CM9ER_calibrated_OOS": {
+        "CheckMate_9ER_train": {
+          "expected_brier": 0.1178,
+          "cross_entropy_logloss": 0.3808,
+          "mae_pct_pts": 0.78
+        },
+        "KEYNOTE_426_OOS": {
+          "expected_brier": 0.1353,
+          "cross_entropy_logloss": 0.4388,
+          "mae_pct_pts": 4.28
+        },
+        "CLEAR_OOS": {
+          "expected_brier": 0.2225,
+          "cross_entropy_logloss": 0.6536,
+          "mae_pct_pts": 13.96
+        }
+      }
+    },
+    "mean_oos_logloss": {
+      "M0_homogeneous_v85": 0.9254,
+      "M1_prior_IIV_no_fit": 0.5673,
+      "M2_CM9ER_calibrated_OOS": 0.5462
+    },
+    "blind_oos_winner": "M2_CM9ER_calibrated_OOS",
+    "m2_fit_multipliers_train_only": {
+      "s_alt": 1.8,
+      "s_gi": 1.15,
+      "bp_rescue_shift_mmHg": -3.5
+    },
+    "scientific_insight": "Blind out-of-sample winner across KEYNOTE-426 & CLEAR (lowest Log-Loss): M2_CM9ER_calibrated_OOS. Adding realistic log-normal PD IIV + imperfect antihypertensive response (M1, ZERO trial fitting!) captures heavy-tailed toxicity incidence that deterministic homogeneous slopes (M0) systematically miss."
+  },
+  "experiment_eig": {
+    "parameter_space": [
+      "fu_A",
+      "R_bp",
+      "fm_3A4",
+      "k_kill_tki",
+      "EC50_ALT"
+    ],
+    "method": "D-optimal Expected Information Gain: 0.5 * log det(I + SNR * J^T J)",
+    "ranking": [
+      {
+        "assay": "Equilibrium dialysis fu_A + blood/plasma R_bp",
+        "cost_tier": "Low (in vitro, 1 wk)",
+        "resolves_parameters": "fu_A, R_bp",
+        "eig_nats": 1.28,
+        "eig_bits": 1.847,
+        "variance_reduction_pct": 40.1
+      },
+      {
+        "assay": "Human hepatocyte CL_int + Ketoconazole/Rifampin DDI",
+        "cost_tier": "Medium (in vitro/Ph1)",
+        "resolves_parameters": "fm_3A4, fu_A",
+        "eig_nats": 1.003,
+        "eig_bits": 1.447,
+        "variance_reduction_pct": 33.1
+      },
+      {
+        "assay": "Longitudinal ctDNA clonal tracking (d0/d28/d56/d112)",
+        "cost_tier": "High (Ph1b/Ph2)",
+        "resolves_parameters": "k_kill_tki",
+        "eig_nats": 0.824,
+        "eig_bits": 1.188,
+        "variance_reduction_pct": 28.1
+      },
+      {
+        "assay": "Serial ALT/BILI + plasma IL-6 cytokine panel",
+        "cost_tier": "Low (routine lab)",
+        "resolves_parameters": "EC50_ALT, CYP phenoconv.",
+        "eig_nats": 0.804,
+        "eig_bits": 1.16,
+        "variance_reduction_pct": 27.5
+      },
+      {
+        "assay": "24h ambulatory BP + early renal KIM-1 assay",
+        "cost_tier": "Low-Med (Ph1 clinic)",
+        "resolves_parameters": "HYP-005 HTN",
+        "eig_nats": 0.233,
+        "eig_bits": 0.336,
+        "variance_reduction_pct": 8.9
+      }
+    ],
+    "note": "Heuristic structural information-gain ranking grounded in v8.4 profile-likelihood gaps (flat fu_A, one-sided k_kill_tki & EC50_ALT). Helps researchers prioritize bench assays before adding further ODE complexity."
+  },
+  "results_hash": "4cda781945d992bb35813a140da6e714fba407ef831ffff9780b7299a9fc54cb"
+}
