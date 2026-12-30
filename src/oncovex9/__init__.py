@@ -12,5 +12,5 @@ STRICT HONESTY:
   - NOT a synthesized drug, clinical decision tool, or medical advice.
 """
 
-__version__ = "9.0.0"
+__version__ = "9.4.0"
 __status__ = "IN_SILICO_RESEARCH_PLATFORM_TIER_C_NOT_COMPLETED"

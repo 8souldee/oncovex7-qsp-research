@@ -25,14 +25,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="ONCOVEX-9 v9.0.0 Responsible QSP + Quantum-Inspired Sandbox CLI")
+    parser = argparse.ArgumentParser(description="ONCOVEX-9 v9.4.0 Responsible QSP + Quantum-Inspired Sandbox CLI")
     parser.add_argument("--run-all", action="store_true", help="Run full ONCOVEX-9 verification, QAOA/SQA & 6 sandboxes")
     parser.add_argument("--phase05", action="store_true", help="Run Phase 0.5 ICH M3(R2) microdose & Pre-IND bridge")
     parser.add_argument("--ultra11", action="store_true", help="Run Ultra 1.1 (SQA 66-state showdown, BOIN, ADA & exact QASM)")
     parser.add_argument("--phase21", action="store_true", help="Run Phase 2.1 randomized 3-arm Project Optimus trial")
+    parser.add_argument("--v94", action="store_true", help="Run v9.4 real FDA multi-molecule DDI LODO-CV, Bayesian fm_3A4 & C5-E16 66-state promotion")
     parser.add_argument("--verify", action="store_true", help="Run T1 zero-drug homeostasis & T4 fair FDA DDI checks")
     parser.add_argument("--qaoa", action="store_true", help="Run exact 8-qubit QAOA statevector simulation (CPU)")
-    parser.add_argument("--status", action="store_true", help="Print sealed ONCOVEX-9 v9.0.0 summary")
+    parser.add_argument("--status", action="store_true", help="Print sealed ONCOVEX-9 summary")
     args = parser.parse_args()
 
     if args.run_all:
@@ -43,6 +44,8 @@ def main() -> None:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "run_ultra11.py")], check=True)
     elif args.phase21:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "run_phase21.py")], check=True)
+    elif args.v94:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "run_v94_external.py")], check=True)
     elif args.verify:
         from oncovex9.engine_v9 import verify_t1_zero_drug_homeostasis, verify_t4_fair_fda_ddi
         print(json.dumps({"T1": verify_t1_zero_drug_homeostasis(), "T4": verify_t4_fair_fda_ddi()}, indent=2))
@@ -64,6 +67,14 @@ def main() -> None:
         print(f"QAOA 8-Qubit (CPU sim): GS={q['ground_state']['bitstring']} ({q['amplification_factor_x']}x vs uniform) | OpenQASM 3.0 exported")
         print(f"Responsibility Ledger: {lg['passed']}/{lg['total']} PASSED")
         print(f"SHA-256: {d['results_hash']}")
+        p94 = ROOT / "results" / "oncovex9_v94_external.json"
+        if p94.exists():
+            d94 = json.loads(p94.read_text(encoding="utf-8"))
+            mm = d94["fda_lodo_cv_ddi"]["model_metrics"]["mechanistic_per_drug_cyp3a4"]
+            cp = d94["cloud_champion_promotion"]
+            print(f"v9.4 FDA LODO-CV: {mm['within_2fold_count']}/{mm['n_studies']} within 2x (AAFE {mm['aafe']}, log-RMSE {mm['log_rmse']})")
+            print(f"v9.4 Cloud Champion: {cp['champion_id']} zero-leak PASS={cp['promoted_zero_leak_pass']} | DDI keto={cp['ddi_resilience_66state_ode']['ketoconazole_aucr']}x rif={cp['ddi_resilience_66state_ode']['rifampin_aucr']}x")
+            print(f"v9.4 SHA-256: {d94['results_hash']}")
 
 
 if __name__ == "__main__":

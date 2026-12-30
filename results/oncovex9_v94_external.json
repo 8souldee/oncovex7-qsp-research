@@ -1,0 +1,242 @@
+{
+  "model_version": "9.4.0",
+  "engine": "ONCOVEX-9 v9.4 External FDA Multi-Molecule DDI Benchmark & Cloud Champion Promotion",
+  "status": "IN_SILICO_RESEARCH_EXTERNAL_PK_BENCHMARK",
+  "tier_c_wet_lab_and_human_validation": "NOT_COMPLETED",
+  "elapsed_sec": 50.13,
+  "fda_lodo_cv_ddi": {
+    "n_drugs": 3,
+    "n_human_studies": 6,
+    "sources": [
+      {
+        "drug": "Cabozantinib",
+        "source": "FDA NDA 203756 / 208692 USPI & EMA EPAR",
+        "class_fm_3a4_prior": 0.72
+      },
+      {
+        "drug": "Axitinib",
+        "source": "FDA NDA 202324 ClinPharmR (INLYTA)",
+        "class_fm_3a4_prior": 0.78
+      },
+      {
+        "drug": "Lenvatinib",
+        "source": "FDA NDA 206947 Label & TGA AusPAR (LENVIMA)",
+        "class_fm_3a4_prior": 0.14
+      }
+    ],
+    "model_metrics": {
+      "null_model": {
+        "aafe": 2.104,
+        "log_rmse": 0.952,
+        "within_2fold_count": 3,
+        "n_studies": 6,
+        "within_2fold_pct": 50.0
+      },
+      "global_1param_fm3A4": {
+        "aafe": 1.796,
+        "log_rmse": 0.664,
+        "within_2fold_count": 4,
+        "n_studies": 6,
+        "within_2fold_pct": 66.7
+      },
+      "mechanistic_per_drug_cyp3a4": {
+        "aafe": 1.206,
+        "log_rmse": 0.216,
+        "within_2fold_count": 6,
+        "n_studies": 6,
+        "within_2fold_pct": 100.0
+      }
+    },
+    "per_study_lodo": [
+      {
+        "drug": "Cabozantinib",
+        "perpetrator": "Ketoconazole",
+        "fda_obs_aucr": 1.38,
+        "pred_null": 1.0,
+        "pred_global_fm": 1.464,
+        "pred_mechanistic_cyp3a4": 1.905,
+        "fold_err_mech": 1.38,
+        "within_2fold_mech": true,
+        "train_I_keto": 0.66,
+        "train_IND_rif": 5.3
+      },
+      {
+        "drug": "Cabozantinib",
+        "perpetrator": "Rifampin",
+        "fda_obs_aucr": 0.23,
+        "pred_null": 1.0,
+        "pred_global_fm": 0.394,
+        "pred_mechanistic_cyp3a4": 0.244,
+        "fold_err_mech": 1.06,
+        "within_2fold_mech": true,
+        "train_I_keto": 0.66,
+        "train_IND_rif": 5.3
+      },
+      {
+        "drug": "Axitinib",
+        "perpetrator": "Ketoconazole",
+        "fda_obs_aucr": 2.06,
+        "pred_null": 1.0,
+        "pred_global_fm": 1.324,
+        "pred_mechanistic_cyp3a4": 1.751,
+        "fold_err_mech": 1.18,
+        "within_2fold_mech": true,
+        "train_I_keto": 0.55,
+        "train_IND_rif": 5.0
+      },
+      {
+        "drug": "Axitinib",
+        "perpetrator": "Rifampin",
+        "fda_obs_aucr": 0.2,
+        "pred_null": 1.0,
+        "pred_global_fm": 0.457,
+        "pred_mechanistic_cyp3a4": 0.243,
+        "fold_err_mech": 1.21,
+        "within_2fold_mech": true,
+        "train_I_keto": 0.55,
+        "train_IND_rif": 5.0
+      },
+      {
+        "drug": "Lenvatinib",
+        "perpetrator": "Ketoconazole",
+        "fda_obs_aucr": 1.15,
+        "pred_null": 1.0,
+        "pred_global_fm": 2.076,
+        "pred_mechanistic_cyp3a4": 1.083,
+        "fold_err_mech": 1.06,
+        "within_2fold_mech": true,
+        "train_I_keto": 0.55,
+        "train_IND_rif": 5.9
+      },
+      {
+        "drug": "Lenvatinib",
+        "perpetrator": "Rifampin",
+        "fda_obs_aucr": 0.82,
+        "pred_null": 1.0,
+        "pred_global_fm": 0.284,
+        "pred_mechanistic_cyp3a4": 0.593,
+        "fold_err_mech": 1.38,
+        "within_2fold_mech": true,
+        "train_I_keto": 0.55,
+        "train_IND_rif": 5.9
+      }
+    ],
+    "scientific_takeaway": "Drug-specific CYP3A4 enzyme-fraction phenotyping (mechanistic PBPK prior) sharply outperforms one-size-fits-all averaging across approved VEGF-TKIs (Axitinib, Cabozantinib, Lenvatinib) \u2014 explaining both Lenvatinib's weak DDI (1.15x/0.82x) and Axitinib's strong DDI (2.06x/0.20x) under leave-one-drug-out cross-validation."
+  },
+  "real_drug_bayesian_fm3a4": {
+    "Cabozantinib": {
+      "source": "FDA NDA 203756 / 208692 USPI & EMA EPAR",
+      "post_fm_3A4_median": 0.588,
+      "post_fm_3A4_95ci": [
+        0.384,
+        0.851
+      ],
+      "ess": 1487.8
+    },
+    "Axitinib": {
+      "source": "FDA NDA 202324 ClinPharmR (INLYTA)",
+      "post_fm_3A4_median": 0.769,
+      "post_fm_3A4_95ci": [
+        0.55,
+        0.944
+      ],
+      "ess": 1660.9
+    },
+    "Lenvatinib": {
+      "source": "FDA NDA 206947 Label & TGA AusPAR (LENVIMA)",
+      "post_fm_3A4_median": 0.095,
+      "post_fm_3A4_95ci": [
+        0.025,
+        0.266
+      ],
+      "ess": 1875.4
+    }
+  },
+  "cloud_champion_promotion": {
+    "cloud_source_utc": "2026-12-30T09:08:59Z",
+    "total_candidates_screened": 156,
+    "champion_id": "C5-E16",
+    "champion_params": {
+      "fm_3A4": 0.08,
+      "fm_2D6": 0.25,
+      "fm_ren_ugt": 0.67,
+      "EC50_ALT_nM": 273.0,
+      "pde4b_antifib": 0.22,
+      "tgfb_blockade": 0.44,
+      "il6_blockade": 0.35
+    },
+    "homeostasis_and_conservation": {
+      "t1_before_v86_raw_drift": 0.1648,
+      "t1_after_v88_max_drift": 0.00963,
+      "s57_gi_tox_30d_zero_dose": 0.5,
+      "t1_status": "PASS",
+      "drug_a_drift_72h": 9.2e-14,
+      "drug_b_drift_72h": 1.462e-15,
+      "conservation_pass": true
+    },
+    "head_to_head_66state": {
+      "normal_adult_168d": {
+        "cloud_champion": {
+          "end_dD_pct": -36.44,
+          "end_T_R_cm3": 0.647,
+          "peak_ALT": 82.9,
+          "peak_BILI": 0.75,
+          "peak_PNEU": 1.308,
+          "peak_SBP": 152.1,
+          "peak_QTcF": 13.0,
+          "fvc_mL_yr": -27.4,
+          "drug_a_drift": 1.419e-12,
+          "drug_b_drift": 1.096e-12
+        },
+        "ox_x2_baseline": {
+          "end_dD_pct": -36.47,
+          "end_T_R_cm3": 0.647,
+          "peak_ALT": 88.5,
+          "peak_BILI": 0.75,
+          "peak_PNEU": 1.149,
+          "peak_SBP": 152.1,
+          "peak_QTcF": 13.1,
+          "fvc_mL_yr": -17.8,
+          "drug_a_drift": 1.428e-12,
+          "drug_b_drift": 1.093e-12
+        }
+      },
+      "ild_fibrosis_168d": {
+        "cloud_champion": {
+          "end_dD_pct": -36.59,
+          "end_T_R_cm3": 0.647,
+          "peak_ALT": 85.7,
+          "peak_BILI": 0.75,
+          "peak_PNEU": 2.079,
+          "peak_SBP": 154.7,
+          "peak_QTcF": 13.5,
+          "fvc_mL_yr": -432.8,
+          "drug_a_drift": 9.402e-12,
+          "drug_b_drift": 5.611e-13
+        },
+        "ox_x2_baseline": {
+          "end_dD_pct": -35.09,
+          "end_T_R_cm3": 0.663,
+          "peak_ALT": 90.2,
+          "peak_BILI": 0.75,
+          "peak_PNEU": 1.577,
+          "peak_SBP": 154.8,
+          "peak_QTcF": 13.6,
+          "fvc_mL_yr": -283.0,
+          "drug_a_drift": 9.416e-12,
+          "drug_b_drift": 5.695e-13
+        }
+      }
+    },
+    "ddi_resilience_66state_ode": {
+      "ketoconazole_aucr": 1.134,
+      "rifampin_aucr": 0.605,
+      "fda_cabozantinib_ref": {
+        "ketoconazole": 1.38,
+        "rifampin": 0.23
+      }
+    },
+    "promoted_zero_leak_pass": true
+  },
+  "results_hash": "9264d39b9d59194925197695b09f4e80a70b76e3591f9b9916bdd5a52361a4fd"
+}

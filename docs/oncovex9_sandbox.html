@@ -172,6 +172,7 @@
     <button class="tab" data-tab="p05">07 · Phase 0.5 Bridge</button>
     <button class="tab" data-tab="u11">08 · Ultra 1.1</button>
     <button class="tab" data-tab="p21">09 · Phase 2.1</button>
+    <button class="tab" data-tab="v94">10 · v9.4 External</button>
   </nav>
 
   <!-- TAB 1: Overdose & Rescue -->
@@ -417,9 +418,44 @@
     </div>
   </section>
 
+  <!-- TAB 10: v9.4 External FDA DDI & Cloud Champion -->
+  <section class="pane" id="pane-v94">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>v9.4 · Real FDA Multi-Molecule DDI (<code>LODO-CV</code>)</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">Leave-One-Drug-Out CV across 6 verbatim FDA/TGA human DDI studies: Cabozantinib (NDA 203756/208692), Axitinib (NDA 202324), and Lenvatinib (NDA 206947 / AusPAR).</p>
+        <table id="v94-lodo-table" style="margin-bottom:14px;">
+          <thead><tr><th>Model</th><th>AAFE</th><th>log-RMSE</th><th>≤2× FDA</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="kpi-label" style="margin-bottom:6px;">Real-Data Bayesian SIR <code>fm_3A4</code> (N=10,000, zero synthetic noise)</div>
+        <table id="v94-bayes-table">
+          <thead><tr><th>Approved Drug</th><th>Posterior Median</th><th>95% CI</th><th>ESS</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Cloud Champion (<code>C5-E16</code>) 66-State Promotion</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">Promoted from automated daily 46-state cloud screen (156 candidates, <code>2026-12-30</code>) into zero-leak exposure-gated <code>v8.8</code> 66-state ODE (<code>T1: 0.1648 → 0.00963 PASS</code>).</p>
+        <p class="mono" style="font-size:11px;padding:8px 10px;border:1px solid #fff;background:#111;margin-top:0;">
+          FALSIFICATION CATCH: <strong>C5-E16 lowers ALT but worsens ILD lung safety</strong> once exposure-gated (<code>PNEU 2.079 vs 1.577</code>, <code>FVC −432.8 vs −283.0 mL/yr</code>).
+        </p>
+        <table id="v94-champ-table" style="margin-bottom:14px;">
+          <thead><tr><th>Cohort / Profile</th><th>ΔD %</th><th>ALT</th><th>PNEU</th><th>FVC mL/yr</th><th>Drift A</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="grid g3">
+          <div class="card" style="padding:10px;"><div class="kpi-label">Keto AUCR</div><div class="kpi-val">1.134×</div><div class="kpi-sub">ref Cabo 1.38×</div></div>
+          <div class="card" style="padding:10px;"><div class="kpi-label">Rif AUCR</div><div class="kpi-val">0.605×</div><div class="kpi-sub">ref Cabo 0.23×</div></div>
+          <div class="card" style="padding:10px;"><div class="kpi-label">Tier C Lab</div><div class="kpi-val">OPEN</div><div class="kpi-sub">NOT_COMPLETED</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <span>ONCOVEX-9 v9.3.0 (Phase 2.1) · Independent Student Researcher (8souldee) + AI (Google Antigravity) · MIT</span>
-    <span>p2.1: 0bb15ef7…122d · u1.1: a10e697f…36fd · p0.5: b8d9a8dc…b5bf</span>
+    <span>ONCOVEX-9 v9.4.0 (FDA LODO-CV) · Independent Student Researcher (8souldee) + AI (Google Antigravity) · MIT</span>
+    <span>v9.4: 9264d39b…a4fd · p2.1: 0bb15ef7…122d · u1.1: a10e697f…36fd</span>
   </footer>
 </div>
 
@@ -775,6 +811,32 @@ document.querySelector("#p21-arms-table tbody").innerHTML = P21_ARMS.map((r, i) 
 ).join("");
 document.querySelector("#p21-sg-table tbody").innerHTML = P21_SG.map(r =>
   `<tr><td>${r.g}</td><td>${r.a}</td><td><strong>${r.b}</strong></td><td>${r.c}</td><td>${r.da}</td></tr>`
+).join("");
+// Tab 10: v9.4 External FDA DDI & Cloud Champion (exact sealed v9.4.0 values)
+const V94_LODO = [
+  {m:"Null (AUCR = 1.0)", aafe:"2.104", rmse:"0.952", ok:"3/6 (50.0%)", cls:"pill-warn"},
+  {m:"Global 1-param fm_3A4", aafe:"1.796", rmse:"0.664", ok:"4/6 (66.7%)", cls:"pill-warn"},
+  {m:"Mechanistic per-drug CYP3A4 ★", aafe:"1.206", rmse:"0.216", ok:"6/6 (100.0%)", cls:"pill-pass"}
+];
+const V94_BAYES = [
+  {d:"Cabozantinib (NDA 203756)", med:"0.588", ci:"[0.384, 0.851]", ess:"1,487.8"},
+  {d:"Axitinib (NDA 202324)", med:"0.769", ci:"[0.550, 0.944]", ess:"1,660.9"},
+  {d:"Lenvatinib (NDA 206947)", med:"0.095", ci:"[0.025, 0.266]", ess:"1,875.4"}
+];
+const V94_CHAMP = [
+  {c:"Normal · C5-E16", dd:"−36.44", alt:"82.9", pneu:"1.308", fvc:"−27.4", da:"1.42e-12"},
+  {c:"Normal · OX-X2", dd:"−36.47", alt:"88.5", pneu:"1.149", fvc:"−17.8", da:"1.43e-12"},
+  {c:"ILD · C5-E16", dd:"−36.59", alt:"85.7", pneu:"2.079", fvc:"−432.8", da:"9.40e-12"},
+  {c:"ILD · OX-X2", dd:"−35.09", alt:"90.2", pneu:"1.577", fvc:"−283.0", da:"9.42e-12"}
+];
+document.querySelector("#v94-lodo-table tbody").innerHTML = V94_LODO.map((r, i) =>
+  `<tr><td>${i===2?'<strong>'+r.m+'</strong>':r.m}</td><td>${r.aafe}</td><td>${r.rmse}</td><td><span class="${r.cls}">${r.ok}</span></td></tr>`
+).join("");
+document.querySelector("#v94-bayes-table tbody").innerHTML = V94_BAYES.map(r =>
+  `<tr><td>${r.d}</td><td><strong>${r.med}</strong></td><td>${r.ci}</td><td>${r.ess}</td></tr>`
+).join("");
+document.querySelector("#v94-champ-table tbody").innerHTML = V94_CHAMP.map(r =>
+  `<tr><td>${r.c}</td><td>${r.dd}</td><td>${r.alt}</td><td>${r.pneu}</td><td>${r.fvc}</td><td>${r.da}</td></tr>`
 ).join("");
 </script>
 </body>
