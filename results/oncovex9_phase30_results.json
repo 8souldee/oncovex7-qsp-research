@@ -1,0 +1,928 @@
+{
+  "model_version": "ONCOVEX-9-v9.4.0-Phase3.0-Upgrade",
+  "status": "IN_SILICO_RESEARCH_UPGRADE_NOT_CLINICAL_PROOF",
+  "tier_c_wet_lab_and_human_validation": "NOT_COMPLETED",
+  "frozen_efficacy_parameters_unchanged": true,
+  "move1_c5_e16_66state_crucible": {
+    "duration_days_stress": 168,
+    "duration_days_od2x": 84,
+    "c5_e16_passes_tgfb_floor_0.40": true,
+    "c5_e16_verdict": "PASSES_66STATE_CRUCIBLE",
+    "max_molar_drift_A": 6.694e-10,
+    "summary": {
+      "legacy": {
+        "safe_count": 3,
+        "total_worlds": 6,
+        "orr_count": 5,
+        "mean_end_dD_pct": -34.16,
+        "mean_peak_ALT": 214.6,
+        "mean_peak_PNEU": 2.284,
+        "mean_peak_GI": 1.28,
+        "min_TGFB_worst": 0.904,
+        "mean_FVC_mL_yr": -208.5,
+        "od2x_ALT": null,
+        "od2x_PNEU": null,
+        "od2x_min_TGFB": null
+      },
+      "x2": {
+        "safe_count": 6,
+        "total_worlds": 6,
+        "orr_count": 6,
+        "mean_end_dD_pct": -36.57,
+        "mean_peak_ALT": 93.0,
+        "mean_peak_PNEU": 1.228,
+        "mean_peak_GI": 1.53,
+        "min_TGFB_worst": 0.712,
+        "mean_FVC_mL_yr": -55.0,
+        "od2x_ALT": 139.5,
+        "od2x_PNEU": 1.43,
+        "od2x_min_TGFB": 0.726
+      },
+      "u11": {
+        "safe_count": 6,
+        "total_worlds": 6,
+        "orr_count": 5,
+        "mean_end_dD_pct": -34.69,
+        "mean_peak_ALT": 77.0,
+        "mean_peak_PNEU": 1.103,
+        "mean_peak_GI": 1.46,
+        "min_TGFB_worst": 0.557,
+        "mean_FVC_mL_yr": -53.0,
+        "od2x_ALT": 111.4,
+        "od2x_PNEU": 1.214,
+        "od2x_min_TGFB": 0.568
+      },
+      "c5_e16": {
+        "safe_count": 6,
+        "total_worlds": 6,
+        "orr_count": 6,
+        "mean_end_dD_pct": -35.62,
+        "mean_peak_ALT": 82.4,
+        "mean_peak_PNEU": 1.491,
+        "mean_peak_GI": 1.34,
+        "min_TGFB_worst": 0.478,
+        "mean_FVC_mL_yr": -113.3,
+        "od2x_ALT": 118.2,
+        "od2x_PNEU": 1.518,
+        "od2x_min_TGFB": 0.49
+      }
+    },
+    "stress_records": [
+      {
+        "drug": "legacy",
+        "world": "Healthy_NM_70kg",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -35.69,
+        "is_ORR": true,
+        "peak_ALT": 118.6,
+        "peak_PNEU": 1.578,
+        "peak_SBP": 149.3,
+        "peak_GI": 1.25,
+        "min_TGFB": 0.907,
+        "fvc_change_mL_yr": -36.7,
+        "hold_days": 0,
+        "molar_drift_A": 1.706e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "legacy",
+        "world": "TB_Rifampin_Adult",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -22.66,
+        "is_ORR": false,
+        "peak_ALT": 55.2,
+        "peak_PNEU": 1.319,
+        "peak_SBP": 135.4,
+        "peak_GI": 1.05,
+        "min_TGFB": 0.936,
+        "fvc_change_mL_yr": -35.7,
+        "hold_days": 0,
+        "molar_drift_A": 9.683e-13,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "legacy",
+        "world": "Strong_Azole_Fungal",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -38.58,
+        "is_ORR": true,
+        "peak_ALT": 673.9,
+        "peak_PNEU": 3.123,
+        "peak_SBP": 171.2,
+        "peak_GI": 1.48,
+        "min_TGFB": 0.905,
+        "fvc_change_mL_yr": -150.3,
+        "hold_days": 0,
+        "molar_drift_A": 4.533e-11,
+        "safe_all_organs": false
+      },
+      {
+        "drug": "legacy",
+        "world": "Frail_48kg_ILD",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -35.64,
+        "is_ORR": true,
+        "peak_ALT": 148.6,
+        "peak_PNEU": 3.052,
+        "peak_SBP": 154.1,
+        "peak_GI": 1.28,
+        "min_TGFB": 1.0,
+        "fvc_change_mL_yr": -503.5,
+        "hold_days": 0,
+        "molar_drift_A": 4.024e-10,
+        "safe_all_organs": false
+      },
+      {
+        "drug": "legacy",
+        "world": "Dual_ILD_Plus_CKD4",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -35.03,
+        "is_ORR": true,
+        "peak_ALT": 128.8,
+        "peak_PNEU": 2.73,
+        "peak_SBP": 151.2,
+        "peak_GI": 1.24,
+        "min_TGFB": 1.0,
+        "fvc_change_mL_yr": -471.7,
+        "hold_days": 0,
+        "molar_drift_A": 4.258e-11,
+        "safe_all_organs": false
+      },
+      {
+        "drug": "legacy",
+        "world": "CYP2D6_PM_High_IL6",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.39,
+        "is_ORR": true,
+        "peak_ALT": 162.6,
+        "peak_PNEU": 1.903,
+        "peak_SBP": 156.4,
+        "peak_GI": 1.36,
+        "min_TGFB": 0.904,
+        "fvc_change_mL_yr": -53.1,
+        "hold_days": 0,
+        "molar_drift_A": 2.708e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "x2",
+        "world": "Healthy_NM_70kg",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -36.39,
+        "is_ORR": true,
+        "peak_ALT": 87.6,
+        "peak_PNEU": 1.043,
+        "peak_SBP": 148.0,
+        "peak_GI": 1.51,
+        "min_TGFB": 0.714,
+        "fvc_change_mL_yr": -13.8,
+        "hold_days": 0,
+        "molar_drift_A": 1.417e-12,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "x2",
+        "world": "TB_Rifampin_Adult",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -33.7,
+        "is_ORR": true,
+        "peak_ALT": 70.2,
+        "peak_PNEU": 0.996,
+        "peak_SBP": 144.0,
+        "peak_GI": 1.4,
+        "min_TGFB": 0.72,
+        "fvc_change_mL_yr": -13.6,
+        "hold_days": 0,
+        "molar_drift_A": 1.113e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "x2",
+        "world": "Strong_Azole_Fungal",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.76,
+        "is_ORR": true,
+        "peak_ALT": 105.9,
+        "peak_PNEU": 1.126,
+        "peak_SBP": 151.6,
+        "peak_GI": 1.59,
+        "min_TGFB": 0.712,
+        "fvc_change_mL_yr": -14.0,
+        "hold_days": 0,
+        "molar_drift_A": 6.318e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "x2",
+        "world": "Frail_48kg_ILD",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.66,
+        "is_ORR": true,
+        "peak_ALT": 105.4,
+        "peak_PNEU": 1.632,
+        "peak_SBP": 151.4,
+        "peak_GI": 1.58,
+        "min_TGFB": 0.715,
+        "fvc_change_mL_yr": -142.5,
+        "hold_days": 0,
+        "molar_drift_A": 5.115e-10,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "x2",
+        "world": "Dual_ILD_Plus_CKD4",
+        "dose_mg": 52.0,
+        "end_d_change_pct": -36.44,
+        "is_ORR": true,
+        "peak_ALT": 87.2,
+        "peak_PNEU": 1.47,
+        "peak_SBP": 148.0,
+        "peak_GI": 1.52,
+        "min_TGFB": 0.714,
+        "fvc_change_mL_yr": -132.3,
+        "hold_days": 0,
+        "molar_drift_A": 1.319e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "x2",
+        "world": "CYP2D6_PM_High_IL6",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.5,
+        "is_ORR": true,
+        "peak_ALT": 101.6,
+        "peak_PNEU": 1.099,
+        "peak_SBP": 150.7,
+        "peak_GI": 1.57,
+        "min_TGFB": 0.712,
+        "fvc_change_mL_yr": -13.9,
+        "hold_days": 0,
+        "molar_drift_A": 1.199e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "u11",
+        "world": "Healthy_NM_70kg",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -35.45,
+        "is_ORR": true,
+        "peak_ALT": 73.8,
+        "peak_PNEU": 0.964,
+        "peak_SBP": 146.3,
+        "peak_GI": 1.47,
+        "min_TGFB": 0.559,
+        "fvc_change_mL_yr": -13.7,
+        "hold_days": 0,
+        "molar_drift_A": 1.537e-12,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "u11",
+        "world": "TB_Rifampin_Adult",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -25.97,
+        "is_ORR": false,
+        "peak_ALT": 53.4,
+        "peak_PNEU": 0.864,
+        "peak_SBP": 136.7,
+        "peak_GI": 1.19,
+        "min_TGFB": 0.575,
+        "fvc_change_mL_yr": -13.4,
+        "hold_days": 0,
+        "molar_drift_A": 1.776e-13,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "u11",
+        "world": "Strong_Azole_Fungal",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.34,
+        "is_ORR": true,
+        "peak_ALT": 90.3,
+        "peak_PNEU": 1.029,
+        "peak_SBP": 150.2,
+        "peak_GI": 1.56,
+        "min_TGFB": 0.557,
+        "fvc_change_mL_yr": -13.8,
+        "hold_days": 0,
+        "molar_drift_A": 3.59e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "u11",
+        "world": "Frail_48kg_ILD",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -36.93,
+        "is_ORR": true,
+        "peak_ALT": 86.5,
+        "peak_PNEU": 1.423,
+        "peak_SBP": 149.3,
+        "peak_GI": 1.54,
+        "min_TGFB": 0.557,
+        "fvc_change_mL_yr": -132.5,
+        "hold_days": 0,
+        "molar_drift_A": 6.694e-10,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "u11",
+        "world": "Dual_ILD_Plus_CKD4",
+        "dose_mg": 52.0,
+        "end_d_change_pct": -35.79,
+        "is_ORR": true,
+        "peak_ALT": 75.0,
+        "peak_PNEU": 1.347,
+        "peak_SBP": 146.9,
+        "peak_GI": 1.48,
+        "min_TGFB": 0.559,
+        "fvc_change_mL_yr": -130.7,
+        "hold_days": 0,
+        "molar_drift_A": 1.039e-10,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "u11",
+        "world": "CYP2D6_PM_High_IL6",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -36.65,
+        "is_ORR": true,
+        "peak_ALT": 82.7,
+        "peak_PNEU": 0.99,
+        "peak_SBP": 148.5,
+        "peak_GI": 1.52,
+        "min_TGFB": 0.558,
+        "fvc_change_mL_yr": -13.7,
+        "hold_days": 0,
+        "molar_drift_A": 1.027e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "c5_e16",
+        "world": "Healthy_NM_70kg",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -35.71,
+        "is_ORR": true,
+        "peak_ALT": 77.1,
+        "peak_PNEU": 1.228,
+        "peak_SBP": 146.8,
+        "peak_GI": 1.32,
+        "min_TGFB": 0.478,
+        "fvc_change_mL_yr": -25.0,
+        "hold_days": 0,
+        "molar_drift_A": 3.193e-12,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "c5_e16",
+        "world": "TB_Rifampin_Adult",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -30.04,
+        "is_ORR": true,
+        "peak_ALT": 58.6,
+        "peak_PNEU": 1.143,
+        "peak_SBP": 140.3,
+        "peak_GI": 1.15,
+        "min_TGFB": 0.482,
+        "fvc_change_mL_yr": -24.6,
+        "hold_days": 0,
+        "molar_drift_A": 8.595e-13,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "c5_e16",
+        "world": "Strong_Azole_Fungal",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.54,
+        "is_ORR": true,
+        "peak_ALT": 95.5,
+        "peak_PNEU": 1.31,
+        "peak_SBP": 150.8,
+        "peak_GI": 1.42,
+        "min_TGFB": 0.479,
+        "fvc_change_mL_yr": -25.4,
+        "hold_days": 0,
+        "molar_drift_A": 3.771e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "c5_e16",
+        "world": "Frail_48kg_ILD",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.16,
+        "is_ORR": true,
+        "peak_ALT": 91.5,
+        "peak_PNEU": 2.049,
+        "peak_SBP": 149.9,
+        "peak_GI": 1.4,
+        "min_TGFB": 0.54,
+        "fvc_change_mL_yr": -299.1,
+        "hold_days": 0,
+        "molar_drift_A": 6.397e-10,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "c5_e16",
+        "world": "Dual_ILD_Plus_CKD4",
+        "dose_mg": 52.0,
+        "end_d_change_pct": -35.81,
+        "is_ORR": true,
+        "peak_ALT": 76.9,
+        "peak_PNEU": 1.915,
+        "peak_SBP": 146.9,
+        "peak_GI": 1.33,
+        "min_TGFB": 0.537,
+        "fvc_change_mL_yr": -280.5,
+        "hold_days": 0,
+        "molar_drift_A": 1.905e-11,
+        "safe_all_organs": true
+      },
+      {
+        "drug": "c5_e16",
+        "world": "CYP2D6_PM_High_IL6",
+        "dose_mg": 80.0,
+        "end_d_change_pct": -37.47,
+        "is_ORR": true,
+        "peak_ALT": 94.6,
+        "peak_PNEU": 1.299,
+        "peak_SBP": 150.6,
+        "peak_GI": 1.41,
+        "min_TGFB": 0.478,
+        "fvc_change_mL_yr": -25.3,
+        "hold_days": 0,
+        "molar_drift_A": 4.76e-12,
+        "safe_all_organs": true
+      }
+    ],
+    "od2x_records": {
+      "x2": {
+        "drug": "x2",
+        "world": "OD_2x_NoRescue",
+        "dose_mg": 160.0,
+        "end_d_change_pct": -23.73,
+        "is_ORR": false,
+        "peak_ALT": 139.5,
+        "peak_PNEU": 1.43,
+        "peak_SBP": 158.1,
+        "peak_GI": 1.66,
+        "min_TGFB": 0.726,
+        "fvc_change_mL_yr": -15.4,
+        "hold_days": 0,
+        "molar_drift_A": 1.3e-12,
+        "safe_all_organs": true
+      },
+      "u11": {
+        "drug": "u11",
+        "world": "OD_2x_NoRescue",
+        "dose_mg": 160.0,
+        "end_d_change_pct": -23.32,
+        "is_ORR": false,
+        "peak_ALT": 111.4,
+        "peak_PNEU": 1.214,
+        "peak_SBP": 155.1,
+        "peak_GI": 1.63,
+        "min_TGFB": 0.568,
+        "fvc_change_mL_yr": -15.2,
+        "hold_days": 0,
+        "molar_drift_A": 4.17e-12,
+        "safe_all_organs": true
+      },
+      "c5_e16": {
+        "drug": "c5_e16",
+        "world": "OD_2x_NoRescue",
+        "dose_mg": 160.0,
+        "end_d_change_pct": -23.43,
+        "is_ORR": false,
+        "peak_ALT": 118.2,
+        "peak_PNEU": 1.518,
+        "peak_SBP": 155.9,
+        "peak_GI": 1.48,
+        "min_TGFB": 0.49,
+        "fvc_change_mL_yr": -25.7,
+        "hold_days": 0,
+        "molar_drift_A": 8.104e-12,
+        "safe_all_organs": true
+      }
+    }
+  },
+  "move2_phase30_powered_trial": {
+    "execution_mode": "VECTORIZED_MULTIFIDELITY_POPPK_PD_ANCHORED_TO_PHASE21_ODE",
+    "n_per_arm": 166,
+    "total_virtual_patients": 664,
+    "selected_phase30_winner": "u11_80mg",
+    "arm_summaries": {
+      "x2_40mg": {
+        "n": 166,
+        "orr_pct": 67.5,
+        "orr_ci95_pct": [
+          60.0,
+          74.1
+        ],
+        "safe_win_count": 112,
+        "safe_win_pct": 67.5,
+        "safe_win_ci95_pct": [
+          60.0,
+          74.1
+        ],
+        "mean_peak_ALT": 64.5,
+        "mean_peak_PNEU": 0.698,
+        "mean_FVC_mL_yr": -54.8,
+        "min_TGFB_worst": 0.727,
+        "gr3_alt_pct": 0.0,
+        "gr3_pneu_pct": 0.0,
+        "tgfb_violation_pct": 0.0,
+        "km_pfs_pct_at_weeks": {
+          "0": 100.0,
+          "8": 100.0,
+          "16": 99.4,
+          "24": 88.0,
+          "32": 77.1,
+          "40": 62.7,
+          "52": 40.4
+        },
+        "median_pfs_wk_est": 46.0,
+        "subgroups": {
+          "Fragile_ILD": {
+            "n": 52,
+            "safe_win_pct": 67.3,
+            "mean_ALT": 65.5,
+            "mean_PNEU": 0.805
+          },
+          "CKD4": {
+            "n": 21,
+            "safe_win_pct": 85.7,
+            "mean_ALT": 77.2,
+            "mean_PNEU": 0.721
+          },
+          "TB_Rifampin": {
+            "n": 15,
+            "safe_win_pct": 53.3,
+            "mean_ALT": 48.8,
+            "mean_PNEU": 0.634
+          },
+          "CYP2D6_PM_IM": {
+            "n": 40,
+            "safe_win_pct": 70.0,
+            "mean_ALT": 72.4,
+            "mean_PNEU": 0.73
+          },
+          "South_Central_India": {
+            "n": 98,
+            "safe_win_pct": 66.3,
+            "mean_ALT": 63.6,
+            "mean_PNEU": 0.698
+          }
+        }
+      },
+      "x2_80mg": {
+        "n": 166,
+        "orr_pct": 86.1,
+        "orr_ci95_pct": [
+          80.1,
+          90.6
+        ],
+        "safe_win_count": 140,
+        "safe_win_pct": 84.3,
+        "safe_win_ci95_pct": [
+          78.0,
+          89.1
+        ],
+        "mean_peak_ALT": 104.3,
+        "mean_peak_PNEU": 0.779,
+        "mean_FVC_mL_yr": -54.8,
+        "min_TGFB_worst": 0.68,
+        "gr3_alt_pct": 1.8,
+        "gr3_pneu_pct": 0.0,
+        "tgfb_violation_pct": 0.0,
+        "km_pfs_pct_at_weeks": {
+          "0": 100.0,
+          "8": 100.0,
+          "16": 98.8,
+          "24": 96.4,
+          "32": 88.0,
+          "40": 80.1,
+          "52": 56.0
+        },
+        "median_pfs_wk_est": 53.6,
+        "subgroups": {
+          "Fragile_ILD": {
+            "n": 52,
+            "safe_win_pct": 82.7,
+            "mean_ALT": 106.3,
+            "mean_PNEU": 0.929
+          },
+          "CKD4": {
+            "n": 21,
+            "safe_win_pct": 95.2,
+            "mean_ALT": 129.7,
+            "mean_PNEU": 0.797
+          },
+          "TB_Rifampin": {
+            "n": 15,
+            "safe_win_pct": 73.3,
+            "mean_ALT": 72.9,
+            "mean_PNEU": 0.703
+          },
+          "CYP2D6_PM_IM": {
+            "n": 40,
+            "safe_win_pct": 82.5,
+            "mean_ALT": 120.1,
+            "mean_PNEU": 0.818
+          },
+          "South_Central_India": {
+            "n": 98,
+            "safe_win_pct": 85.7,
+            "mean_ALT": 102.6,
+            "mean_PNEU": 0.781
+          }
+        }
+      },
+      "u11_80mg": {
+        "n": 166,
+        "orr_pct": 86.1,
+        "orr_ci95_pct": [
+          80.1,
+          90.6
+        ],
+        "safe_win_count": 142,
+        "safe_win_pct": 85.5,
+        "safe_win_ci95_pct": [
+          79.4,
+          90.1
+        ],
+        "mean_peak_ALT": 93.1,
+        "mean_peak_PNEU": 0.768,
+        "mean_FVC_mL_yr": -53.7,
+        "min_TGFB_worst": 0.451,
+        "gr3_alt_pct": 0.6,
+        "gr3_pneu_pct": 0.0,
+        "tgfb_violation_pct": 0.0,
+        "km_pfs_pct_at_weeks": {
+          "0": 100.0,
+          "8": 100.0,
+          "16": 99.4,
+          "24": 96.4,
+          "32": 88.6,
+          "40": 80.1,
+          "52": 51.8
+        },
+        "median_pfs_wk_est": 52.8,
+        "subgroups": {
+          "Fragile_ILD": {
+            "n": 52,
+            "safe_win_pct": 86.5,
+            "mean_ALT": 94.3,
+            "mean_PNEU": 0.91
+          },
+          "CKD4": {
+            "n": 21,
+            "safe_win_pct": 95.2,
+            "mean_ALT": 123.5,
+            "mean_PNEU": 0.795
+          },
+          "TB_Rifampin": {
+            "n": 15,
+            "safe_win_pct": 73.3,
+            "mean_ALT": 70.5,
+            "mean_PNEU": 0.705
+          },
+          "CYP2D6_PM_IM": {
+            "n": 40,
+            "safe_win_pct": 82.5,
+            "mean_ALT": 106.8,
+            "mean_PNEU": 0.803
+          },
+          "South_Central_India": {
+            "n": 98,
+            "safe_win_pct": 85.7,
+            "mean_ALT": 91.7,
+            "mean_PNEU": 0.77
+          }
+        }
+      },
+      "c5_e16_80mg": {
+        "n": 166,
+        "orr_pct": 85.5,
+        "orr_ci95_pct": [
+          79.4,
+          90.1
+        ],
+        "safe_win_count": 140,
+        "safe_win_pct": 84.3,
+        "safe_win_ci95_pct": [
+          78.0,
+          89.1
+        ],
+        "mean_peak_ALT": 100.8,
+        "mean_peak_PNEU": 0.86,
+        "mean_FVC_mL_yr": -68.2,
+        "min_TGFB_worst": 0.388,
+        "gr3_alt_pct": 0.6,
+        "gr3_pneu_pct": 0.0,
+        "tgfb_violation_pct": 0.6,
+        "km_pfs_pct_at_weeks": {
+          "0": 100.0,
+          "8": 100.0,
+          "16": 99.4,
+          "24": 95.8,
+          "32": 86.7,
+          "40": 80.1,
+          "52": 53.0
+        },
+        "median_pfs_wk_est": 53.5,
+        "subgroups": {
+          "Fragile_ILD": {
+            "n": 52,
+            "safe_win_pct": 86.5,
+            "mean_ALT": 102.3,
+            "mean_PNEU": 1.053
+          },
+          "CKD4": {
+            "n": 21,
+            "safe_win_pct": 90.5,
+            "mean_ALT": 128.0,
+            "mean_PNEU": 0.886
+          },
+          "TB_Rifampin": {
+            "n": 15,
+            "safe_win_pct": 73.3,
+            "mean_ALT": 76.5,
+            "mean_PNEU": 0.776
+          },
+          "CYP2D6_PM_IM": {
+            "n": 40,
+            "safe_win_pct": 80.0,
+            "mean_ALT": 119.3,
+            "mean_PNEU": 0.915
+          },
+          "South_Central_India": {
+            "n": 98,
+            "safe_win_pct": 85.7,
+            "mean_ALT": 99.5,
+            "mean_PNEU": 0.863
+          }
+        }
+      }
+    },
+    "z_tests": [
+      {
+        "comparison": "x2_80mg_vs_x2_40mg",
+        "diff_pp": 16.87,
+        "z_stat": 3.593,
+        "p_value_two_sided": 0.0003266,
+        "significant_0.05": true
+      },
+      {
+        "comparison": "u11_80mg_vs_x2_40mg",
+        "diff_pp": 18.07,
+        "z_stat": 3.884,
+        "p_value_two_sided": 0.000103,
+        "significant_0.05": true
+      },
+      {
+        "comparison": "u11_80mg_vs_x2_80mg",
+        "diff_pp": 1.2,
+        "z_stat": 0.307,
+        "p_value_two_sided": 0.7589,
+        "significant_0.05": false
+      },
+      {
+        "comparison": "c5_e16_80mg_vs_x2_80mg",
+        "diff_pp": 0.0,
+        "z_stat": 0.0,
+        "p_value_two_sided": 1.0,
+        "significant_0.05": false
+      }
+    ]
+  },
+  "move3_t4_fda_calibration": {
+    "historical_legacy_75_20_5": {
+      "gmfe": 1.359,
+      "passed_2fold": 4,
+      "total": 4,
+      "records": [
+        {
+          "scenario": "Control",
+          "pred_aucr": 1.0,
+          "fda_cabo_ref_aucr": 1.0,
+          "fold_error": 1.0,
+          "within_2fold": true
+        },
+        {
+          "scenario": "Ketoconazole_inh",
+          "pred_aucr": 1.74,
+          "fda_cabo_ref_aucr": 1.38,
+          "fold_error": 1.26,
+          "within_2fold": true
+        },
+        {
+          "scenario": "Rifampin_ind",
+          "pred_aucr": 0.138,
+          "fda_cabo_ref_aucr": 0.23,
+          "fold_error": 0.6,
+          "within_2fold": true
+        },
+        {
+          "scenario": "ChildPugh_B_hepatic",
+          "pred_aucr": 1.363,
+          "fda_cabo_ref_aucr": 1.63,
+          "fold_error": 0.84,
+          "within_2fold": true
+        }
+      ]
+    },
+    "calibrated_cabo_ref": {
+      "effective_fm_3A4": 0.35,
+      "fm_2D6": 0.15,
+      "biliary_and_alternate_escape": 0.5,
+      "gmfe": 1.167,
+      "passed_2fold": 4,
+      "total": 4,
+      "status": "PASS",
+      "records": [
+        {
+          "scenario": "Control",
+          "pred_aucr": 1.0,
+          "fda_cabo_ref_aucr": 1.0,
+          "fold_error": 1.0,
+          "within_2fold": true
+        },
+        {
+          "scenario": "Ketoconazole_inh",
+          "pred_aucr": 1.432,
+          "fda_cabo_ref_aucr": 1.38,
+          "fold_error": 1.04,
+          "within_2fold": true
+        },
+        {
+          "scenario": "Rifampin_ind",
+          "pred_aucr": 0.199,
+          "fda_cabo_ref_aucr": 0.23,
+          "fold_error": 0.87,
+          "within_2fold": true
+        },
+        {
+          "scenario": "ChildPugh_B_hepatic",
+          "pred_aucr": 1.228,
+          "fda_cabo_ref_aucr": 1.63,
+          "fold_error": 0.75,
+          "within_2fold": true
+        }
+      ]
+    },
+    "loso_honest_cv": {
+      "passed_2fold": 3,
+      "total_holdouts": 3,
+      "details": [
+        {
+          "holdout": "Ketoconazole_inh",
+          "train_selected_fm3": 0.35,
+          "holdout_pred_aucr": 1.432,
+          "holdout_fda_ref": 1.38,
+          "holdout_fold_error": 1.04,
+          "within_2fold": true
+        },
+        {
+          "holdout": "Rifampin_ind",
+          "train_selected_fm3": 0.35,
+          "holdout_pred_aucr": 0.199,
+          "holdout_fda_ref": 0.23,
+          "holdout_fold_error": 0.87,
+          "within_2fold": true
+        },
+        {
+          "holdout": "ChildPugh_B_hepatic",
+          "train_selected_fm3": 0.35,
+          "holdout_pred_aucr": 1.228,
+          "holdout_fda_ref": 1.63,
+          "holdout_fold_error": 0.75,
+          "within_2fold": true
+        }
+      ]
+    },
+    "grid_gmfe": [
+      {
+        "fm_3A4": 0.35,
+        "gmfe": 1.167,
+        "passed_2fold": 4
+      },
+      {
+        "fm_3A4": 0.45,
+        "gmfe": 1.216,
+        "passed_2fold": 4
+      },
+      {
+        "fm_3A4": 0.55,
+        "gmfe": 1.264,
+        "passed_2fold": 4
+      },
+      {
+        "fm_3A4": 0.75,
+        "gmfe": 1.359,
+        "passed_2fold": 4
+      }
+    ],
+    "honest_note": "Historical Legacy (75/20/5) is preserved untouched. Calibrated comparator tests whether lowering assumed fm_3A4 with biliary/alternate escape closes the FDA NDA 203756/208692 DDI gap without touching ONCOVEX-X2 or U11."
+  },
+  "results_hash": "a06f739502951d5839751610e2b4754631d874c19c3ea8574b0a448f85e90296",
+  "elapsed_sec": 110.7
+}

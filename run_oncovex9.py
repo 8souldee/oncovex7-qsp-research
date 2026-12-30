@@ -31,6 +31,7 @@ def main() -> None:
     parser.add_argument("--ultra11", action="store_true", help="Run Ultra 1.1 (SQA 66-state showdown, BOIN, ADA & exact QASM)")
     parser.add_argument("--phase21", action="store_true", help="Run Phase 2.1 randomized 3-arm Project Optimus trial")
     parser.add_argument("--v94", action="store_true", help="Run v9.4 real FDA multi-molecule DDI LODO-CV, Bayesian fm_3A4 & C5-E16 66-state promotion")
+    parser.add_argument("--phase30", action="store_true", help="Run v9.5.0 (C5-E16 crucible, Phase 3.0 N=664 & T4 calibration)")
     parser.add_argument("--verify", action="store_true", help="Run T1 zero-drug homeostasis & T4 fair FDA DDI checks")
     parser.add_argument("--qaoa", action="store_true", help="Run exact 8-qubit QAOA statevector simulation (CPU)")
     parser.add_argument("--status", action="store_true", help="Print sealed ONCOVEX-9 summary")
@@ -46,6 +47,8 @@ def main() -> None:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "run_phase21.py")], check=True)
     elif args.v94:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "run_v94_external.py")], check=True)
+    elif args.phase30:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "run_phase30.py")], check=True)
     elif args.verify:
         from oncovex9.engine_v9 import verify_t1_zero_drug_homeostasis, verify_t4_fair_fda_ddi
         print(json.dumps({"T1": verify_t1_zero_drug_homeostasis(), "T4": verify_t4_fair_fda_ddi()}, indent=2))

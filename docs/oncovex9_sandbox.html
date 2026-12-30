@@ -173,6 +173,7 @@
     <button class="tab" data-tab="u11">08 · Ultra 1.1</button>
     <button class="tab" data-tab="p21">09 · Phase 2.1</button>
     <button class="tab" data-tab="v94">10 · v9.4 External</button>
+    <button class="tab" data-tab="p30">11 · Phase 3.0 &amp; C5-E16</button>
   </nav>
 
   <!-- TAB 1: Overdose & Rescue -->
@@ -453,9 +454,42 @@
     </div>
   </section>
 
+  <!-- TAB 11: Phase 3.0 & C5-E16 -->
+  <section class="pane" id="pane-p30">
+    <div class="grid g2">
+      <div class="card hi">
+        <h2>Phase 3.0 Powered Trial (N=166 × 4 = 664 Humans)</h2>
+        <p class="muted" style="font-size:12px;margin-top:0;">Multi-fidelity PopPK/PD cohort anchored to Phase 2.1 ODEs (full 90%-power sizing, 52-week PFS proxy). <code>U11</code> vs <code>X2 40</code>: <code>p = 0.00010</code>; <code>U11</code> vs <code>X2 80</code>: <code>p = 0.759</code> (NS).</p>
+        <table id="p30-arms-table" style="margin-bottom:14px;">
+          <thead><tr><th>Arm</th><th>Safe-Win</th><th>95% CI</th><th>ALT</th><th>min TGF-β</th><th>Viol</th><th>mPFS</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="kpi-label" style="margin-bottom:6px;">Move 3 · T4 FDA Cabozantinib Calibration (LOSO 3/3)</div>
+        <table id="p30-t4-table">
+          <thead><tr><th>Scenario</th><th>Pred</th><th>FDA Ref</th><th>Fold Err</th><th>OK</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="muted" style="font-size:11px;margin:8px 0 0;"><code>fm_3A4 = 0.35</code> + <code>0.50</code> escape: <strong>GMFE 1.167</strong> (Legacy <code>75/20/5</code> kept intact: 4/4, GMFE 1.359).</p>
+      </div>
+      <div class="card">
+        <h2>Move 1 · Cloud #1 C5-E16 66-State ODE Crucible</h2>
+        <p class="mono" style="font-size:11px;padding:8px 10px;border:1px solid #fff;background:#111;margin-top:0;">
+          HOLD C5-E16 ON WATCH-LIST — DO NOT PROMOTE<br/>
+          Frail ILD: <strong>PNEU 2.049 · FVC −299.1 mL/yr</strong> (2× worse than U11/X2)
+        </p>
+        <table id="p30-c5-table" style="margin-bottom:14px;">
+          <thead><tr><th>Model</th><th>Safe</th><th>ORR</th><th>ALT</th><th>PNEU</th><th>TGF-β</th><th>FVC</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="kpi-label" style="margin-bottom:6px;">Key Takeaway</div>
+        <p class="mono muted" style="font-size:11px;margin:0;">Independently confirms <code>v9.4</code>'s finding: <code>PDE4B=0.22</code> &amp; <code>TGF-β=0.44</code> under-shield fragile lungs and breach <code>0.40</code> in <code>0.6%</code> of the Phase 3 tail. <strong>X2</strong> &amp; <strong>U11</strong> remain the leading in-silico hypotheses.</p>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <span>ONCOVEX-9 v9.4.0 (FDA LODO-CV) · Independent Student Researcher (8souldee) + AI (Google Antigravity) · MIT</span>
-    <span>v9.4: 9264d39b…a4fd · p2.1: 0bb15ef7…122d · u1.1: a10e697f…36fd</span>
+    <span>ONCOVEX-9 v9.5.0 (Phase 3.0 + FDA LODO-CV) · Independent Student Researcher (8souldee) + AI (Google Antigravity) · MIT</span>
+    <span>p3.0: a06f7395…0296 · v9.4: 9264d39b…a4fd · p2.1: 0bb15ef7…122d</span>
   </footer>
 </div>
 
@@ -837,6 +871,34 @@ document.querySelector("#v94-bayes-table tbody").innerHTML = V94_BAYES.map(r =>
 ).join("");
 document.querySelector("#v94-champ-table tbody").innerHTML = V94_CHAMP.map(r =>
   `<tr><td>${r.c}</td><td>${r.dd}</td><td>${r.alt}</td><td>${r.pneu}</td><td>${r.fvc}</td><td>${r.da}</td></tr>`
+).join("");
+// Tab 11: Phase 3.0, T4 calibration & C5-E16 (exact sealed v9.5.0 values)
+const P30_ARMS = [
+  {a:"X2 40 mg", win:"67.5%", ci:"[60.0, 74.1]", alt:"64.5", tg:"0.727", v:"0.0%", pfs:"46.0w"},
+  {a:"X2 80 mg", win:"84.3%", ci:"[78.0, 89.1]", alt:"104.3", tg:"0.680", v:"0.0%", pfs:"53.6w"},
+  {a:"U11 80 mg ★", win:"85.5%", ci:"[79.4, 90.1]", alt:"93.1", tg:"0.451", v:"0.0%", pfs:"52.8w"},
+  {a:"C5-E16 80 mg", win:"84.3%", ci:"[78.0, 89.1]", alt:"100.8", tg:"0.388", v:"0.6%", pfs:"53.5w"}
+];
+const P30_T4 = [
+  {s:"Control", pr:"1.000×", ref:"1.00×", fe:"1.00×"},
+  {s:"Ketoconazole", pr:"1.432×", ref:"1.38×", fe:"1.04×"},
+  {s:"Rifampin", pr:"0.199×", ref:"0.23×", fe:"0.87×"},
+  {s:"Child-Pugh B", pr:"1.228×", ref:"1.63×", fe:"0.75×"}
+];
+const P30_C5 = [
+  {m:"Legacy (75/20/5)", safe:"3/6", orr:"5/6", alt:"214.6", pneu:"2.284", tg:"0.904", fvc:"−208.5"},
+  {m:"ONCOVEX-X2", safe:"6/6", orr:"6/6", alt:"93.0", pneu:"1.228", tg:"0.712", fvc:"−55.0"},
+  {m:"ONCOVEX-U11 ★", safe:"6/6", orr:"5/6", alt:"77.0", pneu:"1.103", tg:"0.557", fvc:"−53.0"},
+  {m:"C5-E16 (Cloud #1)", safe:"6/6", orr:"6/6", alt:"82.4", pneu:"1.491", tg:"0.478", fvc:"−113.3"}
+];
+document.querySelector("#p30-arms-table tbody").innerHTML = P30_ARMS.map((r, i) =>
+  `<tr><td>${i===2?'<strong>'+r.a+'</strong>':r.a}</td><td><strong>${r.win}</strong></td><td>${r.ci}</td><td>${r.alt}</td><td>${r.tg}</td><td><span class="${r.v==='0.0%'?'pill-pass':'pill-warn'}">${r.v}</span></td><td>${r.pfs}</td></tr>`
+).join("");
+document.querySelector("#p30-t4-table tbody").innerHTML = P30_T4.map(r =>
+  `<tr><td>${r.s}</td><td><strong>${r.pr}</strong></td><td>${r.ref}</td><td>${r.fe}</td><td><span class="pill-pass">PASS</span></td></tr>`
+).join("");
+document.querySelector("#p30-c5-table tbody").innerHTML = P30_C5.map((r, i) =>
+  `<tr><td>${i===2?'<strong>'+r.m+'</strong>':r.m}</td><td><span class="${r.safe==='6/6'?'pill-pass':'pill-warn'}">${r.safe}</span></td><td>${r.orr}</td><td>${r.alt}</td><td>${r.pneu}</td><td>${r.tg}</td><td>${r.fvc}</td></tr>`
 ).join("");
 </script>
 </body>

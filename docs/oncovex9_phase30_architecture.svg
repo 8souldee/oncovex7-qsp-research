@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 392" width="980" height="392" role="img" aria-label="FIG. 09 ONCOVEX-9 v9.4.0 monochrome diagram showing C5-E16 66-state crucible exposing fragile-ILD lung loss, Phase 3.0 powered N=664 trial (U11 85.5% and X2 84.3% vs X2 40mg 67.5%), and T4 FDA cabozantinib calibration (GMFE 1.167, LOSO 3/3)">
+  <defs>
+    <linearGradient id="p30Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020202"/><stop offset="55%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#030303"/>
+    </linearGradient>
+    <linearGradient id="p30Scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.065"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="p30Grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#181818" stroke-width="0.6"/>
+    </pattern>
+    <clipPath id="p30Clip"><rect x="0" y="0" width="980" height="392" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#p30Clip)">
+    <rect width="980" height="392" fill="url(#p30Bg)"/>
+    <rect width="980" height="392" fill="url(#p30Grid)"/>
+    <rect x="-200" y="0" width="200" height="392" fill="url(#p30Scan)">
+      <animate attributeName="x" values="-200;1000" dur="8.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="978.5" height="390.5" rx="14" fill="none" stroke="#424242" stroke-width="1.2"/>
+  <g stroke="#ffffff" stroke-width="1.4" fill="none" opacity="0.85">
+    <path d="M 14 28 L 14 14 L 28 14"/><path d="M 952 14 L 966 14 L 966 28"/>
+    <path d="M 14 364 L 14 378 L 28 378"/><path d="M 952 378 L 966 378 L 966 364"/>
+  </g>
+
+  <text x="32" y="36" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="0.04em">FIG. 09 — ONCOVEX-9 v9.4.0 · C5-E16 CRUCIBLE, PHASE 3.0 (N=664) &amp; T4 CALIBRATION</text>
+  <text x="32" y="55" fill="#9a9a9a" font-family="ui-monospace, monospace" font-size="9.7">MULTI-FIDELITY 90%-POWER TRIAL · 27 × 66-STATE ODEs · T4 GMFE 1.167 (LOSO 3/3) · TIER C WET-LAB: NOT COMPLETED</text>
+
+  <rect x="772" y="20" width="176" height="24" rx="2" fill="#ffffff"/>
+  <text x="860" y="36" text-anchor="middle" fill="#050505" font-family="ui-monospace, monospace" font-size="9.3" font-weight="800" letter-spacing="0.05em">T4 FDA: 4/4 · GMFE 1.167</text>
+
+  <!-- Panel 1: Move 1 C5-E16 Crucible -->
+  <g transform="translate(32,78)">
+    <rect width="302" height="238" rx="4" fill="#0b0b0b" stroke="#525252" stroke-width="1"/>
+    <rect width="302" height="25" rx="4" fill="#161616"/>
+    <text x="12" y="16" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700">01 · CLOUD #1 C5-E16 ODE CRUCIBLE (27 SIMS)</text>
+
+    <g font-family="ui-monospace, monospace" font-size="8.9">
+      <text x="14" y="47" fill="#9a9a9a">6 STRESS WORLDS (168 d) + 2× OVERDOSE</text>
+      <text x="14" y="65" fill="#ffffff" font-weight="700">MODEL   SAFE  ALT   PNEU  TGF-β  FVC</text>
+      <line x1="14" y1="71" x2="288" y2="71" stroke="#333333" stroke-width="0.8"/>
+
+      <text x="14" y="89" fill="#737373">Legacy</text><text x="64" y="89" fill="#737373">3/6  214.6  2.28  0.904  -208.5</text>
+      <text x="14" y="108" fill="#d4d4d4">OX-X2</text><text x="64" y="108" fill="#d4d4d4">6/6   93.0  1.23  0.712   -55.0</text>
+      <text x="14" y="127" fill="#ffffff" font-weight="700">OX-U11</text><text x="64" y="127" fill="#ffffff" font-weight="700">6/6   77.0  1.10  0.557   -53.0</text>
+      <text x="14" y="146" fill="#b0b0b0">C5-E16</text><text x="64" y="146" fill="#b0b0b0">6/6   82.4  1.49  0.478  -113.3</text>
+
+      <rect x="14" y="162" width="274" height="64" rx="2" fill="#121212" stroke="#ffffff" stroke-width="0.9"/>
+      <text x="22" y="179" fill="#ffffff" font-weight="700">⚠ WHY NOT PROMOTE C5-E16?</text>
+      <text x="22" y="196" fill="#d4d4d4" font-size="8.3">Frail ILD: PNEU 2.05 · FVC -299 mL/yr (2× loss!)</text>
+      <text x="22" y="212" fill="#a3a3a3" font-size="8.3">Low PDE4B (0.22) + TGF-β 0.44 hits 0.388 in P3</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: Move 2 Phase 3.0 Powered Trial -->
+  <g transform="translate(348,78)">
+    <rect width="308" height="238" rx="4" fill="#0b0b0b" stroke="#525252" stroke-width="1"/>
+    <rect width="308" height="25" rx="4" fill="#161616"/>
+    <text x="12" y="16" fill="#ffffff" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700">02 · PHASE 3.0 POWERED TRIAL (N=166×4 = 664)</text>
+
+    <g font-family="ui-monospace, monospace" font-size="9.0">
+      <text x="14" y="50" fill="#a3a3a3">X2 40 mg · 67.5% [60,74] · mPFS 46.0w</text>
+      <rect x="14" y="56" width="240" height="11" fill="#191919"/><rect x="14" y="56" width="162.0" height="11" fill="#666666"/>
+
+      <text x="14" y="85" fill="#d4d4d4">X2 80 mg · 84.3% [78,89] · viol 0.0%</text>
+      <rect x="14" y="91" width="240" height="11" fill="#191919"/><rect x="14" y="91" width="202.3" height="11" fill="#c2c2c2"/>
+
+      <text x="14" y="120" fill="#ffffff" font-weight="700">U11 80 mg · 85.5% [79,90] · viol 0.0% ★</text>
+      <rect x="14" y="126" width="240" height="11" fill="#191919"/><rect x="14" y="126" width="205.2" height="11" fill="#ffffff"/>
+
+      <text x="14" y="155" fill="#a3a3a3">C5-E16 80 · 84.3% [78,89] · viol 0.6% ⚠</text>
+      <rect x="14" y="161" width="240" height="11" fill="#191919"/><rect x="14" y="161" width="202.3" height="11" fill="#888888"/>
+
+      <line x1="14" y1="184" x2="294" y2="184" stroke="#2c2c2c" stroke-width="0.9"/>
+      <text x="14" y="200" fill="#ffffff" font-size="8.4">U11 vs X2 40: +18.1 pp (z=3.88, p=0.00010)</text>
+      <text x="14" y="214" fill="#d4d4d4" font-size="8.4">X2 80 vs X2 40: +16.9 pp (z=3.59, p=0.00033)</text>
+      <text x="14" y="228" fill="#8a8a8a" font-size="8.1">U11 vs X2 80: +1.2 pp (p=0.76 NS) · multi-fidelity</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: Move 3 T4 FDA Calibration -->
+  <g transform="translate(670,78)">
+    <rect width="278" height="238" rx="4" fill="#0b0b0b" stroke="#ffffff" stroke-width="1.1"/>
+    <rect width="278" height="25" rx="4" fill="#ffffff"/>
+    <text x="12" y="16" fill="#050505" font-family="ui-monospace, monospace" font-size="9.4" font-weight="800">03 · T4 FDA CALIBRATION (LOSO 3/3)</text>
+
+    <g font-family="ui-monospace, monospace" font-size="8.9">
+      <text x="14" y="47" fill="#9a9a9a">CABOMETYX REF · fm_3A4=0.35 + 0.50 ESCAPE</text>
+      <text x="14" y="66" fill="#ffffff" font-weight="700">SCENARIO       PRED   FDA    FE</text>
+      <line x1="14" y1="72" x2="264" y2="72" stroke="#333333" stroke-width="0.8"/>
+
+      <text x="14" y="90" fill="#d4d4d4">Control</text><text x="114" y="90" fill="#d4d4d4">1.000  1.00  1.00 ✓</text>
+      <text x="14" y="109" fill="#ffffff">Ketoconazole</text><text x="114" y="109" fill="#ffffff">1.432  1.38  1.04 ✓</text>
+      <text x="14" y="128" fill="#ffffff">Rifampin</text><text x="114" y="128" fill="#ffffff">0.199  0.23  0.87 ✓</text>
+      <text x="14" y="147" fill="#d4d4d4">Child-Pugh B</text><text x="114" y="147" fill="#d4d4d4">1.228  1.63  0.75 ✓</text>
+
+      <line x1="14" y1="163" x2="264" y2="163" stroke="#2c2c2c" stroke-width="0.9"/>
+      <text x="14" y="182" fill="#a3a3a3">Legacy 75/20/5: 4/4 · GMFE 1.359</text>
+      <text x="14" y="199" fill="#ffffff" font-weight="700">Calibrated 0.35: 4/4 · GMFE 1.167</text>
+      <text x="14" y="216" fill="#d4d4d4">Leave-One-Out CV: 3/3 within 2-fold</text>
+      <text x="14" y="230" fill="#737373" font-size="8.0">Historical Legacy kept untouched.</text>
+    </g>
+  </g>
+
+  <rect x="32" y="332" width="916" height="36" rx="3" fill="#0d0d0d" stroke="#333333" stroke-width="0.9"/>
+  <circle r="2.8" fill="#ffffff">
+    <animateMotion path="M 38 350 L 942 350" dur="6.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="46" y="354" fill="#d4d4d4" font-family="ui-monospace, monospace" font-size="9">SHA-256: <tspan fill="#ffffff">a06f739502951d5839751610e2b4754631d874c19c3ea8574b0a448f85e90296</tspan>  ·  26/26 digests ·  10/10 SVGs ·  114 pytest</text>
+</svg>
