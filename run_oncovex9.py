@@ -78,6 +78,14 @@ def main() -> None:
             print(f"v9.4 FDA LODO-CV: {mm['within_2fold_count']}/{mm['n_studies']} within 2x (AAFE {mm['aafe']}, log-RMSE {mm['log_rmse']})")
             print(f"v9.4 Cloud Champion: {cp['champion_id']} zero-leak PASS={cp['promoted_zero_leak_pass']} | DDI keto={cp['ddi_resilience_66state_ode']['ketoconazole_aucr']}x rif={cp['ddi_resilience_66state_ode']['rifampin_aucr']}x")
             print(f"v9.4 SHA-256: {d94['results_hash']}")
+        p30 = ROOT / "results" / "oncovex9_phase30_results.json"
+        if p30.exists():
+            d30 = json.loads(p30.read_text(encoding="utf-8"))
+            tr = d30["move2_phase30_powered_trial"]
+            w = tr["selected_phase30_winner"]
+            t4c = d30["move3_t4_fda_calibration"]["calibrated_cabo_ref"]
+            print(f"v9.5 Phase 3.0 (N={tr['total_virtual_patients']}): winner={w} ({tr['arm_summaries'][w]['safe_win_pct']}%) | T4 cal GMFE={t4c['gmfe']} ({t4c['passed_2fold']}/4, LOSO {d30['move3_t4_fda_calibration']['loso_honest_cv']['passed_2fold']}/3)")
+            print(f"v9.5 SHA-256: {d30['results_hash']}")
 
 
 if __name__ == "__main__":
