@@ -37,6 +37,7 @@ def cmd_status() -> None:
         ("v3.1 ONCOVEX-X", "results/oncovex7_v31_virtual_lab.json"),
         ("v3.2 Overdose Audit", "results/oncovex7_v32_audit.json"),
         ("v3.3 Unified System", "results/oncovex7_v33_system.json"),
+        ("v3.4 Chemistry/Form", "results/oncovex7_v34_chemistry.json"),
         ("Cloud Hall of Fame", "docs/cloud_discoveries.json"),
     ]:
         p = ROOT / rel

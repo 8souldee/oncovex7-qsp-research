@@ -193,14 +193,43 @@ def run_exact_qaoa_8q(layers: int = 2, seed: int = 9) -> Dict:
 
 
 def export_openqasm3(qaoa_res: Dict, out_path: Path) -> str:
-    """Export a valid OpenQASM 3.0 circuit ready for future real quantum hardware."""
+    """Export an exact Pauli-Z compiled OpenQASM 3.0 circuit matching build_drug_safety_ising()."""
+    diag, linear, J = build_drug_safety_ising()
     angles = qaoa_res["optimal_angles"]
     layers = qaoa_res["qaoa_layers"]
+
+    # Exact transformation x_i = (1 - Z_i) / 2 into E = const + sum h_i Z_i + sum_{i<j} zz_{ij} Z_i Z_j
+    const = 0.0
+    h = np.zeros(N_QUBITS, dtype=float)
+    zz = np.zeros((N_QUBITS, N_QUBITS), dtype=float)
+    for i in range(N_QUBITS):
+        const += 0.5 * linear[i]
+        h[i] += -0.5 * linear[i]
+
+    def add_pair(i: int, j: int, w: float) -> None:
+        nonlocal const
+        const += 0.25 * w
+        h[i] += -0.25 * w
+        h[j] += -0.25 * w
+        zz[i, j] += 0.25 * w
+
+    for i in range(N_QUBITS):
+        for j in range(i + 1, N_QUBITS):
+            if J[i, j] != 0.0:
+                add_pair(i, j, float(J[i, j]))
+
+    # CKD guard penalty: +2.4 * x_0 * (1 - x_7) = 2.4 * x_0 - 2.4 * x_0 * x_7
+    const += 1.2
+    h[0] += -1.2
+    add_pair(0, 7, -2.4)
+
+    std_e = max(1.0, float(np.std(diag)))
     lines = [
         "OPENQASM 3.0;",
         'include "stdgates.inc";',
-        "// ONCOVEX-9 v9.0.0 — 8-Qubit Drug-Safety QAOA Circuit (Future-QPU Ready)",
+        "// ONCOVEX-9 v9.0.0 — EXACT Pauli-Z Compiled 8-Qubit Drug-Safety QAOA Circuit",
         "// NOTE: Classical statevector simulated today; hardware-portable specification.",
+        f"// Constant energy offset = {const:.6f} | std(E) norm = {std_e:.6f}",
         f"qubit[{N_QUBITS}] q;",
         f"bit[{N_QUBITS}] c;",
         "",
@@ -211,16 +240,19 @@ def export_openqasm3(qaoa_res: Dict, out_path: Path) -> str:
     for p in range(layers):
         g = angles[2 * p]
         b = angles[2 * p + 1]
-        lines.append(f"\n// QAOA Layer {p + 1}: Cost Unitary (gamma={g:.4f}) & Mixer (beta={b:.4f})")
+        g_eff = g / std_e
+        lines.append(f"\n// QAOA Layer {p + 1}: Exact Cost Unitary (gamma={g:.4f}) & Mixer (beta={b:.4f})")
         for i in range(N_QUBITS):
-            lines.append(f"rz({2.0 * g:.4f}) q[{i}];")
-        # Entangling ZZ couplings matching biological interaction graph
-        for i, j, w in [(0, 7, -1.8), (3, 6, -1.4), (4, 5, 3.2), (3, 5, 1.5), (2, 3, -0.9), (0, 2, -0.8)]:
-            lines.append(f"cx q[{i}], q[{j}];")
-            lines.append(f"rz({0.5 * g * w:.4f}) q[{j}];")
-            lines.append(f"cx q[{i}], q[{j}];")
+            if abs(h[i]) > 1e-12:
+                lines.append(f"rz({2.0 * g_eff * h[i]:.6f}) q[{i}];")
         for i in range(N_QUBITS):
-            lines.append(f"rx({2.0 * b:.4f}) q[{i}];")
+            for j in range(i + 1, N_QUBITS):
+                if abs(zz[i, j]) > 1e-12:
+                    lines.append(f"cx q[{i}], q[{j}];")
+                    lines.append(f"rz({2.0 * g_eff * zz[i, j]:.6f}) q[{j}];")
+                    lines.append(f"cx q[{i}], q[{j}];")
+        for i in range(N_QUBITS):
+            lines.append(f"rx({2.0 * b:.6f}) q[{i}];")
     lines.append("\nc = measure q;")
     qasm = "\n".join(lines) + "\n"
     out_path.parent.mkdir(parents=True, exist_ok=True)

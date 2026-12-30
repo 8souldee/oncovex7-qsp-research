@@ -81,7 +81,8 @@ def rhs_ode_v9(
     plus S_GI_MUC baseline drift when zero drug is present!
     """
     support_on = cov.get("support_active", 1.0)
-    cu_ent_nM = 1000.0 * drug.fu_A * max(0.0, y[S_A_GI_ENT]) / (vols["GI_ent"] * 1.8)
+    r_bp = max(0.30, float(cov.get("R_bp", 1.0)))
+    cu_ent_nM = 1000.0 * (drug.fu_A / r_bp) * max(0.0, y[S_A_GI_ENT]) / (vols["GI_ent"] * 1.8)
     # Effective drug profile:
     #   - At zero dose & support_active == 0: exact zero co-drug terms (T1 PASS).
     #   - At sub-therapeutic microdose & support_active == 0: smooth Hill exposure
@@ -252,9 +253,9 @@ def simulate_patient_v9(
     holds, rescued_events = 0, 0
     held = False
     v_hist = [v0_cm3]
-    peak_alt, peak_pneu, peak_sbp, peak_qtcf = 24.0, 0.5, 122.0, 0.0
-    peak_gi, peak_cns, peak_card = 0.5, 0.2, 1.0
-    min_anc, min_plt, min_hgb, min_egfr, min_tgfb, min_ealv = 4.2, 250.0, 13.8, renal_rel0 * 95.0, 1.0, eff_cov["e_alv_base"]
+    peak_alt, peak_pneu, peak_sbp, peak_qtcf = float(y[S_TOX_ALT]), float(y[S_TOX_PNEU]), float(y[S_TOX_SBP]), float(y[S_HRT_QTCF])
+    peak_gi, peak_cns, peak_card = float(y[S_GI_TOX]), float(y[S_CNS_TOX]), float(y[S_HRT_CARD])
+    min_anc, min_plt, min_hgb, min_egfr, min_tgfb, min_ealv = float(y[S_TOX_ANC]), float(y[S_BM_PLT]), float(y[S_BM_HGB]), renal_rel0 * 95.0, float(y[S_TME_TGFB]), eff_cov["e_alv_base"]
 
     for day in range(days):
         # Missed-dose schedule check

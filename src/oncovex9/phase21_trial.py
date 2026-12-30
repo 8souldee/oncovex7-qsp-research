@@ -219,8 +219,8 @@ def run_phase21_trial(n_per_arm: int = 12, days: int = 168, seed: int = 21, max_
         "action": "STOP_EARLY_FOR_EFFICACY" if abs(z_interim) >= 2.963 else "CONTINUE_TO_FINAL",
     }
 
-    # Simon (1989) optimal two-stage benchmark (p0=0.25 vs p1=0.50, alpha=0.05, power=0.80)
-    # Standard exact critical values: Stage 1: r1=3/13 (approx scaled to n=12: >=3); Final: r=9/24
+    # Simon (1989) two-stage benchmark (p0=0.25 vs p1=0.50, one-sided alpha=0.05, power=0.80):
+    # Exact optimal design is r1=2/9, r=9/24 (EN0=14.99); at n1=12, GO threshold >=4 corresponds to r1=3.
     simon = {}
     for ak in ("x2_40mg", "x2_80mg", "u11_80mg"):
         k_win = summaries[ak]["safe_win_count"]

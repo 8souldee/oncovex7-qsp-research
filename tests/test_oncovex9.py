@@ -75,11 +75,54 @@ def test_qaoa_8q_exact_and_honest() -> None:
 
 
 def test_openqasm3_export_valid() -> None:
+    import math
+    import re
+    import numpy as np
+    from oncovex9.quantum_optimizer import N_BASIS, build_drug_safety_ising
+
     assert QASM_PATH.exists(), "Missing exports/oncovex9_drug_qaoa_8q.qasm"
     text = QASM_PATH.read_text(encoding="utf-8")
     assert text.startswith("OPENQASM 3.0;")
     assert "qubit[8] q;" in text
     assert "c = measure q;" in text
+
+    # Simulate the exported OpenQASM 3.0 circuit directly and verify exact match to QAOA statevector
+    psi = np.zeros(N_BASIS, dtype=complex)
+    psi[0] = 1.0
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith(("//", "OPENQASM", "include", "qubit", "bit", "c =")):
+            continue
+        if (m := re.match(r"^h q\[(\d+)\];$", s)):
+            q = int(m.group(1))
+            r = psi.reshape(-1, 2, 1 << q)
+            a, b = r[:, 0, :].copy(), r[:, 1, :].copy()
+            inv = 1.0 / math.sqrt(2.0)
+            r[:, 0, :], r[:, 1, :] = (a + b) * inv, (a - b) * inv
+        elif (m := re.match(r"^rz\(([-0-9.eE]+)\) q\[(\d+)\];$", s)):
+            th, q = float(m.group(1)), int(m.group(2))
+            idx = np.arange(N_BASIS)
+            psi = psi * np.where(((idx >> q) & 1) == 0, np.exp(-0.5j * th), np.exp(0.5j * th))
+        elif (m := re.match(r"^rx\(([-0-9.eE]+)\) q\[(\d+)\];$", s)):
+            th, q = float(m.group(1)), int(m.group(2))
+            c, sn = math.cos(0.5 * th), -1j * math.sin(0.5 * th)
+            r = psi.reshape(-1, 2, 1 << q)
+            a, b = r[:, 0, :].copy(), r[:, 1, :].copy()
+            r[:, 0, :], r[:, 1, :] = c * a + sn * b, sn * a + c * b
+        elif (m := re.match(r"^cx q\[(\d+)\], q\[(\d+)\];$", s)):
+            c, t = int(m.group(1)), int(m.group(2))
+            idx = np.arange(N_BASIS)
+            mask = ((idx >> c) & 1) == 1
+            new_psi = psi.copy()
+            new_psi[mask] = psi[(idx ^ (1 << t))[mask]]
+            psi = new_psi
+        else:
+            raise AssertionError(f"Unexpected QASM instruction: {s}")
+    probs = np.abs(psi) ** 2
+    diag, _, _ = build_drug_safety_ising()
+    gs_idx = int(np.argmin(diag))
+    q_ref = run_exact_qaoa_8q(layers=2, seed=9)
+    assert abs(100.0 * float(probs[gs_idx]) - q_ref["qaoa_ground_prob_pct"]) < 0.05
 
 
 def test_sqa_budget_fairness(v9_results: dict) -> None:

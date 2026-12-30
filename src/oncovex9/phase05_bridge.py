@@ -151,11 +151,12 @@ def run_phase05_assay_bridge(v87_path: Path) -> Dict[str, Any]:
     meas_fm3 = float(assays["LAB-02"]["measured_mean"]["fm_3A4"])
     # Preserve sum(fm) = 1.0 by putting residual difference into renal/UGT
     rem = max(0.05, 1.0 - meas_fm3 - nom_drug.fm_2D6)
+    fm_sum = meas_fm3 + nom_drug.fm_2D6 + rem
     noisy_drug = v31.DrugCandidateProfile(
         name="ONCOVEX-X2_LAB_NOISY",
         description="v8.7 synthetic assay-emulated parameters",
         MW_A=nom_drug.MW_A, fu_A=meas_fu,
-        fm_3A4=meas_fm3, fm_2D6=nom_drug.fm_2D6, fm_ren_ugt=rem,
+        fm_3A4=meas_fm3 / fm_sum, fm_2D6=nom_drug.fm_2D6 / fm_sum, fm_ren_ugt=rem / fm_sum,
         CL_tot_NM_int=nom_drug.CL_tot_NM_int, E_gut_base=nom_drug.E_gut_base,
         EC50_ALT_nM=nom_drug.EC50_ALT_nM,
         il6_blockade=nom_drug.il6_blockade, tgfb_blockade=nom_drug.tgfb_blockade,
@@ -175,6 +176,8 @@ def run_phase05_assay_bridge(v87_path: Path) -> Dict[str, Any]:
         y[S_A_GI_LUM] += (0.1 * 1000.0) / drug.MW_A
         t_eval = np.linspace(0.0, 72.0, 73)
         sol = solve_ivp(rhs_ode_v9, (0.0, 72.0), y, t_eval=t_eval, args=(drug, cov, flows, vols), method="BDF", rtol=1e-5, atol=1e-9)
+        if not sol.success:
+            raise RuntimeError(f"Phase 0.5 assay bridge ODE failed (I_3A4={i_3a4}): {sol.message}")
         c_u = 1000.0 * drug.fu_A * np.maximum(0.0, sol.y[S_A_ART]) / vols["ART"]
         return float(np.trapezoid(c_u, sol.t))
 

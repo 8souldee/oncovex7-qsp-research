@@ -28,8 +28,10 @@ jobs:
       - name: Run epistemic claim linter (no unhedged hype claims)
         run: python scripts/claim_lint.py
 
-      - name: Check ONCOVEX-8 platform & Evidence Registry status
-        run: python run_oncovex8.py --status
+      - name: Check ONCOVEX-8 & ONCOVEX-9 platform status
+        run: |
+          python run_oncovex8.py --status
+          python run_oncovex9.py --status
 
-      - name: Run full ASME V&V 40 pytest suites (ONCOVEX-7 + ONCOVEX-8)
+      - name: Run full ASME V&V 40 pytest suites (ONCOVEX-7 + ONCOVEX-8 + ONCOVEX-9)
         run: python -m pytest tests/ -v

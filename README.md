@@ -1,4 +1,4 @@
-# ONCOVEX-9 (`v9.4.0`) — Zero-Leak, Quantum-Inspired & Multi-Sandbox Cancer Digital Twin Platform
+# ONCOVEX-9 (`v9.5.0`) — Zero-Leak, Quantum-Inspired & Multi-Sandbox Cancer Digital Twin Platform
 
 *(Built responsibly on top of preserved **ONCOVEX-8 `v8.0–v8.8`** and **ONCOVEX-7 `v2.0–v3.5`** — every historical model, sealed JSON digest, and passing test preserved intact.)*
 
@@ -69,7 +69,7 @@ python3 run_oncovex8.py --falsify
 python3 run_oncovex8.py --evidence
 python3 run_oncovex8.py --evolution
 python3 run_oncovex8.py --ask "What are the unsupported assumptions?"
-python3 -m pytest tests/ -v          # Runs all 66 tests (46 ONCOVEX-7 + 20 ONCOVEX-8)
+python3 -m pytest tests/ -v          # Runs all 114 tests (46 OX7 + 45 OX8 + 23 OX9)
 ```
 
 ---
@@ -276,7 +276,7 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 | :--- | :--- |
 | `run_system.py` | Unified single-command CLI (`--status`, `--integrity`, `--verify`, `--patient`, `--discover`, `--v33`) |
 | `README.md`, `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`, `requirements.txt`, `.gitignore` | Docs, GitHub citation metadata, version ledger, handoff guide, MIT license & deps |
-| `.github/workflows/ci.yml` | Automated GitHub Actions running integrity checks + all `46` pytest tests on every push |
+| `.github/workflows/ci.yml` | Automated GitHub Actions running integrity checks + all `114` pytest tests on every push |
 | `.github/workflows/live-discovery.yml` | Daily cron (`07:30 AM IST`) + manual 46-state cloud evolutionary discovery worker |
 | `src/oncovex7_v2.py` | Core 42-state QSP-PBPK engine (exact flow closure, IL-6 CYP3A4, ADA, `il6_blockade`) |
 | `src/oncovex7_v22_upgrades.py` | Whole-body AE panel (diarrhea/PPE/thyroid/QTcF), Weibull PFS/OS, Indian `CYP2D6` cohorts |
@@ -285,7 +285,7 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 | `src/oncovex7_v32_overdose_audit.py` | Honest audit fixing uncapped `1×–50×` overdose failure, `SBP` cap, `min_TGFB`, & `CKD` |
 | `src/oncovex7_v33_system.py` | Unified `v3.3` calibrated engine promoting cloud-evolved `ONCOVEX-X2` + auto-Rx rules |
 | `src/oncovex7_v34_chem_formulation.py` | Virtual chemistry, Lipinski/Veber checks & `100.0% w/w` FDA-standard excipient templates |
-| `scripts/verify_all_hashes.py` | Fast `<1s` CI checker (11 SHA-256 digests, 5 SVG XMLs, links, Pages sync & handoff files) |
+| `scripts/verify_all_hashes.py` | Fast `<1s` CI checker (26 SHA-256 digests, 10 SVG XMLs, 2 SBML XMLs, links, Pages sync & handoff files) |
 | `scripts/run_discovery_sweeps.py` | `v2.0` 8-arm trial, DDI, ADA, soft-drug & Spearman sensitivity sweep runner |
 | `scripts/run_v21_lung_shield.py` | `v2.1` paired IL-6R lung+liver shield runner |
 | `scripts/run_v22_survivability_india.py` | `v2.2` Central Indian + TB rifampin + whole-body safety runner |
@@ -293,8 +293,8 @@ Promoted **`ONCOVEX-X2`** directly from our automated **GitHub Actions cloud dis
 | `scripts/run_v32_audit.py` | `v3.2` `1×–50×` overdose, CKD trap, shield-penalty & real `N=40` NSCLC audit |
 | `scripts/run_v33_system.py` | `v3.3` unified `ONCOVEX-X2` + Auto-Rx benchmark & CheckMate 9ER recalibration |
 | `scripts/run_cloud_discovery.py` | Continuous evolutionary 46-state cloud discovery engine (`docs/cloud_discoveries.json`) |
-| `tests/test_oncovex7_v2.py` (17) · `v22.py` (4) · `v3.py` (5) · `v31.py` (4) · `v32.py` (5) · `v33.py` (5) · `v34.py` (6) | Complete `46`-test ASME V&V 40 verification & provenance suite |
-| `results/*.json` (10 files) | Sealed SHA-256 outputs (`v2`, `v2.1`, `v2.2`, `v3`, `v3.1`, `v3.2`, `v3.3`, `v3.4`, `clinical_benchmarks`, `cloud_discovery_latest`) |
+| `tests/test_oncovex7_v2.py` (17) · `v22.py` (4) · `v3.py` (5) · `v31.py` (4) · `v32.py` (5) · `v33.py` (5) · `v34.py` (6) | Preserved `46`-test ONCOVEX-7 ASME V&V 40 suite (see `tests/` for all `114` OX7+OX8+OX9 tests) |
+| `results/*.json` (26 files) | Sealed SHA-256 outputs across ONCOVEX-7 (`v2–v3.4`), ONCOVEX-8 (`v8.0–v8.8`), and ONCOVEX-9 (`v9.0–v9.5`), plus benchmarks & cloud discovery |
 | `docs/index.html` & `docs/dashboard.html` | Live GitHub Pages auto-evolving discovery lab (5 tabs incl. Chemistry & Virtual Mixing!) |
 | `docs/PHYSICS_AND_MATH_SPEC.md` | Full 46-state ODE physics & math derivations |
 | `docs/VIRTUAL_CHEM_AND_INGREDIENTS.md` | Conceptual chemistry, active class anchors & exact `100%` excipient tables |

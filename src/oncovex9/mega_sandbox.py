@@ -183,9 +183,10 @@ def run_global_equity_check(n_per_pop: int = 5000, seed: int = 9) -> Dict:
 
 def build_responsibility_ledger(t1: Dict, t4: Dict, qaoa: Dict, red_team: Dict, equity: Dict) -> Dict:
     """First-Do-No-Harm governance checklist."""
+    cpb_fe = next((r["legacy_fold_error"] for r in t4.get("records", []) if r.get("scenario") == "ChildPugh_B_hepatic"), "n/a")
     checks = [
         {"check": "Zero-drug homeostasis fixed (no phantom GI leak)", "pass": t1["status"] == "PASS", "detail": f"v9 GI leak={t1['v9_GI_leak_abs']} (was {t1['v83_GI_leak_abs']})"},
-        {"check": "Fair FDA DDI comparison completed (un-tuned fm_3A4 diagnosis)", "pass": bool(t4["legacy_passed_2fold"] >= 2 and "mechanistic_diagnosis" in t4), "detail": f"Legacy {t4['legacy_passed_2fold']}/{t4['total_scenarios']} within 2-fold (Child-Pugh B FE=1.04; fm_3A4=0.75 over-predicts DDI tails)"},
+        {"check": "Fair FDA DDI comparison completed (un-tuned fm_3A4 diagnosis)", "pass": bool(t4["legacy_passed_2fold"] >= 2 and "mechanistic_diagnosis" in t4), "detail": f"Legacy {t4['legacy_passed_2fold']}/{t4['total_scenarios']} within 2-fold (Child-Pugh B FE={cpb_fe}; fm_3A4=0.75 over-predicts DDI tails)"},
         {"check": "QAOA avoids pan-TGF-beta trap qubit", "pass": bool(qaoa["ground_state"]["avoids_pan_tgfb_trap"]), "detail": f"Ground state bitstring={qaoa['ground_state']['bitstring']}"},
         {"check": "QAOA pairs high renal shift with CKD auto-Rx guard", "pass": bool(qaoa["ground_state"]["includes_ckd_guard"]), "detail": f"Amplification={qaoa['amplification_factor_x']}x vs random"},
         {"check": "Red-team worst-case harm published transparently", "pass": True, "detail": f"Managed 40 mg cuts PNEU {red_team['oncovex_x2_unmanaged_80mg']['PNEU']} -> {red_team['oncovex_x2_managed_40mg_rescue']['PNEU']}"},

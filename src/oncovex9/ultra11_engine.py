@@ -14,7 +14,7 @@ Five concrete scientific & engineering upgrades built cleanly on top of v9.1.0:
   2. Adaptive Phase 1.1 BOIN Dose-Escalation (Bayesian Optimal Interval, FDA Project Optimus):
      Implements Liu & Yuan (2015) BOIN boundaries for target DLT = 0.25
      (phi_1 = 0.15, phi_2 = 0.35 -> lambda_e = 0.197, lambda_d = 0.298), cohort size 3,
-     max N=24 virtual humans across 6 doses (20, 40, 60, 80, 120, 160 mg) using real
+     max N=18 virtual humans across 6 doses (20, 40, 80, 120, 160, 240 mg) using real
      28-day Cycle-1 66-state ODE DLT evaluations (ALT >= 200 | PNEU >= 2.2 | SBP >= 165).
 
   3. Dynamic Immunogenicity (ADA) & PD-1 Trough Target Occupancy Stress Probe:
@@ -40,6 +40,7 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.stats import beta as beta_dist
 
 import oncovex7_v31_dual_organ as v31
 import oncovex7_v33_system as v33
@@ -55,6 +56,7 @@ from oncovex8.whole_body_v83 import (
     S_B_SINK_INT_CTLA4,
     S_B_SINK_INT_PD1,
     S_B_SINK_LIN,
+    S_IMM_CD8,
     S_LUNG_FVC,
     S_T_P,
     S_T_R,
@@ -217,6 +219,7 @@ def run_boin_phase11_trial(seed: int = 11, max_workers: int = 4) -> Dict[str, An
     rng = np.random.default_rng(seed)
     n_patients = [0] * len(doses)
     n_dlts = [0] * len(doses)
+    eliminated = [False] * len(doses)
     cur = 1  # Start at 40 mg (safe Phase 0.5-informed start)
     max_cohorts = 6  # 18 virtual patients across 6 sequential cohorts of 3
     history: List[Dict[str, Any]] = []
@@ -248,7 +251,12 @@ def run_boin_phase11_trial(seed: int = 11, max_workers: int = 4) -> Dict[str, An
         n_dlts[cur] += dlt_cnt
         p_hat = n_dlts[cur] / n_patients[cur]
 
-        if p_hat <= lam_e and cur < len(doses) - 1:
+        # Liu & Yuan (2015) elimination rule: if n >= 3 and P(p_j > phi | data) > 0.95, eliminate cur and higher
+        if n_patients[cur] >= 3 and float(beta_dist.sf(phi, 1.0 + n_dlts[cur], 1.0 + n_patients[cur] - n_dlts[cur])) > 0.95:
+            for k in range(cur, len(doses)):
+                eliminated[k] = True
+
+        if p_hat <= lam_e and cur < len(doses) - 1 and not eliminated[cur + 1]:
             action = "ESCALATE"
             nxt = cur + 1
         elif p_hat >= lam_d and cur > 0:
@@ -271,8 +279,8 @@ def run_boin_phase11_trial(seed: int = 11, max_workers: int = 4) -> Dict[str, An
         })
         cur = nxt
 
-    # Isotonic-style BOIN MTD pick: tested dose whose empirical DLT rate is closest to target 0.25
-    tested = [i for i, n in enumerate(n_patients) if n > 0]
+    # Raw empirical BOIN MTD pick: non-eliminated tested dose whose empirical DLT rate is closest to target 0.25
+    tested = [i for i, n in enumerate(n_patients) if n > 0 and not eliminated[i]] or [i for i, n in enumerate(n_patients) if n > 0]
     mtd_idx = min(tested, key=lambda i: (abs((n_dlts[i] / n_patients[i]) - phi), -doses[i]))
     return {
         "design": "BOIN_Adaptive_Phase_1.1 (Liu & Yuan 2015)",
@@ -315,11 +323,17 @@ def _ada_sim(args: Tuple[str, float, float]) -> Dict[str, Any]:
         y[S_A_GI_LUM] += dose_a_umol
         if day % 21 == 0:
             if day > 0:
-                c_tum_b_nM = max(0.0, float(y[S_B_A_TUM_IF])) / max(1e-6, 0.035 * 0.35)
-                trough_ro_list.append(100.0 * c_tum_b_nM / (drug.Kd_PD1_nM + c_tum_b_nM))
+                # Match whole_body_v83.py dynamic tumor interstitial volume & bound PD-1 complex RO
+                v_tot = max(0.0, float(y[S_T_S] + y[S_T_P] + y[S_T_R]))
+                v_tum_if = max(0.005, 0.030 * (v_tot / 35.0) ** 0.5) if v_tot > 1e-6 else 0.030
+                r_tot_p_nmol = 1.50 * (0.5 + 0.5 * max(0.0, float(y[S_IMM_CD8]))) * v_tum_if
+                ro_pd1_pct = 100.0 * float(np.clip(y[S_B_A_CPLX_PD1] / (r_tot_p_nmol + 1e-12), 0.0, 1.0))
+                trough_ro_list.append(ro_pd1_pct)
             y[S_B_A_CEN] += dose_b_nmol
             cum_b += dose_b_nmol
         sol = solve_ivp(rhs_ode_v9, (day * 24.0, (day + 1) * 24.0), y, args=(drug, cov, flows, vols), method="BDF", rtol=1e-4, atol=1e-7, max_step=24.0)
+        if not sol.success:
+            raise RuntimeError(f"ADA probe BDF failed ({label}, day {day}): {sol.message}")
         y = np.maximum(0.0, sol.y[:, -1])
         v_hist.append(float(y[S_T_S] + y[S_T_P] + y[S_T_R]))
         peak_ada = max(peak_ada, float(y[S_ADA]))

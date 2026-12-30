@@ -132,7 +132,8 @@ def main() -> None:
             print(f"         -> {msg}")
         all_errs.extend(e)
 
-    for sbml_rel in ("exports/oncovex8_conserved.xml", "exports/oncovex8_v83_12organ.xml"):
+    sbml_files = ("exports/oncovex8_conserved.xml", "exports/oncovex8_v83_12organ.xml")
+    for sbml_rel in sbml_files:
         sbml = ROOT / sbml_rel
         if not sbml.exists():
             all_errs.append(f"MISSING SBML EXPORT: {sbml_rel}")
@@ -144,7 +145,8 @@ def main() -> None:
     if all_errs:
         print(f"\nIntegrity check FAILED ({len(all_errs)} issue(s)).")
         sys.exit(1)
-    print("\nALL INTEGRITY CHECKS PASSED (26/26 sealed SHA-256 digests, 10/10 SVGs, 2/2 SBML XMLs, links, sync, handoff files).")
+    n_svgs = len(list((ROOT / "docs").glob("*.svg")))
+    print(f"\nALL INTEGRITY CHECKS PASSED (sealed SHA-256 digests, {n_svgs}/{n_svgs} SVGs, {len(sbml_files)}/{len(sbml_files)} SBML XMLs, links, sync, handoff files).")
 
 
 if __name__ == "__main__":

@@ -210,19 +210,19 @@
         <p class="muted" style="font-size:12px;margin-top:0;">Runs the exact 256-state complex amplitude evolution <code>|ψ(γ,β)⟩ = U_M(β)U_C(γ)|+⟩^8</code> in your browser on every slider move.</p>
         <div class="slider-row">
           <label><span>Layer 1 γ₁ (Cost Phase)</span><span id="q-g1-v">1.0820</span></label>
-          <input id="q-g1" type="range" min="-3.14" max="3.14" step="0.02" value="1.08" />
+          <input id="q-g1" type="range" min="-3.14" max="3.14" step="0.0001" value="1.0820" />
         </div>
         <div class="slider-row">
           <label><span>Layer 1 β₁ (Mixer Tunneling)</span><span id="q-b1-v">-0.8076</span></label>
-          <input id="q-b1" type="range" min="-3.14" max="3.14" step="0.02" value="-0.81" />
+          <input id="q-b1" type="range" min="-3.14" max="3.14" step="0.0001" value="-0.8076" />
         </div>
         <div class="slider-row">
           <label><span>Layer 2 γ₂ (Cost Phase)</span><span id="q-g2-v">1.7129</span></label>
-          <input id="q-g2" type="range" min="-3.14" max="3.14" step="0.02" value="1.71" />
+          <input id="q-g2" type="range" min="-3.14" max="3.14" step="0.0001" value="1.7129" />
         </div>
         <div class="slider-row">
           <label><span>Layer 2 β₂ (Mixer Tunneling)</span><span id="q-b2-v">2.7151</span></label>
-          <input id="q-b2" type="range" min="-3.14" max="3.14" step="0.02" value="2.72" />
+          <input id="q-b2" type="range" min="-3.14" max="3.14" step="0.0001" value="2.7151" />
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <button id="q-reset-opt" class="toggle-btn on" type="button">Load Optimal Angles</button>
@@ -719,7 +719,8 @@ qubit[8] q;
 bit[8] c;
 h q[0]; h q[1]; h q[2]; h q[3]; h q[4]; h q[5]; h q[6]; h q[7];
 // Layer 1: gamma=1.0820, beta=-0.8076  |  Layer 2: gamma=1.7129, beta=2.7151
-// Entangling biological couplings: (0,7:-1.8) (3,6:-1.4) (4,5:+3.2) (3,5:+1.5) (2,3:-0.9) (0,2:-0.8) (4,6:-0.7)
+// Exact Pauli-Z compiled (x_i=(1-Z_i)/2, std(E) norm) incl. q0*(1-q7) CKD penalty
+// Entangling couplings: (0,7:-1.8) (3,6:-1.4) (4,5:+3.2) (3,5:+1.5) (2,3:-0.9) (0,2:-0.8) (4,6:-0.7) (1,2:-0.6)
 c = measure q;`;
 
 // Tab 3: Missed-Dose
