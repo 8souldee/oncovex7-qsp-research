@@ -1,11 +1,11 @@
 {
-  "elapsed_sec": 125.31,
+  "elapsed_sec": 99.4,
   "engine": "ONCOVEX-7 v3.2 Continuous Cloud 46-State BDF Discovery",
-  "last_batch_passed_strict": 8,
+  "last_batch_passed_strict": 12,
   "last_batch_size": 20,
-  "last_run_utc": "2026-12-31T09:07:48Z",
-  "last_seed": 708068428,
-  "results_hash": "8521a9e3d00418dedd90ef15748b8aa536196736668871d37fde1ef6f71eaaee",
+  "last_run_utc": "2027-01-01T09:31:24Z",
+  "last_seed": 795884904,
+  "results_hash": "5a71f1f17a6eaecd473ba3bf680bbdd20824a1ae2c2caf8e4d85441b47d68732",
   "status": "IN_SILICO_HYPOTHESIS_NOT_A_REAL_DRUG",
   "top_candidates": [
     {
@@ -23,6 +23,23 @@
       "od2x_PNEU": 1.628,
       "pass_all_strict": true,
       "pde4b_antifib": 0.22,
+      "tgfb_blockade": 0.44
+    },
+    {
+      "EC50_ALT_nM": 294.0,
+      "fm_2D6": 0.24,
+      "fm_3A4": 0.08,
+      "fm_ren_ugt": 0.68,
+      "id": "C10-E19",
+      "il6_blockade": 0.35,
+      "ild_worst_FVC_mL_yr": -322.1,
+      "max_ALT_U_L": 128.6,
+      "max_PNEU": 2.136,
+      "mean_end_d_change_pct": -43.76,
+      "min_TGFB": 0.481,
+      "od2x_PNEU": 1.654,
+      "pass_all_strict": true,
+      "pde4b_antifib": 0.18,
       "tgfb_blockade": 0.44
     },
     {
@@ -194,26 +211,9 @@
       "pass_all_strict": true,
       "pde4b_antifib": 0.17,
       "tgfb_blockade": 0.5
-    },
-    {
-      "EC50_ALT_nM": 291.0,
-      "fm_2D6": 0.28,
-      "fm_3A4": 0.08,
-      "fm_ren_ugt": 0.64,
-      "id": "C3-E20",
-      "il6_blockade": 0.4,
-      "ild_worst_FVC_mL_yr": -326.2,
-      "max_ALT_U_L": 126.1,
-      "max_PNEU": 2.109,
-      "mean_end_d_change_pct": -43.73,
-      "min_TGFB": 0.465,
-      "od2x_PNEU": 1.632,
-      "pass_all_strict": true,
-      "pde4b_antifib": 0.16,
-      "tgfb_blockade": 0.46
     }
   ],
-  "total_candidates_tested": 176,
-  "total_runs": 9,
+  "total_candidates_tested": 196,
+  "total_runs": 10,
   "tumor_kill_frozen": true
 }
