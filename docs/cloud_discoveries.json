@@ -1,11 +1,11 @@
 {
-  "elapsed_sec": 99.4,
+  "elapsed_sec": 124.45,
   "engine": "ONCOVEX-7 v3.2 Continuous Cloud 46-State BDF Discovery",
-  "last_batch_passed_strict": 12,
+  "last_batch_passed_strict": 13,
   "last_batch_size": 20,
-  "last_run_utc": "2027-01-01T09:31:24Z",
-  "last_seed": 795884904,
-  "results_hash": "5a71f1f17a6eaecd473ba3bf680bbdd20824a1ae2c2caf8e4d85441b47d68732",
+  "last_run_utc": "2027-01-02T08:55:43Z",
+  "last_seed": 880143262,
+  "results_hash": "2f2852df11b7f712b88d995299c9a0d0d9e8130332aa6dec85d5ce8468d0acf4",
   "status": "IN_SILICO_HYPOTHESIS_NOT_A_REAL_DRUG",
   "top_candidates": [
     {
@@ -75,6 +75,23 @@
       "pass_all_strict": true,
       "pde4b_antifib": 0.16,
       "tgfb_blockade": 0.46
+    },
+    {
+      "EC50_ALT_nM": 293.0,
+      "fm_2D6": 0.27,
+      "fm_3A4": 0.08,
+      "fm_ren_ugt": 0.65,
+      "id": "C11-E12",
+      "il6_blockade": 0.35,
+      "ild_worst_FVC_mL_yr": -286.7,
+      "max_ALT_U_L": 126.5,
+      "max_PNEU": 2.07,
+      "mean_end_d_change_pct": -43.75,
+      "min_TGFB": 0.478,
+      "od2x_PNEU": 1.613,
+      "pass_all_strict": true,
+      "pde4b_antifib": 0.27,
+      "tgfb_blockade": 0.43
     },
     {
       "EC50_ALT_nM": 274.0,
@@ -162,6 +179,23 @@
       "tgfb_blockade": 0.41
     },
     {
+      "EC50_ALT_nM": 286.0,
+      "fm_2D6": 0.28,
+      "fm_3A4": 0.08,
+      "fm_ren_ugt": 0.64,
+      "id": "C11-E17",
+      "il6_blockade": 0.35,
+      "ild_worst_FVC_mL_yr": -337.2,
+      "max_ALT_U_L": 128.0,
+      "max_PNEU": 2.178,
+      "mean_end_d_change_pct": -43.74,
+      "min_TGFB": 0.45,
+      "od2x_PNEU": 1.67,
+      "pass_all_strict": true,
+      "pde4b_antifib": 0.15,
+      "tgfb_blockade": 0.48
+    },
+    {
       "EC50_ALT_nM": 264.0,
       "fm_2D6": 0.28,
       "fm_3A4": 0.08,
@@ -177,43 +211,9 @@
       "pass_all_strict": true,
       "pde4b_antifib": 0.15,
       "tgfb_blockade": 0.36
-    },
-    {
-      "EC50_ALT_nM": 315.0,
-      "fm_2D6": 0.28,
-      "fm_3A4": 0.08,
-      "fm_ren_ugt": 0.64,
-      "id": "C6-E17",
-      "il6_blockade": 0.4,
-      "ild_worst_FVC_mL_yr": -313.3,
-      "max_ALT_U_L": 119.0,
-      "max_PNEU": 2.083,
-      "mean_end_d_change_pct": -43.73,
-      "min_TGFB": 0.453,
-      "od2x_PNEU": 1.613,
-      "pass_all_strict": true,
-      "pde4b_antifib": 0.19,
-      "tgfb_blockade": 0.47
-    },
-    {
-      "EC50_ALT_nM": 273.0,
-      "fm_2D6": 0.28,
-      "fm_3A4": 0.08,
-      "fm_ren_ugt": 0.64,
-      "id": "C4-E15",
-      "il6_blockade": 0.38,
-      "ild_worst_FVC_mL_yr": -324.5,
-      "max_ALT_U_L": 132.3,
-      "max_PNEU": 2.124,
-      "mean_end_d_change_pct": -43.73,
-      "min_TGFB": 0.43,
-      "od2x_PNEU": 1.638,
-      "pass_all_strict": true,
-      "pde4b_antifib": 0.17,
-      "tgfb_blockade": 0.5
     }
   ],
-  "total_candidates_tested": 196,
-  "total_runs": 10,
+  "total_candidates_tested": 216,
+  "total_runs": 11,
   "tumor_kill_frozen": true
 }
